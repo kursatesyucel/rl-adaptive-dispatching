@@ -34,3 +34,19 @@ Kayıtlar, protokol v1.0 olarak dondurulduktan sonraki değişiklikleri içerir.
   `tests/test_v2_{uncertainty,baselines}.py`.
 - `scripts/train.py`: `--v2`, `--normalizer`, `--val`, `--keep-ckpts`, regime `noisy` (v1 defaults unchanged).
 - Presentation: four introductory RL slides.
+
+## 2026-12-09 — revision v2, Phases 4–7 (main runs, test evaluation, analysis, paper)
+- Main runs: 120/120 completed (E1 40, E2 60, E5 20); test evaluation of baselines, HRRN, Oracle-Rollout
+  and best + final checkpoints of all runs (240) on 17 sets × 200 streams; exact DP headroom and SRPT bound
+  on 18 sets. No failures, no re-runs, no exclusions. Manifest: `revision_v2/EXPERIMENT_MANIFEST.json`.
+- Code hash: 14 runs (started 15:45:11) carry `d3486f16…`, 106 carry `0c63e621…`; the only difference is the
+  SRPT bound added to `src/dispatch/baselines_v2.py` (not used in training), verified by recomputation.
+- `scripts/v2/analyze_v2.py`: in-figure titles removed (captions in the paper); numbers unchanged (CSV
+  outputs byte-identical before/after).
+- POST-HOC: `scripts/v2/posthoc_rule_shares_v2.py` → `analysis/v2/posthoc_rule_shares_v2.csv`.
+- Reports: `revision_v2/STATISTICAL_ANALYSIS_REPORT.md`, `revision_v2/LIMITATIONS_AND_THREATS.md`.
+- Paper: new Section 7 (pre-registered replication and extensions), Tables 5–6 and 13, Figures 6–8 and 12,
+  provenance rows; abstract, introduction, discussion, limitations and conclusion revised. v1 results and
+  their text are retained. Bibliography: Gymnasium entry updated to the published NeurIPS 2025 version;
+  related-work wording for Aydin, Wang & Usher and Li et al. made consistent with the sources
+  (`revision_v2/LITERATURE_VERIFICATION_REPORT.md`).

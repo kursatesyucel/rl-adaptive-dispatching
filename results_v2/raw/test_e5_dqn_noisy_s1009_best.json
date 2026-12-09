@@ -1,0 +1,112 @@
+{
+ "code_version": "0c63e6218fbb0997",
+ "packages": {
+  "python": "3.12.4",
+  "gymnasium": "1.0.0",
+  "stable_baselines3": "2.4.1",
+  "torch": "2.15.0+cpu",
+  "numpy": "1.26.4",
+  "pandas": "3.0.6",
+  "scipy": "1.17.1"
+ },
+ "smoke": false,
+ "started": "2026-12-09T18:49:08",
+ "method": "DQN-Noisy",
+ "kind": "learned",
+ "run_id": "e5_dqn_noisy_s1009",
+ "tag": "e5",
+ "algo": "dqn",
+ "regime": "noisy",
+ "seed": 1009,
+ "gamma": 0.9,
+ "ckpt": "best",
+ "finished": "2026-12-09T18:53:17",
+ "n_rows": 3400,
+ "stream_ids": {
+  "A": {
+   "ns": 10,
+   "scen_id": 10,
+   "n": 200
+  },
+  "L-lo": {
+   "ns": 10,
+   "scen_id": 12,
+   "n": 200
+  },
+  "L-hi": {
+   "ns": 10,
+   "scen_id": 11,
+   "n": 200
+  },
+  "B-in": {
+   "ns": 10,
+   "scen_id": 13,
+   "n": 200
+  },
+  "B-out": {
+   "ns": 10,
+   "scen_id": 14,
+   "n": 200
+  },
+  "C-in": {
+   "ns": 10,
+   "scen_id": 15,
+   "n": 200
+  },
+  "C-tail": {
+   "ns": 10,
+   "scen_id": 16,
+   "n": 200
+  },
+  "C-bimodal": {
+   "ns": 10,
+   "scen_id": 17,
+   "n": 200
+  },
+  "D-in": {
+   "ns": 10,
+   "scen_id": 18,
+   "n": 200
+  },
+  "D-out": {
+   "ns": 10,
+   "scen_id": 19,
+   "n": 200
+  },
+  "A-s0": {
+   "ns": 10,
+   "scen_id": 40,
+   "n": 200
+  },
+  "A-s0.25": {
+   "ns": 10,
+   "scen_id": 41,
+   "n": 200
+  },
+  "A-s0.5": {
+   "ns": 10,
+   "scen_id": 42,
+   "n": 200
+  },
+  "A-s1": {
+   "ns": 10,
+   "scen_id": 43,
+   "n": 200
+  },
+  "L-hi-s0.5": {
+   "ns": 10,
+   "scen_id": 44,
+   "n": 200
+  },
+  "B-out-s0.5": {
+   "ns": 10,
+   "scen_id": 45,
+   "n": 200
+  },
+  "C-in-s0.5": {
+   "ns": 10,
+   "scen_id": 46,
+   "n": 200
+  }
+ }
+}

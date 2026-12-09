@@ -14,3 +14,5 @@
 15:49:07 ok eval_rr1 (0 pending, 3 running)
 15:49:17 ok eval_HRRN (0 pending, 2 running)
 15:49:23 ok eval_rr2 (0 pending, 1 running)
+16:10:19 ok eval_Oracle-Rollout (0 pending, 0 running)
+QUEUE DONE; failed: []

@@ -1,6 +1,6 @@
 {
  "run_id": "e1_dqn_mixed_s1000",
- "status": "running",
+ "status": "completed",
  "code_version": "d3486f162c786956",
  "packages": {
   "python": "3.12.4",
@@ -104,5 +104,35 @@
  "validation_set": "common ns=2 n=202",
  "config": "v2",
  "tag": "e1",
- "started": "2026-12-09T15:45:11"
+ "started": "2026-12-09T15:45:11",
+ "wall_seconds": 606.0812005000043,
+ "eval_seconds": 297.4007730999874,
+ "train_seconds_excl_eval": 308.6804274000169,
+ "decision_steps": 300000,
+ "episodes": 1985,
+ "jobs_processed": 487879,
+ "skipped_streams": 0,
+ "counters_v2": {
+  "environment_resets": 1985,
+  "episodes_started": 1985,
+  "episodes_completed": 1983,
+  "jobs_generated": 487879,
+  "jobs_started": 487432,
+  "jobs_completed": 487408,
+  "agent_decisions": 300000,
+  "automatic_dispatches": 187432
+ },
+ "gradient_updates": 73750,
+ "decisions_by_component": {
+  "2": 89119,
+  "0": 90205,
+  "1": 120676
+ },
+ "best_step": 180000,
+ "best_val_mean_wait": 2.043004083527108,
+ "model_files": [
+  "best.zip",
+  "final.zip"
+ ],
+ "finished": "2026-12-09T15:55:18"
 }

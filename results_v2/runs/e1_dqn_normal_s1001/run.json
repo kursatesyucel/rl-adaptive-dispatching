@@ -1,6 +1,6 @@
 {
  "run_id": "e1_dqn_normal_s1001",
- "status": "running",
+ "status": "completed",
  "code_version": "d3486f162c786956",
  "packages": {
   "python": "3.12.4",
@@ -53,5 +53,33 @@
  "validation_set": "common ns=2 n=202",
  "config": "v2",
  "tag": "e1",
- "started": "2026-12-09T15:45:11"
+ "started": "2026-12-09T15:45:11",
+ "wall_seconds": 606.2524371999971,
+ "eval_seconds": 300.68233720000717,
+ "train_seconds_excl_eval": 305.5700999999899,
+ "decision_steps": 300000,
+ "episodes": 2169,
+ "jobs_processed": 521624,
+ "skipped_streams": 0,
+ "counters_v2": {
+  "environment_resets": 2169,
+  "episodes_started": 2169,
+  "episodes_completed": 2167,
+  "jobs_generated": 521624,
+  "jobs_started": 521286,
+  "jobs_completed": 521143,
+  "agent_decisions": 300000,
+  "automatic_dispatches": 221286
+ },
+ "gradient_updates": 73750,
+ "decisions_by_component": {
+  "normal": 300000
+ },
+ "best_step": 90000,
+ "best_val_mean_wait": 2.043628319239707,
+ "model_files": [
+  "best.zip",
+  "final.zip"
+ ],
+ "finished": "2026-12-09T15:55:18"
 }

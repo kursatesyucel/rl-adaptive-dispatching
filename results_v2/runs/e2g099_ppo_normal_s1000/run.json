@@ -1,6 +1,6 @@
 {
  "run_id": "e2g099_ppo_normal_s1000",
- "status": "running",
+ "status": "completed",
  "code_version": "d3486f162c786956",
  "packages": {
   "python": "3.12.4",
@@ -51,5 +51,33 @@
  "validation_set": "common ns=2 n=202",
  "config": "v2",
  "tag": "e2g099",
- "started": "2026-12-09T15:45:11"
+ "started": "2026-12-09T15:45:11",
+ "wall_seconds": 882.6531122000015,
+ "eval_seconds": 455.3989794000154,
+ "train_seconds_excl_eval": 427.2541327999861,
+ "decision_steps": 301056,
+ "episodes": 2195,
+ "jobs_processed": 526289,
+ "skipped_streams": 0,
+ "counters_v2": {
+  "environment_resets": 2195,
+  "episodes_started": 2195,
+  "episodes_completed": 2193,
+  "jobs_generated": 526289,
+  "jobs_started": 525866,
+  "jobs_completed": 525806,
+  "agent_decisions": 301056,
+  "automatic_dispatches": 224810
+ },
+ "gradient_updates": 1470,
+ "decisions_by_component": {
+  "normal": 301056
+ },
+ "best_step": 70000,
+ "best_val_mean_wait": 2.052912242969572,
+ "model_files": [
+  "best.zip",
+  "final.zip"
+ ],
+ "finished": "2026-12-09T15:59:54"
 }

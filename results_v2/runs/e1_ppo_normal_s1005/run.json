@@ -1,0 +1,83 @@
+{
+ "run_id": "e1_ppo_normal_s1005",
+ "status": "completed",
+ "code_version": "0c63e6218fbb0997",
+ "packages": {
+  "python": "3.12.4",
+  "gymnasium": "1.0.0",
+  "stable_baselines3": "2.4.1",
+  "torch": "2.15.0+cpu",
+  "numpy": "1.26.4",
+  "pandas": "3.0.6",
+  "scipy": "1.17.1"
+ },
+ "algo": "ppo",
+ "regime": "normal",
+ "seed": 1005,
+ "hyperparameters": {
+  "learning_rate": 0.0003,
+  "n_steps": 2048,
+  "batch_size": 64,
+  "n_epochs": 10,
+  "gamma": 0.9,
+  "gae_lambda": 0.95,
+  "clip_range": 0.2,
+  "ent_coef": 0.01,
+  "net_arch": [
+   64,
+   64
+  ]
+ },
+ "reward_scale": 5.0,
+ "train_steps": 300000,
+ "eval_freq": 10000,
+ "workload": {
+  "T_arr": 300,
+  "arrival_rate": 0.8,
+  "processing": {
+   "kind": "lognormal",
+   "mean": 1.0,
+   "cv": 1.0
+  },
+  "due_k": [
+   2,
+   6
+  ],
+  "name": "normal"
+ },
+ "train_scen_id": 0,
+ "train_ns": 1,
+ "normalizer": "configs/v2/normalizer_common.json",
+ "validation_set": "common ns=2 n=202",
+ "config": "v2",
+ "tag": "e1",
+ "started": "2026-12-09T16:38:07",
+ "wall_seconds": 893.3813334000006,
+ "eval_seconds": 460.2774931000022,
+ "train_seconds_excl_eval": 433.1038402999984,
+ "decision_steps": 301056,
+ "episodes": 2221,
+ "jobs_processed": 532440,
+ "skipped_streams": 0,
+ "counters_v2": {
+  "environment_resets": 2221,
+  "episodes_started": 2221,
+  "episodes_completed": 2219,
+  "jobs_generated": 532440,
+  "jobs_started": 532134,
+  "jobs_completed": 531970,
+  "agent_decisions": 301056,
+  "automatic_dispatches": 231078
+ },
+ "gradient_updates": 1470,
+ "decisions_by_component": {
+  "normal": 301056
+ },
+ "best_step": 300000,
+ "best_val_mean_wait": 2.0452976707241666,
+ "model_files": [
+  "best.zip",
+  "final.zip"
+ ],
+ "finished": "2026-12-09T16:53:01"
+}

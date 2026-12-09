@@ -29,3 +29,5 @@ figures/demo_queue.png
 results_v2/**/ckpt/
 results_v2/smoke/
 logs/v2/
+# v2: per-decision logs of learned runs (~0.9 GB; hashes in EXPERIMENT_MANIFEST.json, regenerable)
+results_v2/raw/decisions_e*.npz

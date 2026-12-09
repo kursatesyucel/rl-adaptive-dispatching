@@ -1,0 +1,38 @@
+16:10:20 queue 18 jobs
+16:10:20 start headroom_A
+16:10:20 start headroom_L-lo
+16:10:20 start headroom_L-hi
+16:10:20 start headroom_B-in
+16:10:20 start headroom_B-out
+16:10:30 ok headroom_L-lo (13 pending, 4 running)
+16:10:30 start headroom_C-in
+16:11:18 ok headroom_A (12 pending, 4 running)
+16:11:18 start headroom_C-tail
+16:12:06 ok headroom_C-in (11 pending, 4 running)
+16:12:06 start headroom_C-bimodal
+16:14:38 ok headroom_C-bimodal (10 pending, 4 running)
+16:14:38 start headroom_D-in
+16:16:12 ok headroom_C-tail (9 pending, 4 running)
+16:16:12 start headroom_D-out
+16:16:44 ok headroom_B-in (8 pending, 4 running)
+16:16:44 start headroom_A-s0
+16:17:48 ok headroom_A-s0 (7 pending, 4 running)
+16:17:48 start headroom_A-s0.25
+16:18:06 ok headroom_L-hi (6 pending, 4 running)
+16:18:06 start headroom_A-s0.5
+16:18:54 ok headroom_A-s0.25 (5 pending, 4 running)
+16:18:54 start headroom_A-s1
+16:19:24 ok headroom_A-s0.5 (4 pending, 4 running)
+16:19:24 start headroom_L-hi-s0.5
+16:20:24 ok headroom_A-s1 (3 pending, 4 running)
+16:20:24 start headroom_B-out-s0.5
+16:20:54 ok headroom_D-in (2 pending, 4 running)
+16:20:54 start headroom_C-in-s0.5
+16:23:02 ok headroom_C-in-s0.5 (1 pending, 4 running)
+16:23:02 start headroom_S-hi
+16:23:06 ok headroom_S-hi (0 pending, 4 running)
+16:27:14 ok headroom_L-hi-s0.5 (0 pending, 3 running)
+16:39:42 ok headroom_B-out (0 pending, 2 running)
+16:43:21 ok headroom_D-out (0 pending, 1 running)
+16:49:49 ok headroom_B-out-s0.5 (0 pending, 0 running)
+QUEUE DONE; failed: []

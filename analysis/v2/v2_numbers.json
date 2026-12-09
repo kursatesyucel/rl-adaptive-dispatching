@@ -1,0 +1,93 @@
+{
+ "n_seeds": {
+  "DQN-Mixed|best": 10,
+  "DQN-Mixed|final": 10,
+  "DQN-Normal|best": 10,
+  "DQN-Normal|final": 10,
+  "PPO-Mixed|best": 10,
+  "PPO-Mixed|final": 10,
+  "PPO-Normal|best": 10,
+  "PPO-Normal|final": 10,
+  "DQN-g0.999|best": 10,
+  "DQN-g0.999|final": 10,
+  "PPO-g0.999|best": 10,
+  "PPO-g0.999|final": 10,
+  "DQN-g0.99|best": 10,
+  "DQN-g0.99|final": 10,
+  "PPO-g0.99|best": 10,
+  "PPO-g0.99|final": 10,
+  "DQN-g1|best": 10,
+  "DQN-g1|final": 10,
+  "PPO-g1|best": 10,
+  "PPO-g1|final": 10,
+  "DQN-Noisy|best": 10,
+  "DQN-Noisy|final": 10,
+  "PPO-Noisy|best": 10,
+  "PPO-Noisy|final": 10
+ },
+ "h1_min_rel": 0.024760575138893515,
+ "h1_max_rel": 0.5337838561002783,
+ "h1_any_ci_below_zero": false,
+ "h1_n_ci_above_zero": 40,
+ "h1_n": 40,
+ "h3_n_equivalent": 18,
+ "h3_n": 20,
+ "h2_rollout_max": 1.1551760331311112,
+ "h2_exact_max": 2.2176447216143202,
+ "h4": [
+  {
+   "algo": "DQN",
+   "gamma": "0.99",
+   "avg_diff": 0.18281389053400232,
+   "lo": 0.055185204433126904,
+   "hi": 0.3296242127707229,
+   "p_seed": 0.05078125,
+   "p_holm": 0.15234375
+  },
+  {
+   "algo": "DQN",
+   "gamma": "0.999",
+   "avg_diff": 0.09721522325851877,
+   "lo": -0.011169926876286939,
+   "hi": 0.2594689265833487,
+   "p_seed": 0.0546875,
+   "p_holm": 0.15234375
+  },
+  {
+   "algo": "DQN",
+   "gamma": "1",
+   "avg_diff": 0.19331065196718286,
+   "lo": 0.0030792970224234567,
+   "hi": 0.4090276072148852,
+   "p_seed": 0.1796875,
+   "p_holm": 0.1796875
+  },
+  {
+   "algo": "PPO",
+   "gamma": "0.99",
+   "avg_diff": 0.8556094152848583,
+   "lo": 0.605497146394394,
+   "hi": 1.115848836724777,
+   "p_seed": 0.001953125,
+   "p_holm": 0.01171875
+  },
+  {
+   "algo": "PPO",
+   "gamma": "0.999",
+   "avg_diff": 1.6675525218393528,
+   "lo": 1.0871220843359368,
+   "hi": 2.320255332322669,
+   "p_seed": 0.00390625,
+   "p_holm": 0.015625
+  },
+  {
+   "algo": "PPO",
+   "gamma": "1",
+   "avg_diff": 0.9215322171561026,
+   "lo": 0.6526334358055021,
+   "hi": 1.2087950653127046,
+   "p_seed": 0.001953125,
+   "p_holm": 0.01171875
+  }
+ ]
+}

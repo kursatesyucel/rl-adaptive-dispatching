@@ -339,6 +339,39 @@ Bu analizler test sonuçları bilindikten sonra tasarlandı ve ayrı bir protoko
 
 ---
 
+## Revizyon v2: ön kayıtlı tekrar
+
+- Protokol **koşmadan önce donduruldu**; hipotezler H1–H5 önceden yazıldı
+- **10 yeni tohum**, senaryo başına **200 yeni test akışı**
+- Ortak normalizasyon + ortak doğrulama kümesi → Normal ve Mixed **yalnızca eğitim verisinde** farklı
+- 120 eğitim koşusu, 240 test değerlendirmesi, **hiç başarısız/dışlanan koşu yok**
+
+| Hipotez | Sonuç |
+|---|---|
+| H1: Seçiciler SPT'yi geçemez | **Doğrulandı**: 40/40 hücre %0,02–0,53 daha kötü |
+| H3: Mixed ≈ Normal (±%0,5) | **18/20 eşdeğer**, 2 sonuçsuz (PPO B-out, D-out) |
+| H4: Daha büyük γ | Yardımcı olmadı (PPO %0,9–1,7 daha kötü) |
+| H5: Gürültülü işlem süreleri | SPT yine en iyi sabit kural; seçiciler onu geçemedi |
+
+Note:
+v1'deki küçük PPO-Mixed avantajı (A ve L-hi) tekrarlanmadı. γ karşılaştırmasında öğrenme oranı küçük bir ızgarada yeniden ayarlandı; bu yüzden "uzun ufuk işe yaramaz" değil, "bu bütçeyle fayda bulunamadı" diyoruz.
+
+---
+
+## Kural değiştirmenin gerçek payı (H2)
+
+<img src="img/fig_v2_excess_headroom.png" class="fig">
+
+- **Kâhin** (geleceği bilen) kural dizisi, dinamik programlamayla tam çözüldü
+- SPT'ye göre kazanç **%0,55–2,22**; 6 senaryoda %1'in üstünde → **H2 reddedildi**
+- Öğrenilmiş seçiciler bu payın **hiçbirini** yakalayamadı
+- Kâhin SPT'den yalnızca **%1,5** kararda sapıyor; ajanlar 4–10 kat daha sık, kazançsız sapıyor
+
+Note:
+Bu, v1 yorumunu düzeltiyor: Kural değiştirmenin kazanabileceği bir pay var, ama bizim ajanlarımız onu bulamadı. Kâhin geleceği ve gerçek süreleri bildiği için bu pay çevrimiçi ulaşılabilir kazancın üst referansı; ne kadarının ulaşılabilir olduğu açık soru.
+
+---
+
 <!-- .slide: class="demo-slide" -->
 
 ## Canlı demo
@@ -369,11 +402,11 @@ Note:
 ## Sınırlılıklar
 
 - Tüm veri **sentetik**; gerçek bir sistemde doğrulanmadı
-- İşlem süreleri varışta **tam biliniyor** → bu SPT'yi güçlü biçimde kayırır
+- v1'de işlem süreleri varışta **tam biliniyor**; v2 yalnızca yansız log-normal gürültüyü inceledi
 - Tek sunucu, tek kuyruk, kesintisiz hizmet
 - Gözlem sabit boyutlu bir özet; Markov iddiası yok
-- Küçük hiperparametre araması, 5 tohum, sabit ağ mimarisi
-- Durum-bağımlı kural değiştirmenin **üst sınırı hesaplanmadı**
+- Küçük hiperparametre araması, sabit ağ mimarisi; γ ≠ 0,9 için yalnız öğrenme oranı ayarlandı
+- Kâhin payı yalnız **çözülebilen** akışlarda biliniyor (B-out, D-out'ta hiç çözülmedi); kâhin geleceği biliyor
 
 ---
 
@@ -382,11 +415,12 @@ Note:
 - Olay-güdümlü, **tam bekleme ödüllü** ve testlerle doğrulanmış bir simülatör
 - Sabit kurallar arasında **SPT baskın**; DQN/PPO seçiciler onu **hiçbir senaryoda geçemedi** (%0,03–0,91 daha kötü)
 - Burst, yük ve dağılım kaymalarında **SPT benzeri davranışı korudular**
-- Karışık eğitimin **tutarlı bir avantajı gözlenmedi**
+- Karışık eğitimin **tutarlı bir avantajı gözlenmedi**; kontrollü v2'de 18/20 hücrede **eşdeğer**
+- Kural değiştirmenin **%0,55–2,22**'lik payı var; ajanlar onu **bulamıyor**
 
 **Gelecek çalışma**: tek bir kuralın baskın olmadığı ortamlar
 - bekleme + gecikme birleşik hedefi (EDD ↔ SPT ödünleşimi)
-- gürültülü işlem süresi tahminleri (SPT avantajını kaybeder)
+- kâhinin sapma anlarını öğrenebilen, ileriye bakan gözlem/özellikler
 
 ---
 

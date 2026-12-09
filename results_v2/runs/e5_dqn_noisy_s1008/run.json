@@ -1,0 +1,88 @@
+{
+ "run_id": "e5_dqn_noisy_s1008",
+ "status": "completed",
+ "code_version": "0c63e6218fbb0997",
+ "packages": {
+  "python": "3.12.4",
+  "gymnasium": "1.0.0",
+  "stable_baselines3": "2.4.1",
+  "torch": "2.15.0+cpu",
+  "numpy": "1.26.4",
+  "pandas": "3.0.6",
+  "scipy": "1.17.1"
+ },
+ "algo": "dqn",
+ "regime": "noisy",
+ "seed": 1008,
+ "hyperparameters": {
+  "learning_rate": 0.0005,
+  "buffer_size": 100000,
+  "learning_starts": 5000,
+  "batch_size": 64,
+  "gamma": 0.9,
+  "train_freq": 4,
+  "gradient_steps": 1,
+  "target_update_interval": 2000,
+  "exploration_fraction": 0.2,
+  "exploration_final_eps": 0.05,
+  "net_arch": [
+   64,
+   64
+  ]
+ },
+ "reward_scale": 5.0,
+ "train_steps": 300000,
+ "eval_freq": 10000,
+ "workload": {
+  "T_arr": 300,
+  "arrival_rate": 0.8,
+  "processing": {
+   "kind": "lognormal",
+   "mean": 1.0,
+   "cv": 1.0
+  },
+  "due_k": [
+   2,
+   6
+  ],
+  "name": "noisy",
+  "p_noise": {
+   "sigma": 0.5
+  }
+ },
+ "train_scen_id": 2,
+ "train_ns": 1,
+ "normalizer": "configs/v2/normalizer_common.json",
+ "validation_set": "noisy ns=2 n=100",
+ "config": "v2",
+ "tag": "e5",
+ "started": "2026-12-09T17:06:22",
+ "wall_seconds": 438.2371729000006,
+ "eval_seconds": 142.23407570000563,
+ "train_seconds_excl_eval": 296.00309719999495,
+ "decision_steps": 300000,
+ "episodes": 2175,
+ "jobs_processed": 521376,
+ "skipped_streams": 0,
+ "counters_v2": {
+  "environment_resets": 2175,
+  "episodes_started": 2175,
+  "episodes_completed": 2173,
+  "jobs_generated": 521376,
+  "jobs_started": 520958,
+  "jobs_completed": 520898,
+  "agent_decisions": 300000,
+  "automatic_dispatches": 220958
+ },
+ "gradient_updates": 73750,
+ "decisions_by_component": {
+  "noisy": 300000
+ },
+ "best_step": 200000,
+ "best_val_mean_wait": 2.041583801802193,
+ "model_files": [
+  "best.zip",
+  "final.zip"
+ ],
+ "finished": "2026-12-09T17:13:41"
+}

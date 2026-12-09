@@ -249,7 +249,6 @@ def figures(H1, MN, G, HR, NR):
     ax.axhline(0, color="k", lw=0.8)
     ax.set_xticks(x, MAIN)
     ax.set_ylabel("mean waiting vs SPT [%]")
-    ax.set_title("v2: learned selectors (10 seeds, best-validation checkpoints) and the headroom of rule switching")
     ax.legend(ncol=3, loc="upper center", bbox_to_anchor=(0.5, -0.12), frameon=False)
     fig.tight_layout()
     for e in ("pdf", "png"):
@@ -269,7 +268,6 @@ def figures(H1, MN, G, HR, NR):
     ax.axhline(0, color="k", lw=0.8)
     ax.set_xticks(x, MAIN)
     ax.set_ylabel("Mixed − Normal [% of SPT]")
-    ax.set_title("v2 controlled comparison: common normaliser and common validation set")
     ax.legend(ncol=5, loc="upper center", bbox_to_anchor=(0.5, -0.12), frameon=False)
     fig.tight_layout()
     for e in ("pdf", "png"):

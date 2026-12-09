@@ -1,6 +1,6 @@
 {
  "run_id": "e5_ppo_noisy_s1000",
- "status": "running",
+ "status": "completed",
  "code_version": "d3486f162c786956",
  "packages": {
   "python": "3.12.4",
@@ -54,5 +54,33 @@
  "validation_set": "noisy ns=2 n=100",
  "config": "v2",
  "tag": "e5",
- "started": "2026-12-09T15:45:11"
+ "started": "2026-12-09T15:45:11",
+ "wall_seconds": 650.4570688999956,
+ "eval_seconds": 219.69727260000218,
+ "train_seconds_excl_eval": 430.75979629999347,
+ "decision_steps": 301056,
+ "episodes": 2183,
+ "jobs_processed": 524080,
+ "skipped_streams": 0,
+ "counters_v2": {
+  "environment_resets": 2183,
+  "episodes_started": 2183,
+  "episodes_completed": 2181,
+  "jobs_generated": 524080,
+  "jobs_started": 523807,
+  "jobs_completed": 523594,
+  "agent_decisions": 301056,
+  "automatic_dispatches": 222751
+ },
+ "gradient_updates": 1470,
+ "decisions_by_component": {
+  "noisy": 301056
+ },
+ "best_step": 160000,
+ "best_val_mean_wait": 2.046236247114852,
+ "model_files": [
+  "best.zip",
+  "final.zip"
+ ],
+ "finished": "2026-12-09T15:56:02"
 }

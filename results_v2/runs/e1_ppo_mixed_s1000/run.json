@@ -1,6 +1,6 @@
 {
  "run_id": "e1_ppo_mixed_s1000",
- "status": "running",
+ "status": "completed",
  "code_version": "d3486f162c786956",
  "packages": {
   "python": "3.12.4",
@@ -102,5 +102,35 @@
  "validation_set": "common ns=2 n=202",
  "config": "v2",
  "tag": "e1",
- "started": "2026-12-09T15:45:11"
+ "started": "2026-12-09T15:45:11",
+ "wall_seconds": 876.303482400006,
+ "eval_seconds": 449.7180865999908,
+ "train_seconds_excl_eval": 426.58539580001525,
+ "decision_steps": 301056,
+ "episodes": 1999,
+ "jobs_processed": 491517,
+ "skipped_streams": 0,
+ "counters_v2": {
+  "environment_resets": 1999,
+  "episodes_started": 1999,
+  "episodes_completed": 1997,
+  "jobs_generated": 491517,
+  "jobs_started": 491069,
+  "jobs_completed": 491040,
+  "agent_decisions": 301056,
+  "automatic_dispatches": 190013
+ },
+ "gradient_updates": 1470,
+ "decisions_by_component": {
+  "2": 88919,
+  "0": 90207,
+  "1": 121930
+ },
+ "best_step": 230000,
+ "best_val_mean_wait": 2.048677952841673,
+ "model_files": [
+  "best.zip",
+  "final.zip"
+ ],
+ "finished": "2026-12-09T15:59:48"
 }

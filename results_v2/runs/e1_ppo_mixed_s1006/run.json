@@ -1,0 +1,136 @@
+{
+ "run_id": "e1_ppo_mixed_s1006",
+ "status": "completed",
+ "code_version": "0c63e6218fbb0997",
+ "packages": {
+  "python": "3.12.4",
+  "gymnasium": "1.0.0",
+  "stable_baselines3": "2.4.1",
+  "torch": "2.15.0+cpu",
+  "numpy": "1.26.4",
+  "pandas": "3.0.6",
+  "scipy": "1.17.1"
+ },
+ "algo": "ppo",
+ "regime": "mixed",
+ "seed": 1006,
+ "hyperparameters": {
+  "learning_rate": 0.0003,
+  "n_steps": 2048,
+  "batch_size": 64,
+  "n_epochs": 10,
+  "gamma": 0.9,
+  "gae_lambda": 0.95,
+  "clip_range": 0.2,
+  "ent_coef": 0.01,
+  "net_arch": [
+   64,
+   64
+  ]
+ },
+ "reward_scale": 5.0,
+ "train_steps": 300000,
+ "eval_freq": 10000,
+ "workload": {
+  "name": "mixed",
+  "probs": [
+   1,
+   1,
+   1
+  ],
+  "components": [
+   {
+    "T_arr": 300,
+    "arrival_rate": 0.8,
+    "processing": {
+     "kind": "lognormal",
+     "mean": 1.0,
+     "cv": 1.0
+    },
+    "due_k": [
+     2,
+     6
+    ],
+    "name": "normal"
+   },
+   {
+    "T_arr": 300,
+    "arrival_rate": 0.8,
+    "processing": {
+     "kind": "lognormal",
+     "mean": 1.0,
+     "cv": 1.0
+    },
+    "due_k": [
+     2,
+     6
+    ],
+    "name": "burst_in",
+    "burst": {
+     "mult": [
+      1.5,
+      2.5
+     ],
+     "dur": [
+      15,
+      30
+     ]
+    }
+   },
+   {
+    "T_arr": 300,
+    "arrival_rate": 0.8,
+    "processing": {
+     "kind": "lognormal",
+     "mean": 1.0,
+     "cv": [
+      0.5,
+      2.0
+     ]
+    },
+    "due_k": [
+     2,
+     6
+    ],
+    "name": "cv_in"
+   }
+  ]
+ },
+ "train_scen_id": 1,
+ "train_ns": 1,
+ "normalizer": "configs/v2/normalizer_common.json",
+ "validation_set": "common ns=2 n=202",
+ "config": "v2",
+ "tag": "e1",
+ "started": "2026-12-09T16:48:34",
+ "wall_seconds": 860.2674063000013,
+ "eval_seconds": 440.7543765999799,
+ "train_seconds_excl_eval": 419.51302970002143,
+ "decision_steps": 301056,
+ "episodes": 1998,
+ "jobs_processed": 491803,
+ "skipped_streams": 0,
+ "counters_v2": {
+  "environment_resets": 1998,
+  "episodes_started": 1998,
+  "episodes_completed": 1996,
+  "jobs_generated": 491803,
+  "jobs_started": 491499,
+  "jobs_completed": 491295,
+  "agent_decisions": 301056,
+  "automatic_dispatches": 190443
+ },
+ "gradient_updates": 1470,
+ "decisions_by_component": {
+  "0": 86839,
+  "2": 92516,
+  "1": 121701
+ },
+ "best_step": 110000,
+ "best_val_mean_wait": 2.042813074974689,
+ "model_files": [
+  "best.zip",
+  "final.zip"
+ ],
+ "finished": "2026-12-09T17:02:55"
+}

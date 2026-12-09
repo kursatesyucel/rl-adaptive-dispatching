@@ -13,3 +13,230 @@
 15:45:06 start e2g10_ppo_s1000
 15:45:06 start e1_dqn_normal_s1001
 15:45:06 start e1_dqn_mixed_s1001
+15:52:48 ok e5_dqn_noisy_s1000 (106 pending, 13 running)
+15:52:48 start e5_dqn_noisy_s1001
+15:55:16 ok e2g099_dqn_s1000 (105 pending, 13 running)
+15:55:16 start e2g099_dqn_s1001
+15:55:18 ok e2g10_dqn_s1000 (104 pending, 13 running)
+15:55:18 ok e1_dqn_mixed_s1001 (104 pending, 12 running)
+15:55:18 start e2g0999_dqn_s1001
+15:55:18 start e2g10_dqn_s1001
+15:55:20 ok e1_dqn_normal_s1000 (102 pending, 13 running)
+15:55:20 ok e1_dqn_mixed_s1000 (102 pending, 12 running)
+15:55:20 ok e1_dqn_normal_s1001 (102 pending, 11 running)
+15:55:20 start e1_ppo_normal_s1001
+15:55:20 start e1_ppo_mixed_s1001
+15:55:20 start e5_ppo_noisy_s1001
+15:55:22 ok e2g0999_dqn_s1000 (99 pending, 13 running)
+15:55:22 start e2g099_ppo_s1001
+15:56:04 ok e5_ppo_noisy_s1000 (98 pending, 13 running)
+15:56:04 start e2g0999_ppo_s1001
+15:59:50 ok e1_ppo_mixed_s1000 (97 pending, 13 running)
+15:59:50 start e2g10_ppo_s1001
+15:59:56 ok e2g099_ppo_s1000 (96 pending, 13 running)
+15:59:56 ok e2g0999_ppo_s1000 (96 pending, 12 running)
+15:59:57 start e1_dqn_normal_s1002
+15:59:57 start e1_dqn_mixed_s1002
+15:59:59 ok e1_ppo_normal_s1000 (94 pending, 13 running)
+15:59:59 start e5_dqn_noisy_s1002
+16:00:03 ok e2g10_ppo_s1000 (93 pending, 13 running)
+16:00:03 start e2g099_dqn_s1002
+16:00:25 ok e5_dqn_noisy_s1001 (92 pending, 13 running)
+16:00:25 start e2g0999_dqn_s1002
+16:05:27 ok e2g099_dqn_s1001 (91 pending, 13 running)
+16:05:27 ok e2g0999_dqn_s1001 (91 pending, 12 running)
+16:05:27 start e2g10_dqn_s1002
+16:05:27 start e1_ppo_normal_s1002
+16:05:31 ok e2g10_dqn_s1001 (89 pending, 13 running)
+16:05:31 start e1_ppo_mixed_s1002
+16:06:13 ok e5_ppo_noisy_s1001 (88 pending, 13 running)
+16:06:13 start e5_ppo_noisy_s1002
+16:07:35 ok e5_dqn_noisy_s1002 (87 pending, 13 running)
+16:07:35 start e2g099_ppo_s1002
+16:10:01 ok e1_ppo_mixed_s1001 (86 pending, 13 running)
+16:10:01 start e2g0999_ppo_s1002
+16:10:05 ok e1_dqn_normal_s1002 (85 pending, 13 running)
+16:10:05 ok e1_dqn_mixed_s1002 (85 pending, 12 running)
+16:10:05 start e2g10_ppo_s1002
+16:10:05 start e1_dqn_normal_s1003
+16:10:07 ok e1_ppo_normal_s1001 (83 pending, 13 running)
+16:10:07 ok e2g099_ppo_s1001 (83 pending, 12 running)
+16:10:07 start e1_dqn_mixed_s1003
+16:10:07 start e5_dqn_noisy_s1003
+16:10:13 ok e2g099_dqn_s1002 (81 pending, 13 running)
+16:10:13 start e2g099_dqn_s1003
+16:10:41 ok e2g0999_dqn_s1002 (80 pending, 13 running)
+16:10:41 start e2g0999_dqn_s1003
+16:10:59 ok e2g0999_ppo_s1001 (79 pending, 13 running)
+16:10:59 start e2g10_dqn_s1003
+16:15:31 ok e2g10_ppo_s1001 (78 pending, 13 running)
+16:15:31 start e1_ppo_normal_s1003
+16:16:31 ok e2g10_dqn_s1002 (77 pending, 13 running)
+16:16:31 start e1_ppo_mixed_s1003
+16:18:23 ok e5_ppo_noisy_s1002 (76 pending, 13 running)
+16:18:23 start e5_ppo_noisy_s1003
+16:18:55 ok e5_dqn_noisy_s1003 (75 pending, 13 running)
+16:18:55 start e2g099_ppo_s1003
+16:21:53 ok e1_dqn_mixed_s1003 (74 pending, 13 running)
+16:21:53 start e2g0999_ppo_s1003
+16:21:57 ok e1_ppo_mixed_s1002 (73 pending, 13 running)
+16:21:57 ok e1_dqn_normal_s1003 (73 pending, 12 running)
+16:21:57 start e2g10_ppo_s1003
+16:21:57 start e1_dqn_normal_s1004
+16:21:59 ok e1_ppo_normal_s1002 (71 pending, 13 running)
+16:21:59 start e1_dqn_mixed_s1004
+16:22:13 ok e2g099_dqn_s1003 (70 pending, 13 running)
+16:22:13 start e5_dqn_noisy_s1004
+16:22:43 ok e2g0999_dqn_s1003 (69 pending, 13 running)
+16:22:43 start e2g099_dqn_s1004
+16:22:59 ok e2g10_dqn_s1003 (68 pending, 13 running)
+16:22:59 start e2g0999_dqn_s1004
+16:24:31 ok e2g099_ppo_s1002 (67 pending, 13 running)
+16:24:31 start e2g10_dqn_s1004
+16:26:53 ok e2g10_ppo_s1002 (66 pending, 13 running)
+16:26:53 start e1_ppo_normal_s1004
+16:27:09 ok e2g0999_ppo_s1002 (65 pending, 13 running)
+16:27:09 start e1_ppo_mixed_s1004
+16:30:33 ok e5_ppo_noisy_s1003 (64 pending, 13 running)
+16:30:33 start e5_ppo_noisy_s1004
+16:30:39 ok e5_dqn_noisy_s1004 (63 pending, 13 running)
+16:30:39 start e2g099_ppo_s1004
+16:31:51 ok e1_ppo_normal_s1003 (62 pending, 13 running)
+16:31:51 start e2g0999_ppo_s1004
+16:32:59 ok e1_dqn_normal_s1004 (61 pending, 13 running)
+16:32:59 start e2g10_ppo_s1004
+16:33:01 ok e1_ppo_mixed_s1003 (60 pending, 13 running)
+16:33:01 start e1_dqn_normal_s1005
+16:33:11 ok e1_dqn_mixed_s1004 (59 pending, 13 running)
+16:33:11 start e1_dqn_mixed_s1005
+16:33:52 ok e2g099_dqn_s1004 (58 pending, 13 running)
+16:33:52 start e5_dqn_noisy_s1005
+16:34:08 ok e2g0999_dqn_s1004 (57 pending, 13 running)
+16:34:08 start e2g099_dqn_s1005
+16:35:12 ok e2g099_ppo_s1003 (56 pending, 13 running)
+16:35:12 start e2g0999_dqn_s1005
+16:35:36 ok e2g10_dqn_s1004 (55 pending, 13 running)
+16:35:36 start e2g10_dqn_s1005
+16:38:02 ok e2g10_ppo_s1003 (54 pending, 13 running)
+16:38:02 start e1_ppo_normal_s1005
+16:38:06 ok e2g0999_ppo_s1003 (53 pending, 13 running)
+16:38:06 start e1_ppo_mixed_s1005
+16:41:56 ok e5_dqn_noisy_s1005 (52 pending, 13 running)
+16:41:56 start e5_ppo_noisy_s1005
+16:42:04 ok e5_ppo_noisy_s1004 (51 pending, 13 running)
+16:42:04 start e2g099_ppo_s1005
+16:42:38 ok e1_ppo_normal_s1004 (50 pending, 13 running)
+16:42:38 start e2g0999_ppo_s1005
+16:42:50 ok e1_ppo_mixed_s1004 (49 pending, 13 running)
+16:42:50 start e2g10_ppo_s1005
+16:43:46 ok e1_dqn_normal_s1005 (48 pending, 13 running)
+16:43:46 start e1_dqn_normal_s1006
+16:44:00 ok e1_dqn_mixed_s1005 (47 pending, 13 running)
+16:44:00 start e1_dqn_mixed_s1006
+16:44:54 ok e2g099_dqn_s1005 (46 pending, 13 running)
+16:44:54 start e5_dqn_noisy_s1006
+16:45:50 ok e2g0999_dqn_s1005 (45 pending, 13 running)
+16:45:50 start e2g099_dqn_s1006
+16:46:16 ok e2g099_ppo_s1004 (44 pending, 13 running)
+16:46:16 start e2g0999_dqn_s1006
+16:46:20 ok e2g10_dqn_s1005 (43 pending, 13 running)
+16:46:20 start e2g10_dqn_s1006
+16:47:30 ok e2g0999_ppo_s1004 (42 pending, 13 running)
+16:47:30 start e1_ppo_normal_s1006
+16:48:30 ok e2g10_ppo_s1004 (41 pending, 13 running)
+16:48:30 start e1_ppo_mixed_s1006
+16:52:26 ok e5_dqn_noisy_s1006 (40 pending, 13 running)
+16:52:26 start e5_ppo_noisy_s1006
+16:52:48 ok e5_ppo_noisy_s1005 (39 pending, 13 running)
+16:52:48 start e2g099_ppo_s1006
+16:53:02 ok e1_ppo_normal_s1005 (38 pending, 13 running)
+16:53:02 ok e1_ppo_mixed_s1005 (38 pending, 12 running)
+16:53:02 start e2g0999_ppo_s1006
+16:53:02 start e2g10_ppo_s1006
+16:53:54 ok e1_dqn_normal_s1006 (36 pending, 13 running)
+16:53:54 start e1_dqn_normal_s1007
+16:54:06 ok e1_dqn_mixed_s1006 (35 pending, 13 running)
+16:54:06 start e1_dqn_mixed_s1007
+16:55:58 ok e2g099_dqn_s1006 (34 pending, 13 running)
+16:55:58 start e5_dqn_noisy_s1007
+16:56:20 ok e2g0999_dqn_s1006 (33 pending, 13 running)
+16:56:20 start e2g099_dqn_s1007
+16:56:30 ok e2g10_dqn_s1006 (32 pending, 13 running)
+16:56:30 start e2g0999_dqn_s1007
+16:56:46 ok e2g099_ppo_s1005 (31 pending, 13 running)
+16:56:46 start e2g10_dqn_s1007
+16:57:18 ok e2g0999_ppo_s1005 (30 pending, 13 running)
+16:57:18 start e1_ppo_normal_s1007
+16:57:38 ok e2g10_ppo_s1005 (29 pending, 13 running)
+16:57:38 start e1_ppo_mixed_s1007
+17:02:00 ok e1_ppo_normal_s1006 (28 pending, 13 running)
+17:02:00 start e5_ppo_noisy_s1007
+17:02:56 ok e1_ppo_mixed_s1006 (27 pending, 13 running)
+17:02:56 start e2g099_ppo_s1007
+17:03:02 ok e5_ppo_noisy_s1006 (26 pending, 13 running)
+17:03:02 start e2g0999_ppo_s1007
+17:03:22 ok e5_dqn_noisy_s1007 (25 pending, 13 running)
+17:03:22 start e2g10_ppo_s1007
+17:03:52 ok e1_dqn_normal_s1007 (24 pending, 13 running)
+17:03:52 start e1_dqn_normal_s1008
+17:04:04 ok e1_dqn_mixed_s1007 (23 pending, 13 running)
+17:04:04 start e1_dqn_mixed_s1008
+17:06:18 ok e2g099_dqn_s1007 (22 pending, 13 running)
+17:06:18 start e5_dqn_noisy_s1008
+17:06:30 ok e2g0999_dqn_s1007 (21 pending, 13 running)
+17:06:30 start e2g099_dqn_s1008
+17:06:50 ok e2g10_dqn_s1007 (20 pending, 13 running)
+17:06:50 start e2g0999_dqn_s1008
+17:07:16 ok e2g099_ppo_s1006 (19 pending, 13 running)
+17:07:16 start e2g10_dqn_s1008
+17:07:26 ok e2g0999_ppo_s1006 (18 pending, 13 running)
+17:07:26 start e1_ppo_normal_s1008
+17:07:32 ok e2g10_ppo_s1006 (17 pending, 13 running)
+17:07:32 start e1_ppo_mixed_s1008
+17:11:36 ok e1_ppo_normal_s1007 (16 pending, 13 running)
+17:11:36 start e5_ppo_noisy_s1008
+17:12:04 ok e1_ppo_mixed_s1007 (15 pending, 13 running)
+17:12:04 start e2g099_ppo_s1008
+17:12:36 ok e5_ppo_noisy_s1007 (14 pending, 13 running)
+17:12:36 start e2g0999_ppo_s1008
+17:13:42 ok e5_dqn_noisy_s1008 (13 pending, 13 running)
+17:13:42 start e2g10_ppo_s1008
+17:13:49 ok e1_dqn_normal_s1008 (12 pending, 13 running)
+17:13:49 start e1_dqn_normal_s1009
+17:14:03 ok e1_dqn_mixed_s1008 (11 pending, 13 running)
+17:14:03 start e1_dqn_mixed_s1009
+17:16:27 ok e2g099_dqn_s1008 (10 pending, 13 running)
+17:16:27 start e5_dqn_noisy_s1009
+17:16:51 ok e2g0999_dqn_s1008 (9 pending, 13 running)
+17:16:51 start e2g099_dqn_s1009
+17:17:19 ok e2g10_dqn_s1008 (8 pending, 13 running)
+17:17:19 start e2g0999_dqn_s1009
+17:17:23 ok e2g099_ppo_s1007 (7 pending, 13 running)
+17:17:23 start e2g10_dqn_s1009
+17:17:29 ok e2g0999_ppo_s1007 (6 pending, 13 running)
+17:17:29 start e1_ppo_normal_s1009
+17:17:53 ok e2g10_ppo_s1007 (5 pending, 13 running)
+17:17:53 start e1_ppo_mixed_s1009
+17:21:45 ok e1_ppo_normal_s1008 (4 pending, 13 running)
+17:21:45 start e5_ppo_noisy_s1009
+17:21:53 ok e1_ppo_mixed_s1008 (3 pending, 13 running)
+17:21:53 start e2g099_ppo_s1009
+17:22:15 ok e5_ppo_noisy_s1008 (2 pending, 13 running)
+17:22:15 start e2g0999_ppo_s1009
+17:23:45 ok e1_dqn_normal_s1009 (1 pending, 13 running)
+17:23:45 start e2g10_ppo_s1009
+17:23:51 ok e5_dqn_noisy_s1009 (0 pending, 13 running)
+17:24:01 ok e1_dqn_mixed_s1009 (0 pending, 12 running)
+17:26:27 ok e2g099_ppo_s1008 (0 pending, 11 running)
+17:26:39 ok e2g099_dqn_s1009 (0 pending, 10 running)
+17:26:57 ok e2g0999_ppo_s1008 (0 pending, 9 running)
+17:27:09 ok e2g0999_dqn_s1009 (0 pending, 8 running)
+17:27:09 ok e2g10_dqn_s1009 (0 pending, 7 running)
+17:27:53 ok e2g10_ppo_s1008 (0 pending, 6 running)
+17:30:51 ok e1_ppo_normal_s1009 (0 pending, 5 running)
+17:31:13 ok e1_ppo_mixed_s1009 (0 pending, 4 running)
+17:31:13 ok e5_ppo_noisy_s1009 (0 pending, 3 running)
+17:34:01 ok e2g099_ppo_s1009 (0 pending, 2 running)
+17:34:15 ok e2g0999_ppo_s1009 (0 pending, 1 running)
+17:35:17 ok e2g10_ppo_s1009 (0 pending, 0 running)
+QUEUE DONE; failed: []

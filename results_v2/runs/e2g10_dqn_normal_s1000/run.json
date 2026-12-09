@@ -1,6 +1,6 @@
 {
  "run_id": "e2g10_dqn_normal_s1000",
- "status": "running",
+ "status": "completed",
  "code_version": "d3486f162c786956",
  "packages": {
   "python": "3.12.4",
@@ -53,5 +53,33 @@
  "validation_set": "common ns=2 n=202",
  "config": "v2",
  "tag": "e2g10",
- "started": "2026-12-09T15:45:11"
+ "started": "2026-12-09T15:45:11",
+ "wall_seconds": 605.0364989000009,
+ "eval_seconds": 299.7109935000117,
+ "train_seconds_excl_eval": 305.3255053999892,
+ "decision_steps": 300000,
+ "episodes": 2185,
+ "jobs_processed": 523945,
+ "skipped_streams": 0,
+ "counters_v2": {
+  "environment_resets": 2185,
+  "episodes_started": 2185,
+  "episodes_completed": 2183,
+  "jobs_generated": 523945,
+  "jobs_started": 523711,
+  "jobs_completed": 523427,
+  "agent_decisions": 300000,
+  "automatic_dispatches": 223711
+ },
+ "gradient_updates": 73750,
+ "decisions_by_component": {
+  "normal": 300000
+ },
+ "best_step": 40000,
+ "best_val_mean_wait": 2.0434786831681317,
+ "model_files": [
+  "best.zip",
+  "final.zip"
+ ],
+ "finished": "2026-12-09T15:55:16"
 }

@@ -14,6 +14,7 @@ BASE_ENTROPY = 20261207
 NS_TRAIN, NS_VAL, NS_TEST, NS_PILOT, NS_NORM, NS_ACTION = 1, 2, 3, 4, 5, 9
 # revision v2 namespaces (protocol v2): new test set, small exact-oracle instances, latency benchmark
 NS_BENCH, NS_TEST_V2, NS_SMALL_V2 = 8, 10, 11
+NS_TEST_V3 = 12  # revision v3 independent test set (protocol v3)
 
 
 @dataclass

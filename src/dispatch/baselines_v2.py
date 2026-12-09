@@ -64,28 +64,47 @@ class RolloutOracle:
 
 
 def exact_oracle(stream, max_nodes=2_000_000):
-    """Minimum total waiting over all rule sequences (distinct job choices only). Returns (W, nodes)."""
-    nodes = 0
+    """Minimum total waiting over all rule sequences (distinct job choices only). Returns (W, nodes).
 
-    def rec(sim):
+    Exact dynamic programming: at a decision epoch the server is idle and the future depends only on
+    (t, set of queued jobs, index of the next arrival), so the optimal cost-to-go is memoised on that key.
+    Equivalent to exhaustive enumeration (tests/test_v2_baselines.py) but far cheaper."""
+    nodes = 0
+    memo = {}
+
+    def rec(sim):  # returns optimal additional waiting from this decision epoch
         nonlocal nodes
+        key = (sim.t, frozenset(sim.queue), sim.next_arr)
+        if key in memo:
+            return memo[key]
         nodes += 1
         if nodes > max_nodes:
             raise RuntimeError("too many nodes")
+        w0 = sim.wait_integral
         best = np.inf
         for j in dict.fromkeys(sim.candidates()):
             c = sim.clone()
-            if c.step_job(j):
-                v = rec(c)
-            else:
-                v = c.wait_integral
+            v = rec(c) + (c.wait_integral - w0) if c.step_job(j) else c.wait_integral - w0
             best = min(best, v)
+        memo[key] = best
         return best
 
     sim = DispatchSim(stream)
     if not sim.reset():
         return sim.wait_integral, 1
-    return rec(sim), nodes
+    return sim.wait_integral + rec(sim), nodes
+
+
+def exact_oracle_bruteforce(stream):
+    """Plain enumeration (tests only)."""
+    def rec(sim):
+        best = np.inf
+        for j in dict.fromkeys(sim.candidates()):
+            c = sim.clone()
+            best = min(best, rec(c) if c.step_job(j) else c.wait_integral)
+        return best
+    sim = DispatchSim(stream)
+    return rec(sim) if sim.reset() else sim.wait_integral
 
 
 class JobRule:

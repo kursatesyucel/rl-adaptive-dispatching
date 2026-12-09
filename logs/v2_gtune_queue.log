@@ -1,0 +1,74 @@
+15:23:59 queue 36 jobs
+15:23:59 start gtune-g099-lr0.0001_dqn_s100
+15:23:59 start gtune-g099-lr0.0001_dqn_s101
+15:23:59 start gtune-g099-lr0.0005_dqn_s100
+15:23:59 start gtune-g099-lr0.0005_dqn_s101
+15:23:59 start gtune-g099-lr0.001_dqn_s100
+15:23:59 start gtune-g099-lr0.001_dqn_s101
+15:23:59 start gtune-g0999-lr0.0001_dqn_s100
+15:23:59 start gtune-g0999-lr0.0001_dqn_s101
+15:23:59 start gtune-g0999-lr0.0005_dqn_s100
+15:23:59 start gtune-g0999-lr0.0005_dqn_s101
+15:23:59 start gtune-g0999-lr0.001_dqn_s100
+15:23:59 start gtune-g0999-lr0.001_dqn_s101
+15:23:59 start gtune-g10-lr0.0001_dqn_s100
+15:23:59 start gtune-g10-lr0.0001_dqn_s101
+15:29:21 ok gtune-g10-lr0.0001_dqn_s101 (22 pending, 13 running)
+15:29:21 start gtune-g10-lr0.0005_dqn_s100
+15:29:23 ok gtune-g099-lr0.0001_dqn_s100 (21 pending, 13 running)
+15:29:23 ok gtune-g099-lr0.0001_dqn_s101 (21 pending, 12 running)
+15:29:23 ok gtune-g099-lr0.0005_dqn_s100 (21 pending, 11 running)
+15:29:23 ok gtune-g099-lr0.001_dqn_s101 (21 pending, 10 running)
+15:29:23 ok gtune-g0999-lr0.0001_dqn_s100 (21 pending, 9 running)
+15:29:23 ok gtune-g0999-lr0.0001_dqn_s101 (21 pending, 8 running)
+15:29:23 ok gtune-g0999-lr0.0005_dqn_s100 (21 pending, 7 running)
+15:29:23 ok gtune-g0999-lr0.001_dqn_s100 (21 pending, 6 running)
+15:29:23 ok gtune-g10-lr0.0001_dqn_s100 (21 pending, 5 running)
+15:29:24 start gtune-g10-lr0.0005_dqn_s101
+15:29:24 start gtune-g10-lr0.001_dqn_s100
+15:29:24 start gtune-g10-lr0.001_dqn_s101
+15:29:24 start gtune-g099-lr0.0001_ppo_s100
+15:29:24 start gtune-g099-lr0.0001_ppo_s101
+15:29:24 start gtune-g099-lr0.0003_ppo_s100
+15:29:24 start gtune-g099-lr0.0003_ppo_s101
+15:29:24 start gtune-g099-lr0.001_ppo_s100
+15:29:24 start gtune-g099-lr0.001_ppo_s101
+15:29:26 ok gtune-g099-lr0.0005_dqn_s101 (12 pending, 13 running)
+15:29:26 ok gtune-g099-lr0.001_dqn_s100 (12 pending, 12 running)
+15:29:26 ok gtune-g0999-lr0.001_dqn_s101 (12 pending, 11 running)
+15:29:26 start gtune-g0999-lr0.0001_ppo_s100
+15:29:26 start gtune-g0999-lr0.0001_ppo_s101
+15:29:26 start gtune-g0999-lr0.0003_ppo_s100
+15:29:30 ok gtune-g0999-lr0.0005_dqn_s101 (9 pending, 13 running)
+15:29:30 start gtune-g0999-lr0.0003_ppo_s101
+15:35:04 ok gtune-g10-lr0.0005_dqn_s100 (8 pending, 13 running)
+15:35:04 start gtune-g0999-lr0.001_ppo_s100
+15:35:06 ok gtune-g10-lr0.001_dqn_s100 (7 pending, 13 running)
+15:35:06 ok gtune-g10-lr0.001_dqn_s101 (7 pending, 12 running)
+15:35:06 start gtune-g0999-lr0.001_ppo_s101
+15:35:06 start gtune-g10-lr0.0001_ppo_s100
+15:35:08 ok gtune-g10-lr0.0005_dqn_s101 (5 pending, 13 running)
+15:35:08 start gtune-g10-lr0.0001_ppo_s101
+15:37:50 ok gtune-g099-lr0.0003_ppo_s100 (4 pending, 13 running)
+15:37:50 ok gtune-g099-lr0.0003_ppo_s101 (4 pending, 12 running)
+15:37:50 start gtune-g10-lr0.0003_ppo_s100
+15:37:50 start gtune-g10-lr0.0003_ppo_s101
+15:37:52 ok gtune-g099-lr0.0001_ppo_s101 (2 pending, 13 running)
+15:37:52 ok gtune-g099-lr0.001_ppo_s100 (2 pending, 12 running)
+15:37:52 start gtune-g10-lr0.001_ppo_s100
+15:37:52 start gtune-g10-lr0.001_ppo_s101
+15:37:54 ok gtune-g099-lr0.0001_ppo_s100 (0 pending, 13 running)
+15:37:56 ok gtune-g099-lr0.001_ppo_s101 (0 pending, 12 running)
+15:37:58 ok gtune-g0999-lr0.0001_ppo_s101 (0 pending, 11 running)
+15:38:00 ok gtune-g0999-lr0.0001_ppo_s100 (0 pending, 10 running)
+15:38:00 ok gtune-g0999-lr0.0003_ppo_s101 (0 pending, 9 running)
+15:38:02 ok gtune-g0999-lr0.0003_ppo_s100 (0 pending, 8 running)
+15:42:24 ok gtune-g0999-lr0.001_ppo_s100 (0 pending, 7 running)
+15:42:26 ok gtune-g10-lr0.0001_ppo_s101 (0 pending, 6 running)
+15:42:32 ok gtune-g0999-lr0.001_ppo_s101 (0 pending, 5 running)
+15:42:32 ok gtune-g10-lr0.0001_ppo_s100 (0 pending, 4 running)
+15:44:16 ok gtune-g10-lr0.0003_ppo_s101 (0 pending, 3 running)
+15:44:16 ok gtune-g10-lr0.001_ppo_s100 (0 pending, 2 running)
+15:44:18 ok gtune-g10-lr0.001_ppo_s101 (0 pending, 1 running)
+15:44:20 ok gtune-g10-lr0.0003_ppo_s100 (0 pending, 0 running)
+QUEUE DONE; failed: []

@@ -46,7 +46,7 @@ env/venv/Scripts/python.exe scripts/demo.py --list                  # available 
 ```
 
 ## Presentation
-`presentation/sunum.html` — open in a browser (works offline). Arrow keys to navigate, **S** for
+`presentation/sunum.html` — a single self-contained file (slides, images and reveal.js embedded); download it and open it in a browser, works offline. Arrow keys to navigate, **S** for
 speaker notes, **F** for full screen. Source: `presentation/sunum.md`; after editing it run
 `python presentation/build.py`.
 

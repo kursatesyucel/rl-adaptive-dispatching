@@ -1,8 +1,11 @@
 """Build presentation/sunum.html from presentation/sunum.md (reveal.js, works offline).
 
-The Markdown is embedded in the HTML because browsers block loading a separate .md file
-from a local (file://) page.   Usage:  python presentation/build.py
+The output is ONE self-contained file: the Markdown, reveal.js, its CSS and every image
+(as base64) are embedded, so sunum.html can be copied anywhere and opened by double-click.
+Usage:  python presentation/build.py
 """
+import base64
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -13,9 +16,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Öğrenilmiş Kural Seçici, İş Yükü Değişiminde Yardımcı Olur mu?</title>
-<link rel="stylesheet" href="vendor/reset.css">
-<link rel="stylesheet" href="vendor/reveal.css">
-<link rel="stylesheet" href="vendor/theme/white.css">
+<style>__CSS__</style>
 <style>
   :root {
     --r-main-font: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
@@ -55,9 +56,7 @@ __MARKDOWN__
 </textarea>
 </section>
 </div></div>
-<script src="vendor/reveal.js"></script>
-<script src="vendor/plugin/markdown.js"></script>
-<script src="vendor/plugin/notes.js"></script>
+<script>__JS__</script>
 <script>
   Reveal.initialize({
     hash: true, slideNumber: "c/t", transition: "fade", center: false,
@@ -74,7 +73,18 @@ def main():
     md = (HERE / "sunum.md").read_text(encoding="utf-8")
     if "</textarea>" in md:
         raise SystemExit("sunum.md must not contain </textarea>")
-    (HERE / "sunum.html").write_text(TEMPLATE.replace("__MARKDOWN__", md), encoding="utf-8")
+    def img(m):
+        f = HERE / m.group(1)
+        b64 = base64.b64encode(f.read_bytes()).decode()
+        return f'src="data:image/png;base64,{b64}"'
+    md = re.sub(r'src="(img/[^"]+\.png)"', img, md)
+    v = HERE / "vendor"
+    css = "\n".join((v / f).read_text(encoding="utf-8")
+                    for f in ("reset.css", "reveal.css", "theme/white.css"))
+    js = "\n;\n".join((v / f).read_text(encoding="utf-8").replace("</script", "<\\/script")
+                      for f in ("reveal.js", "plugin/markdown.js", "plugin/notes.js"))
+    html = TEMPLATE.replace("__CSS__", css).replace("__JS__", js).replace("__MARKDOWN__", md)
+    (HERE / "sunum.html").write_text(html, encoding="utf-8")
     print("wrote", HERE / "sunum.html")
 
 

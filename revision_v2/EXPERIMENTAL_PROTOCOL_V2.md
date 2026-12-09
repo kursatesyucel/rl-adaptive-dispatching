@@ -130,4 +130,23 @@ like B-out may remain inconclusive, which will be reported as such.
 evaluation ≈ 1 h. Hardware and software as in v1 (`revision_v2/REPRODUCIBILITY_REPORT.md`).
 
 ## Amendments
-(none)
+
+### Amendment 1 (2026-12-09, before any v2 test stream was generated or evaluated)
+**Reason.** Pilot work on pilot-namespace streams (ns=4) showed (i) that exhaustive search can be replaced
+by an exact dynamic programme (the state at a decision epoch is (t, queued set, next arrival); verified
+equal to brute force in `tests/test_v2_baselines.py`), which solves many full-size streams, and (ii) that
+the one-step rollout can understate the attainable gain (one L-hi pilot stream: rollout 0.17%, exact
+0.64%). The rollout gain is therefore only a **lower** bound on the headroom of rule switching, and H2
+as frozen could not be decided from it.
+**Changes.**
+1. Headroom is reported with three quantities per stream (`scripts/v2/headroom_v2.py`):
+   rollout gain (lower bound); exact gain from the DP with a budget of 100 000 states per stream
+   (unsolved streams are counted and reported, never dropped silently); and the gain bound
+   1 − W_LB/W_SPT with W_LB from preemptive SRPT, a lower bound on the total waiting of *any*
+   non-preemptive policy (upper bound on any headroom, not only rule switching).
+2. H2 is restated: *rule switching cannot improve on SPT by 1% or more.* Supported in a scenario if the
+   rollout gain and the exact gain on solved streams are < 1% (upper 95% bound); the SRPT bound is
+   reported as context. Where many streams are unsolved, the conclusion for that scenario is
+   "inconclusive".
+3. E4 small instances: included in the same script (set S-hi, ns=11); `exact_oracle_check.py` dropped.
+No other part of the protocol changes.

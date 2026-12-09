@@ -1,0 +1,15 @@
+15:45:06 queue 120 jobs
+15:45:06 start e1_dqn_normal_s1000
+15:45:06 start e1_dqn_mixed_s1000
+15:45:06 start e5_dqn_noisy_s1000
+15:45:06 start e2g099_dqn_s1000
+15:45:06 start e2g0999_dqn_s1000
+15:45:06 start e2g10_dqn_s1000
+15:45:06 start e1_ppo_normal_s1000
+15:45:06 start e1_ppo_mixed_s1000
+15:45:06 start e5_ppo_noisy_s1000
+15:45:06 start e2g099_ppo_s1000
+15:45:06 start e2g0999_ppo_s1000
+15:45:06 start e2g10_ppo_s1000
+15:45:06 start e1_dqn_normal_s1001
+15:45:06 start e1_dqn_mixed_s1001

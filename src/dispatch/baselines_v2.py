@@ -127,3 +127,29 @@ def run_job_rule(stream, rule: JobRule) -> DispatchSim:
     while pending:
         pending = sim.step_job(rule.pick(sim))
     return sim
+
+
+def srpt_lower_bound(stream) -> float:
+    """Lower bound on total waiting of ANY non-preemptive schedule (any policy, full information):
+    preemptive SRPT minimises total flow time on one machine with release dates (Schrage 1968), and every
+    non-preemptive schedule is a feasible preemptive one; waiting = flow - processing for both.
+    Uses TRUE processing times."""
+    import heapq
+    a, p = stream.arrival, stream.processing
+    n = len(a)
+    t, i, heap, flow = 0.0, 0, [], 0.0
+    while i < n or heap:
+        if not heap:
+            t = max(t, a[i])
+        while i < n and a[i] <= t:
+            heapq.heappush(heap, (p[i], i))
+            i += 1
+        rem, j = heapq.heappop(heap)
+        nxt = a[i] if i < n else np.inf
+        if t + rem <= nxt:
+            t += rem
+            flow += t - a[j]
+        else:
+            heapq.heappush(heap, (rem - (nxt - t), j))
+            t = nxt
+    return float(flow - p.sum())

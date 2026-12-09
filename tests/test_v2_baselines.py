@@ -46,3 +46,16 @@ def test_tabular_all_spt_and_aging_zero_equal_spt():
     assert run_policy(js, TabularSelector([1] * 5)).wait_integral == spt
     assert run_job_rule(js, JobRule("aging", 0.0)).wait_integral == spt
     assert [q_bin(q) for q in (2, 3, 4, 5, 8, 9, 16, 17, 100)] == [0, 1, 1, 2, 2, 3, 3, 4, 4]
+
+
+def test_srpt_bound_below_exact_and_equal_when_no_contention():
+    from dispatch.baselines_v2 import srpt_lower_bound
+    from dispatch.workload import stream_from_lists
+    small = dict(SPEC, T_arr=12)
+    for i in range(25):
+        js = make_stream(small, 98, 4, i)
+        assert srpt_lower_bound(js) <= exact_oracle(js)[0] + 1e-9
+    js = stream_from_lists([0, 5, 10], [1, 1, 1], [9, 9, 9])
+    assert srpt_lower_bound(js) == 0.0
+    js = stream_from_lists([0, 0], [2, 1], [9, 9])           # optimal: short job first -> waiting 1
+    assert abs(srpt_lower_bound(js) - 1.0) < 1e-12

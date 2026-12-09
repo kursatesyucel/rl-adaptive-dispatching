@@ -1,0 +1,16 @@
+15:48:41 queue 8 jobs
+15:48:41 start eval_SPT
+15:48:41 start eval_FIFO
+15:48:41 start eval_EDD
+15:48:41 start eval_rr0
+15:48:41 start eval_rr1
+15:48:59 ok eval_SPT (3 pending, 4 running)
+15:48:59 start eval_rr2
+15:49:01 ok eval_EDD (2 pending, 4 running)
+15:49:01 start eval_HRRN
+15:49:03 ok eval_FIFO (1 pending, 4 running)
+15:49:03 start eval_Oracle-Rollout
+15:49:07 ok eval_rr0 (0 pending, 4 running)
+15:49:07 ok eval_rr1 (0 pending, 3 running)
+15:49:17 ok eval_HRRN (0 pending, 2 running)
+15:49:23 ok eval_rr2 (0 pending, 1 running)

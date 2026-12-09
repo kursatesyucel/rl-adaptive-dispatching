@@ -12,7 +12,101 @@
 Lisansüstü ders projesi · Makine Öğrenmesi · Aralık 2026
 
 Note:
-Merhaba. Bu projede şu soruyu soruyorum: bir pekiştirmeli öğrenme ajanı, her karar anında hazır bir dağıtım kuralı seçerek, en iyi sabit kuraldan daha iyi bir bekleme süresi elde edebilir mi? Ve farklı iş yükleriyle eğitmek, görülmemiş koşullarda işe yarar mı?
+Merhaba. Bu projede şu soruyu soruyorum: bir pekiştirmeli öğrenme ajanı, her karar anında hazır bir dağıtım kuralı seçerek, en iyi sabit kuraldan daha iyi bir bekleme süresi elde edebilir mi? Ve farklı iş yükleriyle eğitmek, görülmemiş koşullarda işe yarar mı? Önce kısaca pekiştirmeli öğrenmenin ne olduğunu anlatacağım.
+
+---
+
+## Pekiştirmeli öğrenme (RL) nedir?
+
+<svg viewBox="0 0 760 260" width="760" height="260" style="font-family:inherit">
+  <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+  <rect x="40" y="80" width="200" height="90" rx="14" fill="#e8f0fc" stroke="#1f6fd1" stroke-width="3"/>
+  <text x="140" y="120" text-anchor="middle" font-size="26" font-weight="bold" fill="#1f6fd1">Ajan</text>
+  <text x="140" y="150" text-anchor="middle" font-size="18" fill="#333">politika π(a | s)</text>
+  <rect x="520" y="80" width="200" height="90" rx="14" fill="#fdeee6" stroke="#e3622b" stroke-width="3"/>
+  <text x="620" y="120" text-anchor="middle" font-size="26" font-weight="bold" fill="#e3622b">Ortam</text>
+  <text x="620" y="150" text-anchor="middle" font-size="18" fill="#333">(simülatör)</text>
+  <path d="M240,105 C360,40 400,40 518,105" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#ah)"/>
+  <text x="380" y="45" text-anchor="middle" font-size="20">eylem a<tspan font-size="14" dy="5">t</tspan></text>
+  <path d="M520,150 C400,215 360,215 242,150" fill="none" stroke="#333" stroke-width="2.5" marker-end="url(#ah)"/>
+  <text x="380" y="235" text-anchor="middle" font-size="20">yeni durum s<tspan font-size="14" dy="5">t+1</tspan><tspan dy="-5">, ödül r</tspan><tspan font-size="14" dy="5">t</tspan></text>
+</svg>
+
+- Ajan **deneme-yanılma** ile öğrenir: doğru cevap verilmez, yalnızca **ödül** sinyali gelir
+- Amaç: tek adımlık değil, **uzun vadeli toplam ödülü** en büyük yapmak
+- Gözetimli öğrenmeden farkı: veri, ajanın kendi kararlarıyla üretilir
+
+Note:
+Pekiştirmeli öğrenmede bir ajan bir ortamla etkileşir. Her adımda ortamın durumunu görür, bir eylem seçer; ortam yeni bir duruma geçer ve bir ödül verir. Ajana "doğru eylem buydu" denmez; yalnızca ne kadar iyi gittiğini gösteren bir sayı alır. Hedef anlık ödül değil, gelecekteki toplam ödüldür; bu yüzden bugünkü bir karar ileride bedel ödetebilir. Gözetimli öğrenmeden temel farkı, verinin ajanın kendi davranışıyla üretilmesidir.
+
+---
+
+## Temel kavramlar
+
+| Kavram | Anlamı | Bu projede |
+|---|---|---|
+| **Durum** s | Ajanın gördüğü bilgi | Kuyruğun 20 sayılık özeti |
+| **Eylem** a | Ajanın seçebileceği şey | FIFO, SPT veya EDD |
+| **Ödül** r | Kararın anlık bedeli/getirisi | − (bekleyen iş sayısı × geçen süre) |
+| **Politika** π | Durumdan eyleme kural | Sinir ağı |
+| **Getiri** G | Toplam (indirimli) ödül: Σ γ<sup>k</sup> r<sub>k</sub> | − toplam bekleme |
+| **İndirim** γ | Gelecek ödülün ağırlığı (0–1) | 0,9 (ek kontrol: 1) |
+
+<br>
+
+> γ küçükse ajan "miyop" olur; γ = 1 ise uzun vadeyi tam ağırlıkla görür.
+
+Note:
+Bu tabloda soyut kavramları doğrudan problemimize bağladım. Durum, kuyruğun sabit boyutlu bir özeti; eylem, üç kuraldan biri; ödül, iki karar arasında biriken bekleme. Politika, durumu alıp kural öneren bir sinir ağı. İndirim faktörü gamma, gelecekteki ödülün bugünkü değeridir.
+
+---
+
+## İki algoritma: DQN ve PPO
+
+<div style="display:flex;gap:40px;text-align:left">
+<div style="flex:1">
+
+### DQN (değer tabanlı)
+- Her eylemin **değerini** öğrenir: Q(s, a) ≈ "bu eylemi seçip devam edersem toplam ödül"
+- Karar: en yüksek Q'ya sahip eylem
+- Geçmiş deneyimleri **tekrar oynatma belleğinde** saklar, tekrar tekrar kullanır
+- Keşif: başta rastgele, sonra giderek açgözlü (ε-greedy)
+
+</div>
+<div style="flex:1">
+
+### PPO (politika gradyanı)
+- Doğrudan **politikayı** öğrenir: π(a | s) olasılıkları
+- İyi sonuç veren eylemlerin olasılığını artırır
+- Güncellemeleri **kırpar**: politika tek adımda çok değişmez → kararlı eğitim
+- Keşif: olasılıklı eylem seçimi + entropi bonusu
+
+</div>
+</div>
+
+<br>
+
+İki farklı aileden algoritma kullandık; sonuç tek bir algoritmaya özgü olmasın diye.
+
+Note:
+DQN, her eylemin uzun vadeli değerini tahmin eden bir sinir ağı öğrenir ve en değerli eylemi seçer. PPO ise eylem olasılıklarını doğrudan öğrenir ve politikayı küçük, kontrollü adımlarla günceller. İkisi de Stable-Baselines3 kütüphanesinin standart uygulamaları. İki farklı ailenin benzer sonuç vermesi, bulgunun algoritmaya özgü olmadığını gösterir.
+
+---
+
+## Bu projede RL döngüsü
+
+1. Sunucu boşaldı, kuyrukta **≥ 2 iş** var → **karar anı**
+2. Ajan kuyruğun özetini görür (**durum**)
+3. Bir **kural** seçer → kural bir iş seçer, iş başlar (**eylem**)
+4. Simülatör bir sonraki karar anına kadar ilerler; bu sürede biriken bekleme **ceza** olur (**ödül**)
+5. 300 000 karar boyunca tekrar → ağ güncellenir
+
+<br>
+
+> Ajanın öğrenmesi gereken: **hangi kuyruk durumunda hangi kural** daha az bekleme üretir?
+
+Note:
+Somut döngü şu: sunucu boşaldığında ve en az iki iş beklediğinde ajan devreye girer. Kuyruğun özetine bakıp bir kural seçer, kural işi seçer. Bir sonraki karar anına kadar geçen sürede bekleyen işlerin toplam beklemesi ceza olarak geri döner. Bunu yüz binlerce kez tekrarlayarak, hangi durumda hangi kuralın daha iyi olduğunu öğrenmesi bekleniyor.
 
 ---
 

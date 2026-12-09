@@ -22,3 +22,15 @@ Kayıtlar, protokol v1.0 olarak dondurulduktan sonraki değişiklikleri içerir.
 - `scripts/analyze.py`: single scenario order, larger fonts, no `ns=2` label, decision counts in the
   rule-share figure. Regenerated analysis tables are numerically identical to v1.
 - New: `scripts/v2/{recount_training,objective_metrics,latency_benchmark}.py`, `tests/test_counters.py`.
+
+## 2026-12-09 — revision v2, Phases 2–4 (protocol, pilot, main runs)
+- Protocol v2 frozen (`revision_v2/EXPERIMENTAL_PROTOCOL_V2.md`, commit 4ffcf9a); Amendment 1 (exact DP
+  headroom + SRPT bound) committed in 1d713b2 before any v2 test evaluation.
+- Simulator: `clone()`, `step_job()`; processing-time estimates `p_obs` (rules/features) vs true `p`
+  (service). Exact-information behaviour unchanged (bit-for-bit regression test against v1 results).
+- Workload: optional `p_noise` (log-normal, mean-unbiased); due dates from the estimate (no leak).
+- New: `src/dispatch/{baselines_v2,scenarios_v2}.py`, `configs/v2/*`, `scripts/v2/{fit_common_normalizer,
+  tune_baselines,run_queue_v2,select_gamma_lr,eval_v2,headroom_v2,analyze_v2,make_manifest}.py`,
+  `tests/test_v2_{uncertainty,baselines}.py`.
+- `scripts/train.py`: `--v2`, `--normalizer`, `--val`, `--keep-ckpts`, regime `noisy` (v1 defaults unchanged).
+- Presentation: four introductory RL slides.

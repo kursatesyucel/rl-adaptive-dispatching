@@ -121,4 +121,14 @@ def run(jobs, max_par=14):
 
 if __name__ == "__main__":
     which = sys.argv[1]
-    run({"pilot": pilot_jobs, "gtune": gtune_jobs, "main": main_jobs, "eval": eval_jobs}[which]())
+    par = int(sys.argv[2]) if len(sys.argv) > 2 else 14
+    if which == "headroom":
+        sys.path.insert(0, str(ROOT / "src"))
+        from dispatch import scenarios_v2 as SV
+        names = list(SV.eval_sets(SV.load(), ("test", "noise_test", "small")))
+        hr = ROOT / "results_v2" / "raw" / "headroom"
+        jobs = [(f"headroom_{n}", [PY, str(ROOT / "scripts" / "v2" / "headroom_v2.py"), n])
+                for n in names if not (hr / f"{n}.csv").exists()]
+    else:
+        jobs = {"pilot": pilot_jobs, "gtune": gtune_jobs, "main": main_jobs, "eval": eval_jobs}[which]()
+    run(jobs, par)

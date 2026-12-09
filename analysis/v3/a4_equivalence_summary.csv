@@ -1,0 +1,9 @@
+margin,algo,equivalent,inconclusive
+0.1,DQN,8,2
+0.1,PPO,2,8
+0.25,DQN,10,0
+0.25,PPO,8,2
+0.5,DQN,10,0
+0.5,PPO,8,2
+1.0,DQN,10,0
+1.0,PPO,10,0

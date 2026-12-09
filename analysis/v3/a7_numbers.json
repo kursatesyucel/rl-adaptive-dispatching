@@ -1,0 +1,19 @@
+{
+ "telescoping_max_abs_err": 4.547473508864641e-13,
+ "oracle_states": 81998,
+ "oracle_dev_rate": 0.01525646966999195,
+ "oracle_deviations": 1251,
+ "adv_median": 0.553369661543968,
+ "adv_mean": 2.855920621388547,
+ "improvement_share_top10pct_deviations": 0.7671885117251678,
+ "deviations_per_stream_mean": 2.502,
+ "common_states": 81230,
+ "common_oracle_dev_rate": 0.03165086790594608,
+ "shi_states": 3566,
+ "shi_exact_dev_rate": 0.019910263600673023,
+ "shi_rollout_dev_rate": 0.024677509814918678,
+ "shi_agree": 0.9899046550757151,
+ "shi_corr_adv": 0.6600547224037666,
+ "shi_exact_dev_given_rollout_dev": 0.7045454545454546,
+ "shi_rollout_dev_given_exact_dev": 0.8732394366197183
+}

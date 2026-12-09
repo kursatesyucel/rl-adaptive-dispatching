@@ -1,0 +1,119 @@
+{
+ "validation": "common ns=2 n=202",
+ "SPT_val": 2.042264560200613,
+ "TS": {
+  "tw": 20.0,
+  "tp": 0.25,
+  "tq": 2.0,
+  "val": 2.042215586725676,
+  "rel_to_SPT": -2.397998569392268e-05,
+  "equals_SPT": false
+ },
+ "CB": {
+  "cb_mixed_s2000": {
+   "delta": 4.0,
+   "rel_to_SPT": 0.4588934681358414
+  },
+  "cb_mixed_s2001": {
+   "delta": 4.0,
+   "rel_to_SPT": 0.23784216640706624
+  },
+  "cb_mixed_s2002": {
+   "delta": 4.0,
+   "rel_to_SPT": 0.4503517115787825
+  },
+  "cb_mixed_s2003": {
+   "delta": 4.0,
+   "rel_to_SPT": 0.04233514197947352
+  },
+  "cb_mixed_s2004": {
+   "delta": 4.0,
+   "rel_to_SPT": 0.13591093736049764
+  },
+  "cb_normal_s2000": {
+   "delta": 4.0,
+   "rel_to_SPT": 0.44559097451852425
+  },
+  "cb_normal_s2001": {
+   "delta": 4.0,
+   "rel_to_SPT": 0.11770271269562871
+  },
+  "cb_normal_s2002": {
+   "delta": 4.0,
+   "rel_to_SPT": 0.2030794537575933
+  },
+  "cb_normal_s2003": {
+   "delta": 4.0,
+   "rel_to_SPT": 0.4430875324164958
+  },
+  "cb_normal_s2004": {
+   "delta": 4.0,
+   "rel_to_SPT": 0.05403963070511786
+  }
+ },
+ "CB_ext": {
+  "cb_mixed_s2000": {
+   "delta": 256.0,
+   "rel_to_SPT": 0.0
+  },
+  "cb_mixed_s2001": {
+   "delta": 256.0,
+   "rel_to_SPT": 0.0
+  },
+  "cb_mixed_s2002": {
+   "delta": 256.0,
+   "rel_to_SPT": 0.0
+  },
+  "cb_mixed_s2003": {
+   "delta": 256.0,
+   "rel_to_SPT": 0.0
+  },
+  "cb_mixed_s2004": {
+   "delta": 256.0,
+   "rel_to_SPT": 0.0
+  },
+  "cb_normal_s2000": {
+   "delta": 256.0,
+   "rel_to_SPT": 0.0
+  },
+  "cb_normal_s2001": {
+   "delta": 256.0,
+   "rel_to_SPT": 0.0
+  },
+  "cb_normal_s2002": {
+   "delta": 256.0,
+   "rel_to_SPT": 0.0
+  },
+  "cb_normal_s2003": {
+   "delta": 256.0,
+   "rel_to_SPT": 0.0
+  },
+  "cb_normal_s2004": {
+   "delta": 256.0,
+   "rel_to_SPT": 0.0
+  }
+ },
+ "IL": {
+  "HGB": {
+   "tau": 0.97,
+   "val": 2.042195576157892,
+   "rel_to_SPT": -3.377821074956877e-05
+  },
+  "LogReg": {
+   "tau": 0.99,
+   "val": 2.0423405091460825,
+   "rel_to_SPT": 3.7188592971526546e-05
+  },
+  "MLP": {
+   "tau": 0.99,
+   "val": 2.042264560200613,
+   "rel_to_SPT": 0.0
+  },
+  "Tree": {
+   "tau": 0.99,
+   "val": 2.042264560200613,
+   "rel_to_SPT": 0.0
+  }
+ },
+ "written": "2026-12-09T21:00:17"
+}

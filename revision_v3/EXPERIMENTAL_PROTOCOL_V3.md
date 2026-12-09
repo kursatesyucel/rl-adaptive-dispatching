@@ -123,3 +123,14 @@ observation ablation.
 
 ## 8. Amendments
 Any change after step 1 is recorded here with date, reason and whether any v3 test result was known.
+
+### Amendment 1 (2026-12-09, before any v3 test stream (ns=12) was generated or evaluated)
+**Observation (validation only).** For all ten CB runs the selected δ was 4, the upper edge of the
+pre-specified grid, and the selected CB was 4–46% worse than SPT on the common validation set
+(`results_v3/partb/cb_*.json`).
+**Change.** The pre-specified CB (δ from the original grid, i.e. δ = 4) remains the **primary** CB result and is
+evaluated on ns=12 unchanged. As a **secondary** analysis, δ ∈ {8, 16, 32, 64, 128, 256} was evaluated on the
+validation set (`partb.py cb_ext`, `results_v3/partb/cb_ext_delta.json`). No δ was better than SPT; with growing
+δ every run reverted to SPT (0.00% at δ = 256 for all runs). The secondary configuration "CB-ext" uses, per run,
+the δ in the union of both grids with the lowest validation waiting (ties: larger δ) and is also evaluated
+on ns=12. No hypothesis or decision rule in §6 is changed.

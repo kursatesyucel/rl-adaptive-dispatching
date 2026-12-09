@@ -45,6 +45,11 @@ env/venv/Scripts/python.exe scripts/demo.py --trace 10              # step-by-st
 env/venv/Scripts/python.exe scripts/demo.py --list                  # available scenarios
 ```
 
+## Presentation
+`presentation/sunum.html` — open in a browser (works offline). Arrow keys to navigate, **S** for
+speaker notes, **F** for full screen. Source: `presentation/sunum.md`; after editing it run
+`python presentation/build.py`.
+
 ## Validate the simulator
 ```bash
 env/venv/Scripts/python.exe -m pytest tests -q

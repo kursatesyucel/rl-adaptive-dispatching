@@ -6,3 +6,6 @@ without prior written permission from the copyright holder.
 
 To request permission, please open an issue at
 https://github.com/kursatesyucel/rl-adaptive-dispatching/issues
+
+Third-party code: presentation/vendor/ contains reveal.js 5.1.0 (MIT license, see
+presentation/vendor/LICENSE-reveal.js.txt); it is not covered by the notice above.

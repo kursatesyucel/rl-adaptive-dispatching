@@ -34,6 +34,17 @@ env/venv/Scripts/python.exe -m pip install torch --index-url https://download.py
 env/venv/Scripts/python.exe -m pip install -r env/requirements.lock
 ```
 
+## Live demo (about 10 seconds)
+Runs the trained DQN/PPO selectors (best-validation checkpoints, training seed 0) against FIFO, SPT,
+EDD and RandomRule on fresh job streams from a separate demo namespace, so they never overlap the
+training, validation or test streams. Nothing in `results/` or `analysis/` is touched.
+```bash
+env/venv/Scripts/python.exe scripts/demo.py                         # scenario A, summary table
+env/venv/Scripts/python.exe scripts/demo.py --scenario B-out --plot # heavy burst + queue-length plot
+env/venv/Scripts/python.exe scripts/demo.py --trace 10              # step-by-step decisions of DQN
+env/venv/Scripts/python.exe scripts/demo.py --list                  # available scenarios
+```
+
 ## Validate the simulator
 ```bash
 env/venv/Scripts/python.exe -m pytest tests -q

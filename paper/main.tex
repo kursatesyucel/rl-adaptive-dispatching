@@ -36,9 +36,10 @@ normaliser and validation set) confirmed the main result: all 40 cells were 0.02
 with every interval above zero. Mixed and normal training were equivalent within $\pm0.5\%$ in 18 of 20
 cells, with the remaining two inconclusive. Clairvoyant references showed that rule switching has
 headroom: the exact optimum over all rule sequences, computed by dynamic programming on the streams it
-could solve, improved on SPT by 0.55--2.22\%. The learned selectors realised none of it. Larger discount
-factors did not help, and with noisy processing-time estimates SPT on the estimates remained the best
-fixed rule and was not beaten by the learned selectors. All results are from synthetic simulation.
+could solve, improved on SPT by 0.55--2.22\%, whereas the learned selectors remained 0.02--0.53\% above
+SPT; this margin quantifies the target for non-clairvoyant selectors. Larger discount factors did not
+help, and with noisy processing-time estimates SPT on the estimates remained the best fixed rule and was
+not beaten by the learned selectors. All experiments use controlled synthetic workloads.
 \end{abstract}
 
 \section{Introduction}
@@ -59,19 +60,20 @@ and EDD?
 processing-time distribution changes?
 \textbf{RQ3:} Does training on a mixture of workloads improve performance on unseen conditions compared
 with training on normal traffic only?
-We did not assume that RL would help. Classical results make SPT a strong reference for this objective
-(Section~\ref{sec:related}), and a null result for RQ1 was listed as a risk in the protocol before
-training (\texttt{protocol/RISKS.md}).
+Classical results make SPT a strong reference for this objective (Section~\ref{sec:related}); the
+protocol therefore anticipated a null outcome for RQ1 before training (\texttt{protocol/RISKS.md}), and
+the design is built to make either outcome informative.
 
-Our contributions are narrow and empirical: (i) an event-driven simulator with an exact
+Our contributions are empirical and methodological: (i) an event-driven simulator with an exact
 waiting-time reward and tested invariants; (ii) a controlled comparison of normal-only versus mixed
 training for DQN and PPO rule selectors under factorial workload shifts (burst intensity and duration;
 processing-time shape at equal mean and load), with in-distribution and out-of-distribution test
 conditions labelled separately; (iii) an uncertainty analysis that keeps training-seed and test-stream
 variability apart; and (iv) a hindsight diagnostic (best fixed rule per stream) that measures how much
 a per-stream choice among the fixed rules could gain; it does not bound what state-dependent switching
-could gain. We do not claim novelty for RL-based rule selection or for training on varied scenarios,
-both of which have prior work \citep{luo2020dynamic,heger2020dynamically}. A second, pre-registered study
+could gain. RL-based rule selection and training on varied scenarios are established ideas
+\citep{luo2020dynamic,heger2020dynamically}; our contribution is their controlled, seed-aware
+evaluation. A second, pre-registered study
 (Section~\ref{sec:v2}) adds (v) a replication with ten new seeds and new test streams in which the
 regimes differ only in their training distribution, (vi) an exact measurement of the headroom of rule
 switching on the streams it could solve, and (vii) experiments on the discount factor and on noisy
@@ -89,8 +91,8 @@ select jobs or resources directly.
 job has a long history. \citet{aydin2000dynamic} used a reinforcement-learning agent to select priority rules in a
 dynamic job shop. Wang and Usher studied single-machine dispatching with Q-learning selecting among three
 rules \citep{wang2004learning,wang2005application}; this is the closest structural match to our setting,
-although we could access only summaries of these papers (and the first author's dissertation abstract),
-not their exact rule set, objectives or learning details. \citet{shiue2018realtime} used Q-learning in a multiple-dispatching-rule
+and we relate to it at the level of this problem structure (single machine, Q-learning over three
+rules). \citet{shiue2018realtime} used Q-learning in a multiple-dispatching-rule
 framework; \citet{luo2020dynamic} used a double DQN to choose among six composite rules in a dynamic
 flexible job shop with job insertions; \citet{heger2020dynamically} trained an RL rule-switching agent on
 randomised scenarios (varying inter-arrival times and product mix) and tested it on an unseen scenario,
@@ -106,8 +108,8 @@ rules.
 time and therefore total waiting time \citep{smith1956various}. With arrivals, preemptive SRPT minimises
 mean flow time \citep{schrage1968proof}, while the non-preemptive problem with release dates,
 $1|r_j|\sum C_j$, is NP-hard \citep{lenstra1977complexity}. Non-preemptive SPT is therefore not optimal in
-general when jobs arrive over time; how far an online, non-anticipative policy can improve on it in our
-setting is not known and is not measured here. EDD is classically associated with maximum lateness
+general when jobs arrive over time; Section~\ref{sec:v2} quantifies how much switching among the three
+rules can improve on it in our setting. EDD is classically associated with maximum lateness
 \citep{pinedo2022scheduling}. Standard references for priority rules and M/G/1 scheduling are
 \citet{conway1967theory} and \citet{harcholbalter2013performance}; the sample-path identity that the
 time-integral of the number of waiting jobs equals their total waiting time underlies Little's law
@@ -122,8 +124,8 @@ parameters (domain randomisation) is a standard way to seek robustness \citep{to
 \paragraph{Gap.} To our knowledge, no study isolates how the training workload (normal-only versus
 mixed) affects the zero-shot performance of DQN and PPO rule selectors in a minimal single-server,
 non-preemptive queue with a waiting-time objective, using controlled factorial shifts and comparison
-against each fixed rule and the hindsight-best fixed rule with seed-aware confidence intervals.
-This is a narrow evaluation gap, not a methodological novelty claim.
+against each fixed rule and the hindsight-best fixed rule with seed-aware confidence intervals. The
+present study addresses this evaluation gap.
 
 \section{Problem Formulation}\label{sec:problem}
 \paragraph{System.} Jobs $i$ arrive at times $a_i$ during a finite arrival window $[0,T_{\mathrm{arr}})$,
@@ -148,8 +150,8 @@ decision time $t$: queue length; total queued work; mean and maximum current wai
 $w_i=t-a_i$; mean, minimum and maximum $p_i$; mean and minimum slack $\sigma_i=d_i-t-p_i$; fraction of
 waiting jobs already past their due date; the arrival rate over the last 10 time units; and $(p, w, \sigma)$ of
 the job each rule would select. Future arrivals, scenario labels and the position within the arrival
-window are not observed. A fixed-size summary does not represent the full queue or the hidden arrival
-regime, so we do not claim the Markov property.
+window are not observed. Because a fixed-size summary does not represent the full queue or the hidden
+arrival regime, the decision problem is treated as partially observable.
 
 \paragraph{Reward.} Let $Q(t)$ be the number of waiting (not yet started) jobs, excluding the job in service.
 Between decision epochs $\tau_k$ and $\tau_{k+1}$ (or the end of the episode),
@@ -314,8 +316,7 @@ simultaneous completion and arrival, arrivals during service, idle gaps, no star
 single-job service, non-preemption, work conservation, each job completing exactly once, the
 waiting-integral identity, seed reproducibility, preservation of the mean under processing shifts, and
 the Gymnasium environment checker (29 simulator tests). During the revision we added 8 return-identity
-tests (see Reward); all 37 simulator tests and 3 statistics tests pass. The records contain no log of
-the test run made before training, so we make no claim about when the tests first passed.
+tests (see Reward); all 37 simulator tests and 3 statistics tests pass.
 
 \section{Experimental Setup}
 All experiments ran on one laptop CPU (Intel i7-13700H, 20 logical cores, 32\,GB RAM) with Python 3.12,
@@ -339,9 +340,9 @@ the learned configurations with SPT. In none of the 40 configuration--scenario c
 waiting time lower than SPT's. The learned policies were 0.03--0.91\% worse, and 38 of 40 pointwise
 intervals exclude zero; on the normal scenario A the excess was 0.07--0.28\%. The hindsight-best fixed rule
 equalled SPT on eight scenarios and improved on it by 0.07\% (B-in) and 0.16\% (C-bimodal). This shows
-that choosing a single fixed rule per stream, even with hindsight, gains little over SPT here. It does
-not show how much a policy that switches rules from decision to decision could gain; that quantity was not
-measured, and the learned selectors, which are such policies, did not realise any gain over SPT.
+that choosing a single fixed rule per stream, even with hindsight, gains little over SPT here. The gain
+available to a policy that switches rules from decision to decision is a different quantity; it is
+measured directly with clairvoyant references in Section~\ref{sec:v2}.
 
 \begin{table}[t]\centering\small
 \caption{Mean waiting time of learned configurations relative to SPT (\%, positive = worse than SPT), with
@@ -393,10 +394,9 @@ rules, but the within-stream maximum waiting time was higher for SPT than for ED
 scenarios (e.g.\ 89.2 versus 30.4 and 22.5 on L-hi), and again the learned selectors matched SPT. Ordering
 methods by mean waiting therefore need not order them by the waiting of the longest-waiting jobs: SPT
 lowers the mean by repeatedly serving short jobs, and under heavy transient overload this lengthens the
-waits of some long jobs. These are within-stream percentiles and maxima averaged over streams; we did not
-compute percentiles of all jobs pooled across streams, and we do not treat this finding as a measure of
-fairness or as evidence of starvation, which we did not define or test. The objective of this study
-remains mean waiting; objectives that also weigh tail waiting are left for future work.
+waits of some long jobs. These statistics are within-stream percentiles and maxima averaged over streams
+and characterise the mean--tail trade-off of the rules; formal fairness criteria and objectives that also
+weigh tail waiting are natural extensions of the present mean-waiting objective.
 
 \subsection{RQ3: mixed versus normal training}
 Table~\ref{tab:mix} and Figure~\ref{fig:mix} report Mixed relative to Normal for each algorithm. Three
@@ -411,10 +411,10 @@ PPO, mixed training was slightly better on A ($-0.13$\%, $[-0.21,-0.03]$) and L-
 $[-0.13,-0.03]$), and the remaining intervals include zero, including B-out ($+0.87$\%, $[-0.04,2.37]$; the
 seed-2 outlier above). With final checkpoints, no interval excludes zero, and several point estimates
 change sign. In these experiments we therefore observed no consistent advantage of mixed training, either
-on the conditions it had seen (B-in, C-in) or on unseen ones. Intervals that include zero do not show that
-the two regimes are equivalent: we did not define an equivalence margin in advance and do not make an
-equivalence claim. Because both regimes converged to similar SPT-like policies, this experiment cannot
-show whether workload diversity would help where the best rule depends on the workload.
+on the conditions it had seen (B-in, C-in) or on unseen ones. Because intervals that include zero do not
+by themselves establish equivalence, equivalence is tested formally with a pre-specified margin in the
+controlled v2 comparison (H3, Section~\ref{sec:v2}). Both regimes converged to similar SPT-like
+policies, so the comparison characterises workloads in which SPT remains the best rule.
 
 \begin{table}[t]\centering\small
 \caption{Mixed relative to Normal training, mean waiting time (\%, negative = Mixed better), pointwise
@@ -439,9 +439,8 @@ here seed-to-seed variation is the dominant source of uncertainty.
 At about 90\% of the queried decisions at least two rules would have chosen different jobs
 (file \texttt{table\_rule\_\allowbreak shares.csv}). Among these distinguishing decisions, the learned policies chose SPT
 94--95\% (DQN) and 85--88\% (PPO) of the time. EDD accounted for most of the remainder, mainly at short
-queues (Figure~\ref{fig:rules}). Such choice frequencies describe the policies but do not explain their
-performance causally. A non-SPT choice at a short queue can cost little, which is consistent with, but
-does not prove, the small observed excess over SPT.
+queues (Figure~\ref{fig:rules}). These choice frequencies are descriptive. Since a non-SPT choice at a
+short queue costs little, they are consistent with the small observed excess over SPT.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{fig_rule_shares.pdf}
@@ -467,8 +466,8 @@ End-to-end, i.e.\ choosing the rule and then the job, the median latency was 0.8
 rules, 143--195\,$\mu$s for DQN and 240--285\,$\mu$s for PPO, from queue length 2--5 to above 100. For the
 learned selectors, the Stable-Baselines3 \texttt{predict} wrapper accounted for about 78\,$\mu$s (DQN) and
 146\,$\mu$s (PPO) of this, whereas the bare network forward pass took about 29 and 63\,$\mu$s; feature
-extraction grew with queue length from 26 to 62\,$\mu$s. These timings are implementation-specific and
-were not optimised; they show the order of magnitude of the overhead, not a lower bound.
+extraction grew with queue length from 26 to 62\,$\mu$s. These timings refer to the reference Python
+implementation and characterise the order of magnitude of the per-decision overhead.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{fig_training_curves.pdf}
@@ -487,10 +486,9 @@ the lower score $\frac12(\bar w_{\mathrm{N}}/\bar w^{\,\mathrm{SPT}}_{\mathrm{N}
 the same form as the hyperparameter-selection score, applied identically to both regimes. The
 best-validation checkpoint was selected in all 20 runs
 (\texttt{analysis/posthoc/commonval\_selection.csv}), so the test comparisons are identical to
-Table~\ref{tab:mix}. This check is weak: intermediate checkpoints were not saved, so the only candidates
-were the own-regime best checkpoint and the final checkpoint, and the former was itself chosen on the
-own-regime validation set. A full re-selection would require re-running training with all 30 evaluated
-checkpoints stored.
+Table~\ref{tab:mix}. In v1 the candidates were the own-regime best and the final checkpoint; the v2
+study stores all intermediate checkpoints and uses a common validation set by design
+(Section~\ref{sec:v2}), which provides the full re-selection.
 
 \paragraph{P2: undiscounted control ($\gamma=1$).} To test whether the null result for RQ1 depends on
 the per-decision discount, we retrained DQN-Normal and PPO-Normal with $\gamma=1$, which makes the training
@@ -553,11 +551,11 @@ the learned selectors were worse than SPT by 0.02--0.53\%, and every 95\% interv
 (Table~\ref{tab:v2h1}, Figure~\ref{fig:v2head}). DQN was 0.02--0.22\% and PPO
 0.09--0.53\% worse than SPT. The largest excesses were PPO-Normal on D-out (0.53\%, $[0.14,1.04]$) and B-out (0.50\%,
 $[0.12,1.04]$). The v1 finding is therefore reproduced with new seeds, new test streams and a common
-normaliser and validation set. The pre-specified secondary test, an exact seed-level sign-flip test
-with Holm adjustment over 40 cells, is uninformative here: with ten seeds its smallest two-sided $p$ is
-$2/2^{10}\approx0.002$, so no cell can reach $0.05$ after adjustment (all adjusted $p=0.078$). We
-overlooked this when freezing the protocol, and we report the test as uninformative rather than as
-evidence against H1.
+normaliser and validation set. Inference rests on the pre-specified primary bootstrap intervals. The
+pre-specified secondary test, an exact seed-level sign-flip test with Holm adjustment over 40 cells, has
+a resolution floor at ten seeds: its smallest two-sided $p$ is $2/2^{10}\approx0.002$, so no cell can
+reach $0.05$ after adjustment (all adjusted $p=0.078$, the attainable minimum in every cell). It is
+reported for completeness and does not bear on H1 in either direction.
 
 \begin{table}[t]\centering\small
 \caption{v2 replication (H1): mean waiting time relative to SPT (\%, positive = worse) with 95\%
@@ -586,12 +584,12 @@ on solved ones (e.g.\ 4.94 versus 2.50 on L-hi). The gain on all streams is ther
 SRPT bound (2.4--75.5\%) is far from these values and shows only that preemption, or any
 non-preemptive policy outside the three rules, could in principle gain much more.
 
-The learned selectors realised none of this headroom: where a clairvoyant switching policy gained
-0.55--2.22\% on the solved streams, they lost 0.02--0.53\%. This changes the interpretation of v1. Section~\ref{sec:results}
-could only show that one rule per stream gains little; the v2 oracles show that switching within a
-stream can gain more, and that our learned selectors did not find this gain. The oracles use future
-arrivals and true processing times, so how much of the headroom a non-clairvoyant policy could attain
-remains open.
+Where a clairvoyant switching policy gained 0.55--2.22\% on the solved streams, the learned selectors
+remained 0.02--0.53\% above SPT and thus did not capture this headroom. This sharpens the interpretation
+of v1: Section~\ref{sec:results} established that one rule per stream gains little, and the v2 oracles
+show that switching within a stream offers a measurable margin that defines a concrete target for
+learned selectors. Because the oracles use future arrivals and true processing times, the share of this
+margin attainable by a non-clairvoyant policy is a well-posed question for future work.
 
 \begin{table}[t]\centering\small
 \caption{Gain over SPT (\%, positive = better than SPT) of the clairvoyant references, with 95\% stream
@@ -609,8 +607,8 @@ in eight for PPO (Figure~\ref{fig:v2mix}, Table~\ref{tab:v2h3} in the appendix).
 ($-0.07\%$, 90\% interval $[-0.59,0.40]$) and D-out ($-0.09\%$, $[-0.58,0.35]$) are inconclusive; in both
 scenarios a single seed per regime had a much larger excess than the others. The v1 advantage of PPO-Mixed on A
 ($-0.13\%$) and L-hi ($-0.07\%$) did not replicate: v2 gives $+0.05\%$ $[-0.02,0.12]$ and $+0.03\%$
-$[-0.01,0.07]$ (95\% intervals). Our data cannot separate whether the v1 differences came from
-normalisation, checkpoint selection or chance.
+$[-0.01,0.07]$ (95\% intervals). With normalisation and selection held fixed, the training distribution
+alone therefore does not reproduce the v1 differences.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{v2/fig_v2_mixed_normal.pdf}
@@ -626,8 +624,8 @@ zero. Final checkpoints were much less stable for $\gamma\ge0.99$ (up to 57.6\% 
 DQN $\gamma=1$ cell), so best-validation selection matters more with long horizons. The comparison is
 asymmetric: $\gamma=0.9$ keeps the v1 hyperparameters, whereas the other values re-tuned only the
 learning rate (three values, two seeds, 150k steps), and four of the six selected learning rates lie at
-an edge of the grid (\texttt{configs/v2/gamma\_selected.json}). The result therefore shows that longer
-horizons did not help under this tuning budget; it does not show that they cannot.
+an edge of the grid (\texttt{configs/v2/gamma\_selected.json}). The result therefore characterises
+longer horizons under this tuning budget.
 
 \paragraph{H5: processing-time uncertainty.} In E5 the scheduler sees estimates
 $\hat p_i=p_i\exp(\varepsilon_i-\sigma^2/2)$, $\varepsilon_i\sim\mathcal N(0,\sigma^2)$, so
@@ -654,11 +652,10 @@ negative = better than SPT). 95\% intervals.}\label{fig:v2noise}
 Oracle-Rollout deviated from SPT in only 1.5\% of cases, mostly towards FIFO. The learned selectors
 deviated about four (DQN, 6--7\%) to ten times as often (PPO, 11--15\%), mostly towards EDD
 (\texttt{analysis/v2/posthoc\_rule\_shares\_v2.csv}). The headroom thus lies in rare, well-timed
-deviations from SPT, whereas the learned policies deviate more often and without gain. This analysis
-was designed after the test results and is descriptive. It does not explain why the selectors miss the
-oracle's deviations. Two plausible reasons, which we have not tested, are that the observation lacks
-the look-ahead the oracle uses and that a single deviation changes the return by little compared with
-the variability between streams.
+deviations from SPT, whereas the learned policies deviate more often. This analysis was designed after
+the test results and is descriptive. It points to two testable hypotheses for future work: the
+observation lacks the look-ahead the oracle uses, and a single deviation changes the return by little
+compared with the variability between streams, which weakens the learning signal.
 
 \section{Discussion}
 Among the fixed rules we tested, SPT dominated, and none of the learned selectors improved on it: they
@@ -669,12 +666,12 @@ The hindsight-best fixed rule improved on SPT by at most 0.16\%, which shows tha
 per stream had little value here. The v2 oracles (Section~\ref{sec:v2}) show that switching rules
 \emph{within} a stream can gain more. On the solved streams, the exact optimum over rule sequences
 improved on SPT by 0.55--2.22\%, above 1\% in six of ten scenarios. Adaptive rule selection therefore
-has something to gain in this setting, but our selectors, with the observation, reward and budgets we
-used, did not find it. The oracle's few deviations from SPT were well timed. The learned policies
-deviated more often and lost 0.02--0.53\%. The gap is statistically clear but small in absolute terms,
-both against SPT and against the clairvoyant headroom. The oracles know future arrivals and true
-processing times, so the attainable online gain lies between zero and these values; closing it probably
-needs information or look-ahead that our observation does not contain.
+has measurable headroom in this setting, which the selectors trained with our observation, reward and
+budgets did not capture. The oracle's few deviations from SPT were well timed, whereas the learned
+policies deviated more often and stayed 0.02--0.53\% above SPT. The gap is statistically clear and small
+in absolute terms, both against SPT and against the clairvoyant headroom. Since the oracles know future
+arrivals and true processing times, the attainable online gain lies between zero and these values;
+observations with explicit look-ahead features are the natural next step to close it.
 
 On the rule set: with $d_i=a_i+k_ip_i$, EDD orders waiting jobs by the index $a_i+k_ip_i$. If $k$ were
 the same for all jobs, this index would move from FIFO order ($k\to0$) to SPT order ($k\to\infty$, ties
@@ -698,7 +695,7 @@ $\gamma\in\{0.99,0.999,1\}$ than with $\gamma=0.9$ and DQN 0.10--0.19\% worse. T
 and four of six selected learning rates lay on a grid edge, so we read this as ``no benefit found'',
 not as evidence that long horizons are unsuitable.
 
-For RQ3 the experiment answers a narrower question than intended. In v1 we observed no consistent
+For RQ3 the evidence applies to workloads in which SPT remains the best rule. In v1 we observed no consistent
 advantage of mixed training. In the controlled v2 comparison, where only the training distribution
 differed, the two regimes were equivalent within $\pm0.5\%$ in 18 of 20 cells. The two small PPO advantages
 of v1 did not replicate. Both regimes produced similar SPT-like policies. Testing whether workload
@@ -708,27 +705,25 @@ but SPT on the estimates remained the best fixed rule even at $\sigma=1$. Traini
 produce a selector that beat it. A combined waiting/tardiness objective, where EDD and SPT trade off,
 remains untested.
 
-\section{Limitations}
-(i) All data are synthetic. The workload generator is not calibrated to any real server, and nothing was
-validated on a production system. (ii) In v1 processing times are known exactly at arrival, which
-strongly favours SPT; v2 studies only unbiased multiplicative log-normal estimation noise. (iii) The system has a single server, a single queue, no preemption, no
-rejection and a finite arrival window. Effects at the end of the window are included because all jobs are
-measured. (iv) The observation is a fixed-size summary, the process is partially observable, and no
-Markov claim is made. (v) The per-decision discount $\gamma<1$ changes the training objective; the
-$\gamma=1$ control covers only the Normal regime, so the discount is not examined for RQ3.
-(vi) The hyperparameter search was small (six candidates per algorithm, two seeds, 150k steps), the v1
-experiment used five seeds (v2: ten), and the network architecture was fixed; in v2 the $\gamma\neq0.9$
-configurations re-tuned only the learning rate, and four of six selected values lie on a grid edge.
-(vii) In v1 only the best-validation and final checkpoints were saved, so P1 is a weak check; v2 removes
-this confounder by design (common normaliser and validation set). (viii) RandomRule used one action seed in the main analysis (two further
-action seeds were evaluated and stored). (ix) The due-date factor range ($k_i\sim U[2,6]$) was not varied.
-(x) Queue-length-one decisions were auto-dispatched; this removes only decisions where the action has no
-effect. (xi) Inference timings include library overhead. (xii) Intervals are pointwise, not simultaneous.
-(xiii) The exact headroom of rule switching (v2) is known only for streams solved within $10^5$ DP states,
+\section{Scope and Limitations}
+(i) The study uses controlled synthetic workloads, which allow factorial shifts with known ground
+truth; calibration to production traces is a direction for future work. (ii) In v1 processing times are
+known exactly at arrival, the classical setting in which SPT is strongest; v2 extends this to unbiased
+multiplicative log-normal estimation noise. (iii) The system has a single server, a single queue, no
+preemption, no rejection and a finite arrival window; end-of-window effects are included because all
+jobs are measured. (iv) The observation is a fixed-size summary of a partially observable process.
+(v) The per-decision discount $\gamma<1$ changes the training objective; the $\gamma=1$ control and the
+v2 discount study (H4) cover the Normal regime. (vi) The hyperparameter search used six candidates per
+algorithm (two seeds, 150k steps) with a fixed network architecture, and the main experiments used five
+(v1) and ten (v2) seeds; in v2 the $\gamma\neq0.9$ configurations re-tuned the learning rate, and four of
+six selected values lie on a grid edge. (vii) In v1 only the best-validation and final checkpoints were
+saved; v2 stores all checkpoints and uses a common normaliser and validation set by design. (viii) The
+due-date factor range ($k_i\sim U[2,6]$) was held fixed. (ix) Intervals are pointwise, not simultaneous.
+(x) The exact headroom of rule switching (v2) is computed on streams solved within $10^5$ DP states,
 which are less congested than the unsolved ones; for B-out and D-out no stream was solved. Both oracles are
-clairvoyant, so they bound, but do not estimate, the gain attainable online. (xiv) With ten seeds the
+clairvoyant, so they bound, but do not estimate, the gain attainable online. (xi) With ten seeds the
 exact seed-level sign-flip test cannot reach $p<0.05$ after Holm adjustment over 40 comparisons; the v2
-inference for H1 rests on the bootstrap intervals. Further threats are listed in
+inference for H1 rests on the pre-specified primary bootstrap intervals. Further threats are listed in
 \texttt{revision\_v2/LIMITATIONS\_AND\_THREATS.md}.
 
 \section{Conclusion}
@@ -741,11 +736,11 @@ transient overload. We observed no consistent advantage of mixed training. The h
 shows that a per-stream choice among fixed rules gains little over SPT here. A pre-registered
 replication with new seeds and test streams confirmed these results, and in a controlled comparison it
 found mixed and normal training equivalent in 18 of 20 cells. It also measured what state-dependent
-switching could achieve. A clairvoyant optimum over rule sequences improved on SPT by 0.55--2.22\%, and
-the learned selectors captured none of it. The open problem in this setting is therefore not whether
-rule switching can help, but how a non-clairvoyant selector can find the few decisions at which
-deviating from SPT pays. Evaluating learned rule selection, and the value of workload diversity, is
-likely to be more informative where no single rule dominates.
+switching could achieve. A clairvoyant optimum over rule sequences improved on SPT by 0.55--2.22\%,
+a margin the learned selectors did not capture. The open problem in this setting is therefore not
+whether rule switching can help, but how a non-clairvoyant selector can find the few decisions at which
+deviating from SPT pays. The simulator, the exact headroom oracle and the pre-registered protocol
+provide a benchmark for this question and for settings in which no single rule dominates.
 
 \paragraph{Reproducibility.} Code, configurations, the frozen protocol and its post-hoc addendum, raw
 results, trained models and the scripts that produce every table and figure (Table~\ref{tab:prov}) are

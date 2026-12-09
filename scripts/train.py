@@ -52,7 +52,7 @@ def build_model(algo, env, hp, seed):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--algo", choices=["dqn", "ppo"], required=True)
-    ap.add_argument("--regime", choices=["normal", "mixed"], required=True)
+    ap.add_argument("--regime", choices=["normal", "mixed", "noisy"], required=True)
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--steps", type=int, default=300_000)
     ap.add_argument("--eval-freq", type=int, default=10_000)
@@ -61,6 +61,11 @@ def main():
     ap.add_argument("--reward-scale", type=float, default=5.0)
     ap.add_argument("--tag", type=str, default="pilot")
     ap.add_argument("--out", type=str, default=str(ROOT / "results" / "runs"))
+    # revision v2 options (defaults reproduce v1 behaviour)
+    ap.add_argument("--v2", action="store_true", help="use configs/v2/scenarios_v2.yaml")
+    ap.add_argument("--normalizer", type=str, default="", help="path; default configs/normalizer_<regime>.json")
+    ap.add_argument("--val", type=str, default="", help="validation set name; default = own regime")
+    ap.add_argument("--keep-ckpts", action="store_true", help="save a checkpoint at every evaluation")
     a = ap.parse_args()
 
     import torch
@@ -85,18 +90,27 @@ def main():
     rd = out_root / run_id
     rd.mkdir(parents=True)
 
-    cfg = S.load()
-    spec, scen_id = S.train_spec(cfg, a.regime)
-    norm_path = ROOT / "configs" / f"normalizer_{a.regime}.json"
+    if a.v2:
+        from dispatch import scenarios_v2 as SV
+        cfg = SV.load()
+        spec, scen_id = SV.train_spec(cfg, a.regime)
+        val_name = a.val or a.regime
+        val = SV.validation_streams(cfg, val_name)
+    else:
+        cfg = S.load()
+        spec, scen_id = S.train_spec(cfg, a.regime)
+        val_name = a.val or a.regime
+        val = S.validation_streams(cfg, val_name)
+    norm_path = Path(a.normalizer) if a.normalizer else ROOT / "configs" / f"normalizer_{a.regime}.json"
     norm = Normalizer.load(norm_path)
-    val = S.validation_streams(cfg, a.regime)
     if a.val_n:
         val = val[: a.val_n]
     meta = dict(run_id=run_id, status="running", code_version=code_version(),
                 packages=package_versions(), algo=a.algo, regime=a.regime, seed=a.seed,
                 hyperparameters=hp, reward_scale=a.reward_scale, train_steps=a.steps,
                 eval_freq=a.eval_freq, workload=spec, train_scen_id=scen_id, train_ns=NS_TRAIN,
-                normalizer=norm_path.name, validation_set=f"{a.regime} ns=2 n={len(val)}",
+                normalizer=norm_path.name if not a.normalizer else str(norm_path.relative_to(ROOT)).replace("\\", "/"),
+                validation_set=f"{val_name} ns=2 n={len(val)}", config="v2" if a.v2 else "v1",
                 tag=a.tag, started=time.strftime("%Y-%m-%dT%H:%M:%S"))
     update_json(rd / "run.json", **meta)
 
@@ -123,6 +137,9 @@ def main():
                 self.t_eval += time.perf_counter() - t0
                 curve.append(dict(step=self.num_timesteps, val_mean_wait=mw, rule_frac=frac,
                                   wall=time.perf_counter() - t_start))
+                if a.keep_ckpts:
+                    (rd / "ckpt").mkdir(exist_ok=True)
+                    self.model.save(rd / "ckpt" / f"step_{self.num_timesteps:07d}.zip")
                 if mw < self.best:
                     self.best = mw
                     self.model.save(rd / "best.zip")

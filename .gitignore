@@ -24,3 +24,8 @@ Thumbs.db
 .vscode/
 .idea/
 figures/demo_queue.png
+
+# v2: intermediate checkpoints (large); best/final models are committed
+results_v2/**/ckpt/
+results_v2/smoke/
+logs/v2/

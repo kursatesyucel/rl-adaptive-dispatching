@@ -7,10 +7,13 @@ A *scenario spec* is a plain dict (YAML-serialisable). Parameters given as
 from __future__ import annotations
 
 from dataclasses import dataclass
+from typing import Optional
 import numpy as np
 
 BASE_ENTROPY = 20261207
 NS_TRAIN, NS_VAL, NS_TEST, NS_PILOT, NS_NORM, NS_ACTION = 1, 2, 3, 4, 5, 9
+# revision v2 namespaces (protocol v2): new test set, small exact-oracle instances, latency benchmark
+NS_BENCH, NS_TEST_V2, NS_SMALL_V2 = 8, 10, 11
 
 
 @dataclass
@@ -19,6 +22,7 @@ class JobStream:
     processing: np.ndarray   # > 0
     due: np.ndarray
     meta: dict               # realised scenario parameters
+    p_est: Optional[np.ndarray] = None  # v2: processing-time ESTIMATE seen by rules/agent (None = exact)
 
     @property
     def n(self) -> int:
@@ -115,9 +119,22 @@ def generate(spec: dict, rng: np.random.Generator) -> JobStream:
     p = sample_processing(rng, spec["processing"], n, realised)
     k_lo, k_hi = spec["due_k"]
     k = rng.uniform(k_lo, k_hi, size=n)
-    due = arr + k * p
+    p_est = None
+    noise = spec.get("p_noise")
+    if noise:
+        # v2 (protocol v2, E5): multiplicative log-normal estimation error, drawn AFTER all v1 draws so
+        # arrivals, true processing times and due factors are identical to the exact-information stream.
+        #   p_est = bias * p * exp(eps - sigma^2/2),  eps ~ N(0, sigma^2)   =>  E[p_est | p] = bias * p
+        sig = float(noise.get("sigma", 0.0))
+        bias = float(noise.get("bias", 1.0))
+        eps = rng.normal(0.0, sig, size=n) if sig > 0 else np.zeros(n)
+        p_est = bias * p * np.exp(eps - 0.5 * sig ** 2)
+        realised.update(p_noise_sigma=sig, p_noise_bias=bias)
+    # due dates are set from the information available to the scheduler (the estimate), so that they
+    # cannot leak the true processing time (audit item C1). Exact information: identical to v1.
+    due = arr + k * (p if p_est is None else p_est)
     realised["n_jobs"] = n
-    return JobStream(arr, p, due, realised)
+    return JobStream(arr, p, due, realised, p_est)
 
 
 def generate_mixture(mix: dict, rng: np.random.Generator) -> JobStream:

@@ -36,7 +36,9 @@ class DispatchSim:
     def __init__(self, stream: JobStream, skip_trivial: bool = True, max_decisions: int = 10**6):
         self.s = stream
         self.arr = stream.arrival.tolist()
-        self.p = stream.processing.tolist()
+        self.p = stream.processing.tolist()          # TRUE processing times (service only)
+        # processing times as seen by rules and observations; identical object when information is exact
+        self.p_obs = self.p if stream.p_est is None else np.asarray(stream.p_est, float).tolist()
         self.due = stream.due.tolist()
         self.n = stream.n
         self.skip_trivial = skip_trivial
@@ -117,19 +119,33 @@ class DispatchSim:
         return self.advance()
 
     def candidates(self):
-        return [select(r, self.queue, self.arr, self.p, self.due) for r in (FIFO, SPT, EDD)]
+        return [select(r, self.queue, self.arr, self.p_obs, self.due) for r in (FIFO, SPT, EDD)]
 
     def step(self, rule: int) -> bool:
         """Apply `rule` at the pending decision; advance to next decision.
         Returns True if another decision is pending."""
         assert not self.done and self.running == -1 and self.queue
-        j = select(int(rule), self.queue, self.arr, self.p, self.due)
+        j = select(int(rule), self.queue, self.arr, self.p_obs, self.due)
+        return self.step_job(j)
+
+    def step_job(self, j: int) -> bool:
+        """v2: start a specific queued job (used by baselines outside the 3-rule action space)."""
+        assert not self.done and self.running == -1 and j in self.queue
         self._start(j)
         self.n_decisions += 1
         if self.n_decisions >= self.max_decisions:
             self.truncated = True
             return False
         return self.advance()
+
+    def clone(self) -> "DispatchSim":
+        """v2: independent copy of the dynamic state (static job data are shared, read-only)."""
+        c = object.__new__(DispatchSim)
+        c.__dict__.update(self.__dict__)
+        c.start = list(self.start)
+        c.completion = list(self.completion)
+        c.queue = list(self.queue)
+        return c
 
     # --- results ------------------------------------------------------------
     def job_table(self) -> dict:

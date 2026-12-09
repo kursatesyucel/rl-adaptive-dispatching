@@ -23,7 +23,7 @@ def raw_features(sim) -> np.ndarray:
     """Uses only information available at decision time sim.t (past arrivals, queue)."""
     t = sim.t
     q = sim.queue
-    arr, p, due = sim.arr, sim.p, sim.due
+    arr, p, due = sim.arr, sim.p_obs, sim.due  # estimates if information is noisy (v2)
     qa = np.fromiter((arr[j] for j in q), float, len(q))
     qp = np.fromiter((p[j] for j in q), float, len(q))
     qd = np.fromiter((due[j] for j in q), float, len(q))

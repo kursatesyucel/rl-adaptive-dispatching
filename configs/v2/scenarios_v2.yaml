@@ -1,0 +1,52 @@
+# Revision v2 scenarios (revision_v2/EXPERIMENTAL_PROTOCOL_V2.md). FROZEN with the protocol.
+# A stream is fixed by (namespace, scen_id, index). Train/validation use the v1 namespaces (1, 2) with the
+# v1 ids for the v1 distributions; the v2 TEST set uses the new namespace 10 (never seen in v1 or v2
+# development); small exact-oracle instances use namespace 11.
+defaults: &normal
+  T_arr: 300
+  arrival_rate: 0.8
+  processing: {kind: lognormal, mean: 1.0, cv: 1.0}
+  due_k: [2, 6]
+
+train:            # ns = 1 ; run seed s uses stream indices s*1e6 + k
+  normal: {scen_id: 0, spec: {<<: *normal, name: normal}}
+  mixed:
+    scen_id: 1
+    spec:
+      name: mixed
+      probs: [1, 1, 1]
+      components:
+        - {<<: *normal, name: normal}
+        - {<<: *normal, name: burst_in, burst: {mult: [1.5, 2.5], dur: [15, 30]}}
+        - {<<: *normal, name: cv_in, processing: {kind: lognormal, mean: 1.0, cv: [0.5, 2.0]}}
+  noisy: {scen_id: 2, spec: {<<: *normal, name: noisy, p_noise: {sigma: 0.5}}}
+
+validation:       # ns = 2 ; model, checkpoint and baseline-parameter selection only
+  normal: {scen_id: 0, n: 100, spec: {<<: *normal, name: normal}}
+  mixed:  {scen_id: 1, n: 102, ref: train.mixed}
+  noisy:  {scen_id: 2, n: 100, ref: train.noisy}
+  common: {union: [normal, mixed]}          # 202 streams; used by E1, E2 and baseline tuning
+
+test:             # ns = 10 ; 200 streams per scenario
+  A:         {scen_id: 10, n: 200, label: [ID, ID], spec: {<<: *normal, name: A}}
+  L-lo:      {scen_id: 12, n: 200, label: [OOD, OOD], spec: {<<: *normal, name: L-lo, arrival_rate: 0.65}}
+  L-hi:      {scen_id: 11, n: 200, label: [OOD, OOD], spec: {<<: *normal, name: L-hi, arrival_rate: 0.95}}
+  B-in:      {scen_id: 13, n: 200, label: [OOD, ID], spec: {<<: *normal, name: B-in, burst: {mult: [1.5, 2.5], dur: [15, 30]}}}
+  B-out:     {scen_id: 14, n: 200, label: [OOD, OOD], spec: {<<: *normal, name: B-out, burst: {mult: 3.5, dur: 60}}}
+  C-in:      {scen_id: 15, n: 200, label: [OOD, ID], spec: {<<: *normal, name: C-in, processing: {kind: lognormal, mean: 1.0, cv: [0.5, 2.0]}}}
+  C-tail:    {scen_id: 16, n: 200, label: [OOD, OOD], spec: {<<: *normal, name: C-tail, processing: {kind: lognormal, mean: 1.0, cv: 3.0}}}
+  C-bimodal: {scen_id: 17, n: 200, label: [OOD, OOD], spec: {<<: *normal, name: C-bimodal, processing: {kind: bimodal, p_long: 0.1, mean_short: 0.5, mean_long: 5.5, shape: 4}}}
+  D-in:      {scen_id: 18, n: 200, label: [OOD, OOD-combo], spec: {<<: *normal, name: D-in, burst: {mult: [1.5, 2.5], dur: [15, 30]}, processing: {kind: lognormal, mean: 1.0, cv: [0.5, 2.0]}}}
+  D-out:     {scen_id: 19, n: 200, label: [OOD, OOD], spec: {<<: *normal, name: D-out, burst: {mult: 3.5, dur: 60}, processing: {kind: lognormal, mean: 1.0, cv: 3.0}}}
+
+noise_test:       # ns = 10 ; E5 ; processing-time estimation error, sigma of the log-normal factor
+  A-s0:       {scen_id: 40, n: 200, spec: {<<: *normal, name: A-s0, p_noise: {sigma: 0.0}}}
+  A-s0.25:    {scen_id: 41, n: 200, spec: {<<: *normal, name: A-s0.25, p_noise: {sigma: 0.25}}}
+  A-s0.5:     {scen_id: 42, n: 200, spec: {<<: *normal, name: A-s0.5, p_noise: {sigma: 0.5}}}
+  A-s1:       {scen_id: 43, n: 200, spec: {<<: *normal, name: A-s1, p_noise: {sigma: 1.0}}}
+  L-hi-s0.5:  {scen_id: 44, n: 200, spec: {<<: *normal, name: L-hi-s0.5, arrival_rate: 0.95, p_noise: {sigma: 0.5}}}
+  B-out-s0.5: {scen_id: 45, n: 200, spec: {<<: *normal, name: B-out-s0.5, burst: {mult: 3.5, dur: 60}, p_noise: {sigma: 0.5}}}
+  C-in-s0.5:  {scen_id: 46, n: 200, spec: {<<: *normal, name: C-in-s0.5, processing: {kind: lognormal, mean: 1.0, cv: [0.5, 2.0]}, p_noise: {sigma: 0.5}}}
+
+small:            # ns = 11 ; E4 exact-oracle check ; short horizon, high load
+  S-hi: {scen_id: 50, n: 200, spec: {<<: *normal, name: S-hi, T_arr: 40, arrival_rate: 0.95}}

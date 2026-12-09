@@ -1,0 +1,20 @@
+\begin{tabular}{llrrrrr}\toprule
+Method & Action space & \multicolumn{2}{c}{vs SPT, all streams (\%)} & Capture & Dev. & Prec.\\
+ & & range & cells $>0$ & max & (\%) & (\%)\\\midrule
+DQN-Normal & same, learned (RL) & 0.03 to 0.18 & 10/10 & -0.032 & 1.69 & 2.9\\
+DQN-Mixed & same, learned (RL) & 0.03 to 0.12 & 10/10 & -0.029 & 1.85 & 2.9\\
+PPO-Normal & same, learned (RL) & 0.11 to 0.57 & 10/10 & -0.074 & 3.10 & 3.7\\
+PPO-Mixed & same, learned (RL) & 0.11 to 0.49 & 10/10 & -0.096 & 3.92 & 3.8\\
+TS & same, threshold & -0.01 to 0.01 & 3/10 & 0.007 & 0.03 & 4.8\\
+CB-Normal & same, bandit & 7.47 to 91.22 & 10/10 & -5.789 & 47.97 & 3.1\\
+CB-Mixed & same, bandit & 8.02 to 123.18 & 10/10 & -7.338 & 52.41 & 3.1\\
+CB-ext-Normal & same, bandit (Am.~1) & -0.00 to 0.00 & 0/10 & 0.000 & 0.00 & 0.0\\
+CB-ext-Mixed & same, bandit (Am.~1) & -0.00 to 0.15 & 0/10 & 0.000 & 0.01 & 1.8\\
+IL-LogReg & same, imitation & -0.02 to 16.69 & 6/10 & 0.012 & 3.32 & 2.1\\
+IL-Tree & same, imitation & 0.00 to 0.01 & 0/10 & 0.000 & 0.00 & 0.0\\
+IL-HGB & same, imitation & 0.00 to 0.08 & 4/10 & -0.003 & 0.02 & 23.1\\
+IL-MLP & same, imitation & 0.00 to 0.00 & 0/10 & 0.000 & 0.00 & 0.0\\
+HRRN & expanded & 13.43 to 62.41 & 10/10 & -9.283 & -- & --\\
+Oracle-Rollout & same, clairvoyant & -0.87 to -0.11 & 0/10 & 0.580 & -- & --\\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,22 @@
+done oracle L-lo
+done spt L-lo
+done oracle A
+done spt C-tail
+done oracle C-tail
+done oracle D-in
+done spt A
+done spt C-bimodal
+done oracle C-bimodal
+done spt D-in
+done spt C-in
+done oracle B-in
+done oracle L-hi
+done oracle C-in
+done spt B-in
+done spt L-hi
+done shi_exact
+done oracle D-out
+done spt D-out
+done oracle B-out
+done spt B-out
+rc [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]

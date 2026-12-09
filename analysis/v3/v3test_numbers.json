@@ -1,0 +1,44 @@
+{
+ "H6": {
+  "cells": 40,
+  "cells_lo_above_0": 40,
+  "min_lo": 0.0018588328731478088,
+  "range": [
+   0.025116782130751858,
+   0.565200974696145
+  ],
+  "supported": true
+ },
+ "H7": {
+  "cells": 10,
+  "equivalent": 10,
+  "supported": true,
+  "range": [
+   -0.012258061189784897,
+   0.008828943604455297
+  ]
+ },
+ "H8": {
+  "scenarios": [
+   "A",
+   "B-in",
+   "C-bimodal",
+   "C-in",
+   "C-tail",
+   "D-in",
+   "L-hi",
+   "L-lo"
+  ],
+  "cells": 104,
+  "max_capture": 0.012263391269974909,
+  "max_capture_cell": [
+   "IL-LogReg",
+   "C-bimodal"
+  ],
+  "supported": true
+ },
+ "rollout_capture_range": [
+  0.37973508070401835,
+  0.5802692648766578
+ ]
+}

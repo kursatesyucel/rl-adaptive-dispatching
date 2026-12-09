@@ -1,0 +1,22 @@
+{
+ "kind": "learned",
+ "algo": "dqn",
+ "regime": "normal",
+ "seed": 1006,
+ "ckpt": "best",
+ "method": "DQN-Normal",
+ "method_id": "e1_dqn_normal_s1006",
+ "code_version": "465465bef38d6b98",
+ "packages": {
+  "python": "3.12.4",
+  "gymnasium": "1.0.0",
+  "stable_baselines3": "2.4.1",
+  "torch": "2.15.0+cpu",
+  "numpy": "1.26.4",
+  "pandas": "3.0.6",
+  "scipy": "1.17.1"
+ },
+ "started": "2026-12-09T21:05:04",
+ "finished": "2026-12-09T21:07:30",
+ "n_rows": 2000
+}

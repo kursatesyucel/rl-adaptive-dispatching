@@ -1,0 +1,22 @@
+{
+ "kind": "learned",
+ "algo": "ppo",
+ "regime": "normal",
+ "seed": 1003,
+ "ckpt": "best",
+ "method": "PPO-Normal",
+ "method_id": "e1_ppo_normal_s1003",
+ "code_version": "465465bef38d6b98",
+ "packages": {
+  "python": "3.12.4",
+  "gymnasium": "1.0.0",
+  "stable_baselines3": "2.4.1",
+  "torch": "2.15.0+cpu",
+  "numpy": "1.26.4",
+  "pandas": "3.0.6",
+  "scipy": "1.17.1"
+ },
+ "started": "2026-12-09T21:07:56",
+ "finished": "2026-12-09T21:11:34",
+ "n_rows": 2000
+}

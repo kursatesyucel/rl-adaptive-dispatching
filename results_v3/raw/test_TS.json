@@ -1,0 +1,23 @@
+{
+ "kind": "online",
+ "tw": 20.0,
+ "tp": 0.25,
+ "tq": 2.0,
+ "val": 2.042215586725676,
+ "rel_to_SPT": -2.397998569392268e-05,
+ "equals_SPT": false,
+ "method_id": "TS",
+ "code_version": "465465bef38d6b98",
+ "packages": {
+  "python": "3.12.4",
+  "gymnasium": "1.0.0",
+  "stable_baselines3": "2.4.1",
+  "torch": "2.15.0+cpu",
+  "numpy": "1.26.4",
+  "pandas": "3.0.6",
+  "scipy": "1.17.1"
+ },
+ "started": "2026-12-09T21:00:49",
+ "finished": "2026-12-09T21:00:54",
+ "n_rows": 2000
+}

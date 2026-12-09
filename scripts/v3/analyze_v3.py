@@ -78,7 +78,7 @@ def main():
             s_rep = d @ s[0]
             e_rep = d @ ex[mask] if pop == "solved" else None
             for g, Mall in data.items():
-                M = Mall[:, mask]
+                M = Mall[sc][:, mask]
                 m_rep = reps(M, d, rng)
                 r = 100 * (m_rep / s_rep - 1)
                 row = dict(scenario=sc, population=pop, n_streams=n, method=g, seeds=M.shape[0],

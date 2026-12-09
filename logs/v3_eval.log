@@ -1,0 +1,91 @@
+done SPT
+done EDD
+done FIFO
+done TS
+done HRRN
+done CBX_mixed_s2001
+done CB_normal_s2004
+done CB_mixed_s2003
+done CBX_mixed_s2000
+done CB_mixed_s2004
+done CB_normal_s2003
+done CB_normal_s2002
+done CB_normal_s2000
+done CB_normal_s2001
+done CB_mixed_s2000
+done CB_mixed_s2002
+done CB_mixed_s2001
+done CBX_normal_s2000
+done CBX_mixed_s2003
+done CBX_mixed_s2004
+done CBX_mixed_s2002
+done CBX_normal_s2001
+done CBX_normal_s2004
+done CBX_normal_s2003
+done CBX_normal_s2002
+done IL_Tree
+done IL_MLP
+done IL_LogReg
+done e1_dqn_mixed_s1000
+done e1_dqn_mixed_s1001
+done e1_dqn_mixed_s1003
+done e1_dqn_mixed_s1002
+done e1_dqn_mixed_s1008
+done e1_dqn_mixed_s1004
+done e1_dqn_mixed_s1007
+done e1_dqn_mixed_s1006
+done e1_dqn_mixed_s1005
+done e1_dqn_mixed_s1009
+done e1_dqn_normal_s1001
+done e1_dqn_normal_s1000
+done e1_dqn_normal_s1002
+done e1_dqn_normal_s1003
+done e1_dqn_normal_s1007
+done e1_dqn_normal_s1005
+done e1_dqn_normal_s1008
+done e1_dqn_normal_s1006
+done e1_dqn_normal_s1004
+done e1_dqn_normal_s1009
+done e1_ppo_mixed_s1001
+done e1_ppo_mixed_s1000
+done e1_ppo_mixed_s1002
+done e1_ppo_mixed_s1005
+done e1_ppo_mixed_s1004
+done e1_ppo_mixed_s1003
+done headroom L-lo
+done headroom A
+done e1_ppo_mixed_s1006
+done e1_ppo_normal_s1001
+done e1_ppo_mixed_s1007
+done e1_ppo_mixed_s1008
+done e1_ppo_normal_s1002
+done e1_ppo_mixed_s1009
+done e1_ppo_normal_s1003
+done e1_ppo_normal_s1000
+done e1_ppo_normal_s1004
+done e1_ppo_normal_s1005
+done headroom C-in
+done Oracle-Rollout
+done headroom C-bimodal
+done e1_ppo_normal_s1006
+done e1_ppo_normal_s1009
+done e1_ppo_normal_s1007
+done e1_ppo_normal_s1008
+done headroom C-tail
+done headroom B-in
+done headroom D-in
+done states L-lo
+done headroom L-hi
+done states A
+done states B-in
+done states L-hi
+done states B-out
+done states C-in
+done states C-tail
+done states C-bimodal
+done headroom D-out
+done states D-in
+done headroom B-out
+done states D-out
+done IL_HGB
+rc [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]

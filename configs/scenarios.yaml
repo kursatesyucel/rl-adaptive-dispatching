@@ -1,0 +1,42 @@
+# Workload scenarios (protocol section 5). Values as [lo, hi] are drawn uniformly per stream.
+# scen_id values are part of the stream seed and MUST NOT change after protocol freeze.
+defaults: &normal
+  T_arr: 300
+  arrival_rate: 0.8
+  processing: {kind: lognormal, mean: 1.0, cv: 1.0}
+  due_k: [2, 6]
+
+train:
+  normal:
+    scen_id: 0
+    spec: {<<: *normal, name: normal}
+  mixed:
+    scen_id: 1
+    spec:
+      name: mixed
+      probs: [1, 1, 1]
+      components:
+        - {<<: *normal, name: normal}
+        - {<<: *normal, name: burst_in, burst: {mult: [1.5, 2.5], dur: [15, 30]}}
+        - {<<: *normal, name: cv_in, processing: {kind: lognormal, mean: 1.0, cv: [0.5, 2.0]}}
+
+validation:   # ns=2 ; used for HP / checkpoint selection only
+  normal: {scen_id: 0, n: 100, spec: {<<: *normal, name: normal}}
+  mixed:  {scen_id: 1, n: 102, ref: train.mixed}
+
+test:         # ns=3 ; label = [Normal-trained, Mixed-trained]
+  A:         {scen_id: 10, n: 100, label: [ID, ID], spec: {<<: *normal, name: A}}
+  L-hi:      {scen_id: 11, n: 100, label: [OOD, OOD], spec: {<<: *normal, name: L-hi, arrival_rate: 0.95}}
+  L-lo:      {scen_id: 12, n: 100, label: [OOD, OOD], spec: {<<: *normal, name: L-lo, arrival_rate: 0.65}}
+  B-in:      {scen_id: 13, n: 100, label: [OOD, ID], spec: {<<: *normal, name: B-in, burst: {mult: [1.5, 2.5], dur: [15, 30]}}}
+  B-out:     {scen_id: 14, n: 100, label: [OOD, OOD], spec: {<<: *normal, name: B-out, burst: {mult: 3.5, dur: 60}}}
+  C-in:      {scen_id: 15, n: 100, label: [OOD, ID], spec: {<<: *normal, name: C-in, processing: {kind: lognormal, mean: 1.0, cv: [0.5, 2.0]}}}
+  C-tail:    {scen_id: 16, n: 100, label: [OOD, OOD], spec: {<<: *normal, name: C-tail, processing: {kind: lognormal, mean: 1.0, cv: 3.0}}}
+  C-bimodal: {scen_id: 17, n: 100, label: [OOD, OOD], spec: {<<: *normal, name: C-bimodal, processing: {kind: bimodal, p_long: 0.1, mean_short: 0.5, mean_long: 5.5, shape: 4}}}
+  D-in:      {scen_id: 18, n: 100, label: [OOD, OOD-combo], spec: {<<: *normal, name: D-in, burst: {mult: [1.5, 2.5], dur: [15, 30]}, processing: {kind: lognormal, mean: 1.0, cv: [0.5, 2.0]}}}
+  D-out:     {scen_id: 19, n: 100, label: [OOD, OOD], spec: {<<: *normal, name: D-out, burst: {mult: 3.5, dur: 60}, processing: {kind: lognormal, mean: 1.0, cv: 3.0}}}
+
+sweeps:       # ns=3 ; 50 streams per point ; scen_id = base + index
+  burst_mult: {scen_base: 100, n: 50, values: [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0], template: {<<: *normal, burst: {dur: 40, start: 120}}}
+  cv:         {scen_base: 200, n: 50, values: [0.25, 0.5, 1.0, 1.5, 2.0, 3.0, 4.0], template: {<<: *normal}}
+  rho:        {scen_base: 300, n: 50, values: [0.6, 0.7, 0.8, 0.9, 0.95], template: {<<: *normal}}

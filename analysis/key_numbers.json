@@ -1,0 +1,1119 @@
+{
+ "rel_vs_spt_pct_range_best": [
+  0.032,
+  0.906
+ ],
+ "n_cells_learned_better_than_spt": 0,
+ "n_cells": 40,
+ "n_cells_ci_excludes_zero_worse": 38,
+ "rel_vs_spt_pct_A": {
+  "DQN-Normal": [
+   0.098,
+   0.065,
+   0.131
+  ],
+  "DQN-Mixed": [
+   0.073,
+   0.027,
+   0.138
+  ],
+  "PPO-Normal": [
+   0.284,
+   0.225,
+   0.348
+  ],
+  "PPO-Mixed": [
+   0.158,
+   0.096,
+   0.245
+  ]
+ },
+ "rel_vs_spt_pct_by_scenario": {
+  "A": {
+   "DQN-Normal": 0.098,
+   "DQN-Mixed": 0.073,
+   "PPO-Normal": 0.284,
+   "PPO-Mixed": 0.158
+  },
+  "B-in": {
+   "DQN-Normal": 0.071,
+   "DQN-Mixed": 0.062,
+   "PPO-Normal": 0.095,
+   "PPO-Mixed": 0.086
+  },
+  "B-out": {
+   "DQN-Normal": 0.064,
+   "DQN-Mixed": 0.032,
+   "PPO-Normal": 0.039,
+   "PPO-Mixed": 0.906
+  },
+  "C-bimodal": {
+   "DQN-Normal": 0.212,
+   "DQN-Mixed": 0.167,
+   "PPO-Normal": 0.309,
+   "PPO-Mixed": 0.357
+  },
+  "C-in": {
+   "DQN-Normal": 0.109,
+   "DQN-Mixed": 0.094,
+   "PPO-Normal": 0.237,
+   "PPO-Mixed": 0.17
+  },
+  "C-tail": {
+   "DQN-Normal": 0.135,
+   "DQN-Mixed": 0.153,
+   "PPO-Normal": 0.217,
+   "PPO-Mixed": 0.297
+  },
+  "D-in": {
+   "DQN-Normal": 0.092,
+   "DQN-Mixed": 0.076,
+   "PPO-Normal": 0.132,
+   "PPO-Mixed": 0.097
+  },
+  "D-out": {
+   "DQN-Normal": 0.051,
+   "DQN-Mixed": 0.059,
+   "PPO-Normal": 0.111,
+   "PPO-Mixed": 0.111
+  },
+  "L-hi": {
+   "DQN-Normal": 0.079,
+   "DQN-Mixed": 0.064,
+   "PPO-Normal": 0.137,
+   "PPO-Mixed": 0.062
+  },
+  "L-lo": {
+   "DQN-Normal": 0.074,
+   "DQN-Mixed": 0.056,
+   "PPO-Normal": 0.344,
+   "PPO-Mixed": 0.223
+  }
+ },
+ "oracle_rel_vs_spt_pct": {
+  "A": [
+   0.0,
+   0.0
+  ],
+  "L-hi": [
+   0.0,
+   0.0
+  ],
+  "L-lo": [
+   0.0,
+   0.0
+  ],
+  "B-in": [
+   -0.067,
+   -0.215
+  ],
+  "B-out": [
+   0.0,
+   0.0
+  ],
+  "C-in": [
+   0.0,
+   0.0
+  ],
+  "C-tail": [
+   0.0,
+   0.0
+  ],
+  "C-bimodal": [
+   -0.16,
+   -0.497
+  ],
+  "D-in": [
+   0.0,
+   0.0
+  ],
+  "D-out": [
+   0.0,
+   0.0
+  ]
+ },
+ "fixed_rel_vs_spt_pct": {
+  "EDD|A": 28.8,
+  "FIFO|A": 93.9,
+  "RandomRule|A": 55.0,
+  "EDD|L-hi": 102.2,
+  "FIFO|L-hi": 176.2,
+  "RandomRule|L-hi": 120.1,
+  "EDD|L-lo": 13.4,
+  "FIFO|L-lo": 61.2,
+  "RandomRule|L-lo": 32.6,
+  "EDD|B-in": 90.0,
+  "FIFO|B-in": 160.3,
+  "RandomRule|B-in": 107.2,
+  "EDD|B-out": 134.2,
+  "FIFO|B-out": 161.7,
+  "RandomRule|B-out": 109.4,
+  "EDD|C-in": 34.8,
+  "FIFO|C-in": 115.3,
+  "RandomRule|C-in": 71.0,
+  "EDD|C-tail": 31.4,
+  "FIFO|C-tail": 167.3,
+  "RandomRule|C-tail": 112.9,
+  "EDD|C-bimodal": 23.8,
+  "FIFO|C-bimodal": 145.8,
+  "RandomRule|C-bimodal": 96.4,
+  "EDD|D-in": 87.4,
+  "FIFO|D-in": 178.4,
+  "RandomRule|D-in": 118.9,
+  "EDD|D-out": 254.9,
+  "FIFO|D-out": 513.7,
+  "RandomRule|D-out": 365.0
+ },
+ "mixed_vs_normal_rel_pct": {
+  "DQN|A": [
+   -0.025,
+   -0.082,
+   0.047
+  ],
+  "PPO|A": [
+   -0.125,
+   -0.214,
+   -0.026
+  ],
+  "DQN|L-hi": [
+   -0.014,
+   -0.088,
+   0.085
+  ],
+  "PPO|L-hi": [
+   -0.075,
+   -0.127,
+   -0.029
+  ],
+  "DQN|L-lo": [
+   -0.019,
+   -0.089,
+   0.048
+  ],
+  "PPO|L-lo": [
+   -0.121,
+   -0.261,
+   0.039
+  ],
+  "DQN|B-in": [
+   -0.009,
+   -0.069,
+   0.064
+  ],
+  "PPO|B-in": [
+   -0.01,
+   -0.12,
+   0.099
+  ],
+  "DQN|B-out": [
+   -0.032,
+   -0.164,
+   0.059
+  ],
+  "PPO|B-out": [
+   0.867,
+   -0.041,
+   2.366
+  ],
+  "DQN|C-in": [
+   -0.015,
+   -0.079,
+   0.072
+  ],
+  "PPO|C-in": [
+   -0.066,
+   -0.148,
+   0.025
+  ],
+  "DQN|C-tail": [
+   0.017,
+   -0.097,
+   0.125
+  ],
+  "PPO|C-tail": [
+   0.08,
+   -0.18,
+   0.362
+  ],
+  "DQN|C-bimodal": [
+   -0.045,
+   -0.157,
+   0.07
+  ],
+  "PPO|C-bimodal": [
+   0.048,
+   -0.166,
+   0.331
+  ],
+  "DQN|D-in": [
+   -0.015,
+   -0.081,
+   0.07
+  ],
+  "PPO|D-in": [
+   -0.035,
+   -0.125,
+   0.063
+  ],
+  "DQN|D-out": [
+   0.008,
+   -0.08,
+   0.09
+  ],
+  "PPO|D-out": [
+   0.0,
+   -0.149,
+   0.174
+  ]
+ },
+ "final_ckpt_rel_vs_spt_pct_range": [
+  0.07,
+  1.028
+ ],
+ "final_ckpt_mixed_vs_normal_rel_pct": {
+  "DQN|A": [
+   -0.329,
+   -1.051,
+   0.379
+  ],
+  "PPO|A": [
+   0.08,
+   -0.169,
+   0.332
+  ],
+  "DQN|L-hi": [
+   -0.208,
+   -0.627,
+   0.171
+  ],
+  "PPO|L-hi": [
+   0.073,
+   -0.176,
+   0.363
+  ],
+  "DQN|L-lo": [
+   -0.35,
+   -1.276,
+   0.674
+  ],
+  "PPO|L-lo": [
+   0.139,
+   -0.177,
+   0.454
+  ],
+  "DQN|B-in": [
+   -0.181,
+   -0.532,
+   0.137
+  ],
+  "PPO|B-in": [
+   0.1,
+   -0.081,
+   0.273
+  ],
+  "DQN|B-out": [
+   -0.014,
+   -0.085,
+   0.056
+  ],
+  "PPO|B-out": [
+   0.559,
+   -0.596,
+   2.335
+  ],
+  "DQN|C-in": [
+   -0.311,
+   -0.932,
+   0.297
+  ],
+  "PPO|C-in": [
+   0.077,
+   -0.134,
+   0.297
+  ],
+  "DQN|C-tail": [
+   -0.159,
+   -0.447,
+   0.113
+  ],
+  "PPO|C-tail": [
+   -0.01,
+   -0.365,
+   0.281
+  ],
+  "DQN|C-bimodal": [
+   -0.353,
+   -0.902,
+   0.129
+  ],
+  "PPO|C-bimodal": [
+   -0.058,
+   -0.603,
+   0.429
+  ],
+  "DQN|D-in": [
+   -0.154,
+   -0.507,
+   0.182
+  ],
+  "PPO|D-in": [
+   -0.059,
+   -0.517,
+   0.242
+  ],
+  "DQN|D-out": [
+   0.014,
+   -0.073,
+   0.099
+  ],
+  "PPO|D-out": [
+   -0.604,
+   -1.893,
+   0.18
+  ]
+ },
+ "pvalues_holm_lt_005": 47,
+ "n_tests": 60,
+ "mean_wait": {
+  "A": {
+   "DQN-Mixed": 1.717,
+   "DQN-Normal": 1.717,
+   "EDD": 2.209,
+   "FIFO": 3.326,
+   "Oracle-BestFixed": 1.715,
+   "PPO-Mixed": 1.718,
+   "PPO-Normal": 1.72,
+   "RandomRule": 2.659,
+   "SPT": 1.715
+  },
+  "B-in": {
+   "DQN-Mixed": 3.102,
+   "DQN-Normal": 3.102,
+   "EDD": 5.891,
+   "FIFO": 8.069,
+   "Oracle-BestFixed": 3.098,
+   "PPO-Mixed": 3.103,
+   "PPO-Normal": 3.103,
+   "RandomRule": 6.424,
+   "SPT": 3.1
+  },
+  "B-out": {
+   "DQN-Mixed": 21.396,
+   "DQN-Normal": 21.403,
+   "EDD": 50.098,
+   "FIFO": 55.97,
+   "Oracle-BestFixed": 21.389,
+   "PPO-Mixed": 21.583,
+   "PPO-Normal": 21.398,
+   "RandomRule": 44.795,
+   "SPT": 21.389
+  },
+  "C-bimodal": {
+   "DQN-Mixed": 2.605,
+   "DQN-Normal": 2.606,
+   "EDD": 3.221,
+   "FIFO": 6.394,
+   "Oracle-BestFixed": 2.597,
+   "PPO-Mixed": 2.61,
+   "PPO-Normal": 2.609,
+   "RandomRule": 5.108,
+   "SPT": 2.601
+  },
+  "C-in": {
+   "DQN-Mixed": 1.997,
+   "DQN-Normal": 1.998,
+   "EDD": 2.689,
+   "FIFO": 4.296,
+   "Oracle-BestFixed": 1.995,
+   "PPO-Mixed": 1.999,
+   "PPO-Normal": 2.0,
+   "RandomRule": 3.412,
+   "SPT": 1.995
+  },
+  "C-tail": {
+   "DQN-Mixed": 4.301,
+   "DQN-Normal": 4.3,
+   "EDD": 5.641,
+   "FIFO": 11.481,
+   "Oracle-BestFixed": 4.294,
+   "PPO-Mixed": 4.307,
+   "PPO-Normal": 4.304,
+   "RandomRule": 9.143,
+   "SPT": 4.294
+  },
+  "D-in": {
+   "DQN-Mixed": 3.308,
+   "DQN-Normal": 3.309,
+   "EDD": 6.195,
+   "FIFO": 9.202,
+   "Oracle-BestFixed": 3.306,
+   "PPO-Mixed": 3.309,
+   "PPO-Normal": 3.31,
+   "RandomRule": 7.237,
+   "SPT": 3.306
+  },
+  "D-out": {
+   "DQN-Mixed": 9.36,
+   "DQN-Normal": 9.359,
+   "EDD": 33.196,
+   "FIFO": 57.41,
+   "Oracle-BestFixed": 9.354,
+   "PPO-Mixed": 9.364,
+   "PPO-Normal": 9.364,
+   "RandomRule": 43.499,
+   "SPT": 9.354
+  },
+  "L-hi": {
+   "DQN-Mixed": 3.162,
+   "DQN-Normal": 3.162,
+   "EDD": 6.39,
+   "FIFO": 8.727,
+   "Oracle-BestFixed": 3.16,
+   "PPO-Mixed": 3.162,
+   "PPO-Normal": 3.164,
+   "RandomRule": 6.956,
+   "SPT": 3.16
+  },
+  "L-lo": {
+   "DQN-Mixed": 1.178,
+   "DQN-Normal": 1.178,
+   "EDD": 1.335,
+   "FIFO": 1.898,
+   "Oracle-BestFixed": 1.177,
+   "PPO-Mixed": 1.18,
+   "PPO-Normal": 1.181,
+   "RandomRule": 1.561,
+   "SPT": 1.177
+  }
+ },
+ "p95_wait": {
+  "A": {
+   "DQN-Mixed": 6.675,
+   "DQN-Normal": 6.67,
+   "EDD": 8.047,
+   "FIFO": 10.545,
+   "Oracle-BestFixed": 6.672,
+   "PPO-Mixed": 6.67,
+   "PPO-Normal": 6.656,
+   "RandomRule": 9.749,
+   "SPT": 6.672
+  },
+  "B-in": {
+   "DQN-Mixed": 12.967,
+   "DQN-Normal": 12.954,
+   "EDD": 17.083,
+   "FIFO": 20.678,
+   "Oracle-BestFixed": 12.918,
+   "PPO-Mixed": 12.946,
+   "PPO-Normal": 12.919,
+   "RandomRule": 20.459,
+   "SPT": 12.942
+  },
+  "B-out": {
+   "DQN-Mixed": 143.386,
+   "DQN-Normal": 143.242,
+   "EDD": 107.644,
+   "FIFO": 112.499,
+   "Oracle-BestFixed": 143.317,
+   "PPO-Mixed": 142.402,
+   "PPO-Normal": 143.564,
+   "RandomRule": 118.346,
+   "SPT": 143.317
+  },
+  "C-bimodal": {
+   "DQN-Mixed": 9.453,
+   "DQN-Normal": 9.427,
+   "EDD": 10.52,
+   "FIFO": 18.055,
+   "Oracle-BestFixed": 9.479,
+   "PPO-Mixed": 9.435,
+   "PPO-Normal": 9.483,
+   "RandomRule": 16.689,
+   "SPT": 9.518
+  },
+  "C-in": {
+   "DQN-Mixed": 8.102,
+   "DQN-Normal": 8.126,
+   "EDD": 9.055,
+   "FIFO": 13.035,
+   "Oracle-BestFixed": 8.088,
+   "PPO-Mixed": 8.104,
+   "PPO-Normal": 8.074,
+   "RandomRule": 12.134,
+   "SPT": 8.088
+  },
+  "C-tail": {
+   "DQN-Mixed": 19.999,
+   "DQN-Normal": 20.022,
+   "EDD": 20.625,
+   "FIFO": 31.918,
+   "Oracle-BestFixed": 20.002,
+   "PPO-Mixed": 20.021,
+   "PPO-Normal": 20.015,
+   "RandomRule": 29.729,
+   "SPT": 20.002
+  },
+  "D-in": {
+   "DQN-Mixed": 13.479,
+   "DQN-Normal": 13.497,
+   "EDD": 17.6,
+   "FIFO": 22.305,
+   "Oracle-BestFixed": 13.417,
+   "PPO-Mixed": 13.442,
+   "PPO-Normal": 13.422,
+   "RandomRule": 21.495,
+   "SPT": 13.417
+  },
+  "D-out": {
+   "DQN-Mixed": 57.599,
+   "DQN-Normal": 57.654,
+   "EDD": 81.837,
+   "FIFO": 121.549,
+   "Oracle-BestFixed": 57.636,
+   "PPO-Mixed": 57.988,
+   "PPO-Normal": 58.035,
+   "RandomRule": 115.547,
+   "SPT": 57.636
+  },
+  "L-hi": {
+   "DQN-Mixed": 11.798,
+   "DQN-Normal": 11.79,
+   "EDD": 16.524,
+   "FIFO": 18.953,
+   "Oracle-BestFixed": 11.766,
+   "PPO-Mixed": 11.755,
+   "PPO-Normal": 11.763,
+   "RandomRule": 18.724,
+   "SPT": 11.766
+  },
+  "L-lo": {
+   "DQN-Mixed": 5.03,
+   "DQN-Normal": 5.04,
+   "EDD": 5.379,
+   "FIFO": 7.094,
+   "Oracle-BestFixed": 5.038,
+   "PPO-Mixed": 5.033,
+   "PPO-Normal": 5.02,
+   "RandomRule": 6.413,
+   "SPT": 5.038
+  }
+ },
+ "miss_rate": {
+  "A": {
+   "DQN-Mixed": 0.239,
+   "DQN-Normal": 0.239,
+   "EDD": 0.332,
+   "FIFO": 0.448,
+   "Oracle-BestFixed": 0.239,
+   "PPO-Mixed": 0.239,
+   "PPO-Normal": 0.239,
+   "RandomRule": 0.383,
+   "SPT": 0.239
+  },
+  "B-in": {
+   "DQN-Mixed": 0.295,
+   "DQN-Normal": 0.295,
+   "EDD": 0.523,
+   "FIFO": 0.61,
+   "Oracle-BestFixed": 0.295,
+   "PPO-Mixed": 0.295,
+   "PPO-Normal": 0.295,
+   "RandomRule": 0.546,
+   "SPT": 0.294
+  },
+  "B-out": {
+   "DQN-Mixed": 0.397,
+   "DQN-Normal": 0.398,
+   "EDD": 0.809,
+   "FIFO": 0.84,
+   "Oracle-BestFixed": 0.397,
+   "PPO-Mixed": 0.399,
+   "PPO-Normal": 0.397,
+   "RandomRule": 0.805,
+   "SPT": 0.397
+  },
+  "C-bimodal": {
+   "DQN-Mixed": 0.379,
+   "DQN-Normal": 0.381,
+   "EDD": 0.477,
+   "FIFO": 0.557,
+   "Oracle-BestFixed": 0.376,
+   "PPO-Mixed": 0.38,
+   "PPO-Normal": 0.378,
+   "RandomRule": 0.513,
+   "SPT": 0.376
+  },
+  "C-in": {
+   "DQN-Mixed": 0.283,
+   "DQN-Normal": 0.283,
+   "EDD": 0.384,
+   "FIFO": 0.487,
+   "Oracle-BestFixed": 0.281,
+   "PPO-Mixed": 0.282,
+   "PPO-Normal": 0.282,
+   "RandomRule": 0.43,
+   "SPT": 0.281
+  },
+  "C-tail": {
+   "DQN-Mixed": 0.463,
+   "DQN-Normal": 0.462,
+   "EDD": 0.534,
+   "FIFO": 0.597,
+   "Oracle-BestFixed": 0.461,
+   "PPO-Mixed": 0.463,
+   "PPO-Normal": 0.462,
+   "RandomRule": 0.574,
+   "SPT": 0.461
+  },
+  "D-in": {
+   "DQN-Mixed": 0.331,
+   "DQN-Normal": 0.331,
+   "EDD": 0.547,
+   "FIFO": 0.631,
+   "Oracle-BestFixed": 0.33,
+   "PPO-Mixed": 0.33,
+   "PPO-Normal": 0.33,
+   "RandomRule": 0.576,
+   "SPT": 0.33
+  },
+  "D-out": {
+   "DQN-Mixed": 0.536,
+   "DQN-Normal": 0.535,
+   "EDD": 0.845,
+   "FIFO": 0.866,
+   "Oracle-BestFixed": 0.534,
+   "PPO-Mixed": 0.535,
+   "PPO-Normal": 0.535,
+   "RandomRule": 0.853,
+   "SPT": 0.534
+  },
+  "L-hi": {
+   "DQN-Mixed": 0.31,
+   "DQN-Normal": 0.31,
+   "EDD": 0.601,
+   "FIFO": 0.696,
+   "Oracle-BestFixed": 0.309,
+   "PPO-Mixed": 0.309,
+   "PPO-Normal": 0.309,
+   "RandomRule": 0.628,
+   "SPT": 0.309
+  },
+  "L-lo": {
+   "DQN-Mixed": 0.183,
+   "DQN-Normal": 0.183,
+   "EDD": 0.22,
+   "FIFO": 0.306,
+   "Oracle-BestFixed": 0.183,
+   "PPO-Mixed": 0.184,
+   "PPO-Normal": 0.184,
+   "RandomRule": 0.256,
+   "SPT": 0.183
+  }
+ },
+ "mean_tardiness": {
+  "A": {
+   "DQN-Mixed": 0.59,
+   "DQN-Normal": 0.589,
+   "EDD": 0.843,
+   "FIFO": 1.992,
+   "Oracle-BestFixed": 0.591,
+   "PPO-Mixed": 0.589,
+   "PPO-Normal": 0.587,
+   "RandomRule": 1.333,
+   "SPT": 0.591
+  },
+  "B-in": {
+   "DQN-Mixed": 1.681,
+   "DQN-Normal": 1.68,
+   "EDD": 4.028,
+   "FIFO": 6.273,
+   "Oracle-BestFixed": 1.677,
+   "PPO-Mixed": 1.681,
+   "PPO-Normal": 1.679,
+   "RandomRule": 4.633,
+   "SPT": 1.681
+  },
+  "B-out": {
+   "DQN-Mixed": 19.383,
+   "DQN-Normal": 19.389,
+   "EDD": 47.544,
+   "FIFO": 53.445,
+   "Oracle-BestFixed": 19.377,
+   "PPO-Mixed": 19.564,
+   "PPO-Normal": 19.383,
+   "RandomRule": 42.276,
+   "SPT": 19.377
+  },
+  "C-bimodal": {
+   "DQN-Mixed": 1.368,
+   "DQN-Normal": 1.367,
+   "EDD": 1.78,
+   "FIFO": 5.047,
+   "Oracle-BestFixed": 1.362,
+   "PPO-Mixed": 1.371,
+   "PPO-Normal": 1.369,
+   "RandomRule": 3.75,
+   "SPT": 1.369
+  },
+  "C-in": {
+   "DQN-Mixed": 0.84,
+   "DQN-Normal": 0.839,
+   "EDD": 1.292,
+   "FIFO": 2.934,
+   "Oracle-BestFixed": 0.841,
+   "PPO-Mixed": 0.84,
+   "PPO-Normal": 0.838,
+   "RandomRule": 2.057,
+   "SPT": 0.841
+  },
+  "C-tail": {
+   "DQN-Mixed": 3.098,
+   "DQN-Normal": 3.099,
+   "EDD": 4.296,
+   "FIFO": 10.201,
+   "Oracle-BestFixed": 3.096,
+   "PPO-Mixed": 3.106,
+   "PPO-Normal": 3.1,
+   "RandomRule": 7.855,
+   "SPT": 3.096
+  },
+  "D-in": {
+   "DQN-Mixed": 1.852,
+   "DQN-Normal": 1.851,
+   "EDD": 4.299,
+   "FIFO": 7.383,
+   "Oracle-BestFixed": 1.852,
+   "PPO-Mixed": 1.852,
+   "PPO-Normal": 1.851,
+   "RandomRule": 5.423,
+   "SPT": 1.852
+  },
+  "D-out": {
+   "DQN-Mixed": 7.282,
+   "DQN-Normal": 7.282,
+   "EDD": 30.726,
+   "FIFO": 55.093,
+   "Oracle-BestFixed": 7.279,
+   "PPO-Mixed": 7.288,
+   "PPO-Normal": 7.288,
+   "RandomRule": 41.173,
+   "SPT": 7.279
+  },
+  "L-hi": {
+   "DQN-Mixed": 1.599,
+   "DQN-Normal": 1.598,
+   "EDD": 4.253,
+   "FIFO": 6.664,
+   "Oracle-BestFixed": 1.599,
+   "PPO-Mixed": 1.599,
+   "PPO-Normal": 1.598,
+   "RandomRule": 4.899,
+   "SPT": 1.599
+  },
+  "L-lo": {
+   "DQN-Mixed": 0.354,
+   "DQN-Normal": 0.353,
+   "EDD": 0.391,
+   "FIFO": 0.954,
+   "Oracle-BestFixed": 0.355,
+   "PPO-Mixed": 0.353,
+   "PPO-Normal": 0.352,
+   "RandomRule": 0.635,
+   "SPT": 0.355
+  }
+ },
+ "mean_flow": {
+  "A": {
+   "DQN-Mixed": 2.713,
+   "DQN-Normal": 2.714,
+   "EDD": 3.206,
+   "FIFO": 4.323,
+   "Oracle-BestFixed": 2.712,
+   "PPO-Mixed": 2.715,
+   "PPO-Normal": 2.717,
+   "RandomRule": 3.656,
+   "SPT": 2.712
+  },
+  "B-in": {
+   "DQN-Mixed": 4.095,
+   "DQN-Normal": 4.096,
+   "EDD": 6.884,
+   "FIFO": 9.063,
+   "Oracle-BestFixed": 4.091,
+   "PPO-Mixed": 4.096,
+   "PPO-Normal": 4.097,
+   "RandomRule": 7.417,
+   "SPT": 4.094
+  },
+  "B-out": {
+   "DQN-Mixed": 22.399,
+   "DQN-Normal": 22.405,
+   "EDD": 51.101,
+   "FIFO": 56.973,
+   "Oracle-BestFixed": 22.392,
+   "PPO-Mixed": 22.586,
+   "PPO-Normal": 22.4,
+   "RandomRule": 45.798,
+   "SPT": 22.392
+  },
+  "C-bimodal": {
+   "DQN-Mixed": 3.607,
+   "DQN-Normal": 3.608,
+   "EDD": 4.222,
+   "FIFO": 7.395,
+   "Oracle-BestFixed": 3.598,
+   "PPO-Mixed": 3.612,
+   "PPO-Normal": 3.61,
+   "RandomRule": 6.109,
+   "SPT": 3.602
+  },
+  "C-in": {
+   "DQN-Mixed": 2.989,
+   "DQN-Normal": 2.99,
+   "EDD": 3.681,
+   "FIFO": 5.289,
+   "Oracle-BestFixed": 2.988,
+   "PPO-Mixed": 2.991,
+   "PPO-Normal": 2.992,
+   "RandomRule": 4.404,
+   "SPT": 2.988
+  },
+  "C-tail": {
+   "DQN-Mixed": 5.291,
+   "DQN-Normal": 5.29,
+   "EDD": 6.631,
+   "FIFO": 12.471,
+   "Oracle-BestFixed": 5.285,
+   "PPO-Mixed": 5.297,
+   "PPO-Normal": 5.294,
+   "RandomRule": 10.134,
+   "SPT": 5.285
+  },
+  "D-in": {
+   "DQN-Mixed": 4.316,
+   "DQN-Normal": 4.316,
+   "EDD": 7.202,
+   "FIFO": 10.21,
+   "Oracle-BestFixed": 4.313,
+   "PPO-Mixed": 4.316,
+   "PPO-Normal": 4.318,
+   "RandomRule": 8.244,
+   "SPT": 4.313
+  },
+  "D-out": {
+   "DQN-Mixed": 10.374,
+   "DQN-Normal": 10.373,
+   "EDD": 34.21,
+   "FIFO": 58.424,
+   "Oracle-BestFixed": 10.368,
+   "PPO-Mixed": 10.379,
+   "PPO-Normal": 10.379,
+   "RandomRule": 44.513,
+   "SPT": 10.368
+  },
+  "L-hi": {
+   "DQN-Mixed": 4.162,
+   "DQN-Normal": 4.162,
+   "EDD": 7.39,
+   "FIFO": 9.727,
+   "Oracle-BestFixed": 4.16,
+   "PPO-Mixed": 4.162,
+   "PPO-Normal": 4.164,
+   "RandomRule": 7.956,
+   "SPT": 4.16
+  },
+  "L-lo": {
+   "DQN-Mixed": 2.187,
+   "DQN-Normal": 2.187,
+   "EDD": 2.344,
+   "FIFO": 2.907,
+   "Oracle-BestFixed": 2.186,
+   "PPO-Mixed": 2.189,
+   "PPO-Normal": 2.19,
+   "RandomRule": 2.57,
+   "SPT": 2.186
+  }
+ },
+ "frac_distinguishing": {
+  "DQN-Mixed": 0.896,
+  "DQN-Normal": 0.895,
+  "PPO-Mixed": 0.897,
+  "PPO-Normal": 0.895
+ },
+ "rule_share_distinguishing": {
+  "DQN-Mixed": {
+   "EDD": 0.051,
+   "FIFO": 0.008,
+   "SPT": 0.94
+  },
+  "DQN-Normal": {
+   "EDD": 0.042,
+   "FIFO": 0.007,
+   "SPT": 0.951
+  },
+  "PPO-Mixed": {
+   "EDD": 0.113,
+   "FIFO": 0.012,
+   "SPT": 0.875
+  },
+  "PPO-Normal": {
+   "EDD": 0.131,
+   "FIFO": 0.016,
+   "SPT": 0.853
+  }
+ },
+ "training_cost": [
+  {
+   "algo": "dqn",
+   "regime": "mixed",
+   "steps": 300000.0,
+   "episodes": 1985.0,
+   "jobs": 487984.0,
+   "wall_s": 455.0,
+   "train_s_excl_eval": 297.0,
+   "best_step": 252000.0
+  },
+  {
+   "algo": "dqn",
+   "regime": "normal",
+   "steps": 300000.0,
+   "episodes": 2192.0,
+   "jobs": 525627.0,
+   "wall_s": 437.0,
+   "train_s_excl_eval": 297.0,
+   "best_step": 132000.0
+  },
+  {
+   "algo": "ppo",
+   "regime": "mixed",
+   "steps": 301056.0,
+   "episodes": 2002.0,
+   "jobs": 492023.0,
+   "wall_s": 499.0,
+   "train_s_excl_eval": 316.0,
+   "best_step": 208000.0
+  },
+  {
+   "algo": "ppo",
+   "regime": "normal",
+   "steps": 301056.0,
+   "episodes": 2215.0,
+   "jobs": 531109.0,
+   "wall_s": 586.0,
+   "train_s_excl_eval": 391.0,
+   "best_step": 164000.0
+  }
+ ],
+ "inference_us": {
+  "DQN-Mixed": 301.1,
+  "DQN-Normal": 307.1,
+  "EDD": 0.2,
+  "FIFO": 0.2,
+  "PPO-Mixed": 469.5,
+  "PPO-Normal": 452.9,
+  "RandomRule": 3.9,
+  "SPT": 0.2
+ },
+ "per_seed_B-out": [
+  [
+   "DQN-Mixed",
+   0,
+   21.385
+  ],
+  [
+   "DQN-Mixed",
+   1,
+   21.393
+  ],
+  [
+   "DQN-Mixed",
+   2,
+   21.411
+  ],
+  [
+   "DQN-Mixed",
+   3,
+   21.401
+  ],
+  [
+   "DQN-Mixed",
+   4,
+   21.39
+  ],
+  [
+   "DQN-Normal",
+   0,
+   21.39
+  ],
+  [
+   "DQN-Normal",
+   1,
+   21.386
+  ],
+  [
+   "DQN-Normal",
+   2,
+   21.392
+  ],
+  [
+   "DQN-Normal",
+   3,
+   21.392
+  ],
+  [
+   "DQN-Normal",
+   4,
+   21.454
+  ],
+  [
+   "PPO-Mixed",
+   0,
+   21.39
+  ],
+  [
+   "PPO-Mixed",
+   1,
+   21.39
+  ],
+  [
+   "PPO-Mixed",
+   2,
+   22.197
+  ],
+  [
+   "PPO-Mixed",
+   3,
+   21.39
+  ],
+  [
+   "PPO-Mixed",
+   4,
+   21.547
+  ],
+  [
+   "PPO-Normal",
+   0,
+   21.42
+  ],
+  [
+   "PPO-Normal",
+   1,
+   21.392
+  ],
+  [
+   "PPO-Normal",
+   2,
+   21.391
+  ],
+  [
+   "PPO-Normal",
+   3,
+   21.393
+  ],
+  [
+   "PPO-Normal",
+   4,
+   21.393
+  ]
+ ]
+}

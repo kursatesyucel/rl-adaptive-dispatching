@@ -1,0 +1,126 @@
+{
+ "run_id": "hp1_dqn_mixed_s101",
+ "status": "completed",
+ "code_version": "e4ee61b3dbf7d563",
+ "packages": {
+  "python": "3.12.4",
+  "gymnasium": "1.0.0",
+  "stable_baselines3": "2.4.1",
+  "torch": "2.15.0+cpu",
+  "numpy": "1.26.4",
+  "pandas": "3.0.6",
+  "scipy": "1.17.1"
+ },
+ "algo": "dqn",
+ "regime": "mixed",
+ "seed": 101,
+ "hyperparameters": {
+  "learning_rate": 0.0001,
+  "buffer_size": 100000,
+  "learning_starts": 5000,
+  "batch_size": 64,
+  "gamma": 0.99,
+  "train_freq": 4,
+  "gradient_steps": 1,
+  "target_update_interval": 2000,
+  "exploration_fraction": 0.2,
+  "exploration_final_eps": 0.05,
+  "net_arch": [
+   64,
+   64
+  ]
+ },
+ "reward_scale": 5.0,
+ "train_steps": 150000,
+ "eval_freq": 10000,
+ "workload": {
+  "name": "mixed",
+  "probs": [
+   1,
+   1,
+   1
+  ],
+  "components": [
+   {
+    "T_arr": 300,
+    "arrival_rate": 0.8,
+    "processing": {
+     "kind": "lognormal",
+     "mean": 1.0,
+     "cv": 1.0
+    },
+    "due_k": [
+     2,
+     6
+    ],
+    "name": "normal"
+   },
+   {
+    "T_arr": 300,
+    "arrival_rate": 0.8,
+    "processing": {
+     "kind": "lognormal",
+     "mean": 1.0,
+     "cv": 1.0
+    },
+    "due_k": [
+     2,
+     6
+    ],
+    "name": "burst_in",
+    "burst": {
+     "mult": [
+      1.5,
+      2.5
+     ],
+     "dur": [
+      15,
+      30
+     ]
+    }
+   },
+   {
+    "T_arr": 300,
+    "arrival_rate": 0.8,
+    "processing": {
+     "kind": "lognormal",
+     "mean": 1.0,
+     "cv": [
+      0.5,
+      2.0
+     ]
+    },
+    "due_k": [
+     2,
+     6
+    ],
+    "name": "cv_in"
+   }
+  ]
+ },
+ "train_scen_id": 1,
+ "train_ns": 1,
+ "normalizer": "normalizer_mixed.json",
+ "validation_set": "mixed ns=2 n=102",
+ "tag": "hp1",
+ "started": "2026-12-07T12:26:07",
+ "wall_seconds": 225.3992599000012,
+ "eval_seconds": 78.81332509999629,
+ "train_seconds_excl_eval": 146.5859348000049,
+ "decision_steps": 150000,
+ "episodes": 984,
+ "jobs_processed": 242327,
+ "skipped_streams": 0,
+ "decisions_by_component": {
+  "1": 57111,
+  "0": 46299,
+  "2": 46590
+ },
+ "best_step": 60000,
+ "best_val_mean_wait": 2.2750486451962693,
+ "model_files": [
+  "best.zip",
+  "final.zip"
+ ],
+ "finished": "2026-12-07T12:29:52"
+}

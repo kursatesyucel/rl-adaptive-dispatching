@@ -1,0 +1,73 @@
+{
+ "run_id": "main_dqn_normal_s1",
+ "status": "completed",
+ "code_version": "e88688b530eea7cf",
+ "packages": {
+  "python": "3.12.4",
+  "gymnasium": "1.0.0",
+  "stable_baselines3": "2.4.1",
+  "torch": "2.15.0+cpu",
+  "numpy": "1.26.4",
+  "pandas": "3.0.6",
+  "scipy": "1.17.1"
+ },
+ "algo": "dqn",
+ "regime": "normal",
+ "seed": 1,
+ "hyperparameters": {
+  "learning_rate": 0.0005,
+  "buffer_size": 100000,
+  "learning_starts": 5000,
+  "batch_size": 64,
+  "gamma": 0.9,
+  "train_freq": 4,
+  "gradient_steps": 1,
+  "target_update_interval": 2000,
+  "exploration_fraction": 0.2,
+  "exploration_final_eps": 0.05,
+  "net_arch": [
+   64,
+   64
+  ]
+ },
+ "reward_scale": 5.0,
+ "train_steps": 300000,
+ "eval_freq": 10000,
+ "workload": {
+  "T_arr": 300,
+  "arrival_rate": 0.8,
+  "processing": {
+   "kind": "lognormal",
+   "mean": 1.0,
+   "cv": 1.0
+  },
+  "due_k": [
+   2,
+   6
+  ],
+  "name": "normal"
+ },
+ "train_scen_id": 0,
+ "train_ns": 1,
+ "normalizer": "normalizer_normal.json",
+ "validation_set": "normal ns=2 n=100",
+ "tag": "main",
+ "started": "2026-12-07T12:44:01",
+ "wall_seconds": 440.24480669999866,
+ "eval_seconds": 139.28842919999624,
+ "train_seconds_excl_eval": 300.9563775000024,
+ "decision_steps": 300000,
+ "episodes": 2201,
+ "jobs_processed": 527201,
+ "skipped_streams": 0,
+ "decisions_by_component": {
+  "normal": 300000
+ },
+ "best_step": 30000,
+ "best_val_mean_wait": 1.8170900039109268,
+ "model_files": [
+  "best.zip",
+  "final.zip"
+ ],
+ "finished": "2026-12-07T12:51:21"
+}

@@ -1,0 +1,22 @@
+10 jobs
+18:47:17 start ctrlg1_dqn_normal_s0
+18:47:17 start ctrlg1_dqn_normal_s1
+18:47:17 start ctrlg1_dqn_normal_s2
+18:47:17 start ctrlg1_dqn_normal_s3
+18:47:17 start ctrlg1_dqn_normal_s4
+18:47:17 start ctrlg1_ppo_normal_s0
+18:47:18 start ctrlg1_ppo_normal_s1
+18:47:18 start ctrlg1_ppo_normal_s2
+18:47:18 start ctrlg1_ppo_normal_s3
+18:47:18 start ctrlg1_ppo_normal_s4
+18:54:36 ok ctrlg1_dqn_normal_s3 (0 pending, 9 running)
+18:54:38 ok ctrlg1_dqn_normal_s2 (0 pending, 8 running)
+18:54:40 ok ctrlg1_dqn_normal_s4 (0 pending, 7 running)
+18:54:42 ok ctrlg1_dqn_normal_s0 (0 pending, 6 running)
+18:54:42 ok ctrlg1_dqn_normal_s1 (0 pending, 5 running)
+18:56:58 ok ctrlg1_ppo_normal_s3 (0 pending, 4 running)
+18:57:04 ok ctrlg1_ppo_normal_s0 (0 pending, 3 running)
+18:57:04 ok ctrlg1_ppo_normal_s2 (0 pending, 2 running)
+18:57:04 ok ctrlg1_ppo_normal_s4 (0 pending, 1 running)
+18:57:06 ok ctrlg1_ppo_normal_s1 (0 pending, 0 running)
+QUEUE DONE; failed: []

@@ -1,0 +1,14 @@
+Traceback (most recent call last):
+  File "<project>\scripts\train.py", line 158, in <module>
+    main()
+  File "<project>\scripts\train.py", line 66, in main
+    import torch
+  File "<project>\env\venv\Lib\site-packages\torch\__init__.py", line 3367, in <module>
+    from torch import (
+  File "<project>\env\venv\Lib\site-packages\torch\export\__init__.py", line 11, in <module>
+    from torch.fx.passes.infra.pass_base import PassResult
+  File "<project>\env\venv\Lib\site-packages\torch\fx\passes\infra\__init__.py", line 1, in <module>
+    from . import pass_manager
+  File "<project>\env\venv\Lib\site-packages\torch\fx\passes\infra\pass_manager.py", line 5, in <module>
+    from queue import Queue
+ImportError: cannot import name 'Queue' from 'queue' (<project>\scripts\queue.py)

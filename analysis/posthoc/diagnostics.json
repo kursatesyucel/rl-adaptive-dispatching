@@ -1,0 +1,24 @@
+{
+ "namespace": "pilot ns=4",
+ "n_streams": 200,
+ "w_pre_share_SPT_normal": {
+  "mean": 0.011206821109584994,
+  "median": 0.006803213030783008,
+  "max": 0.17044582731684807,
+  "frac_positive": 1.0
+ },
+ "edd_choice_when_fifo_ne_spt_k_iid_U26": {
+  "both": 0.0,
+  "spt_only": 0.4293,
+  "fifo_only": 0.4348,
+  "neither": 0.1358,
+  "n": 21732
+ },
+ "edd_choice_when_fifo_ne_spt_k_const_4": {
+  "both": 0.0,
+  "spt_only": 0.4709,
+  "fifo_only": 0.4251,
+  "neither": 0.104,
+  "n": 21732
+ }
+}

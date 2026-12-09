@@ -1,0 +1,25 @@
+# Virtual environment (recreate with env/requirements.lock, see README)
+env/venv/
+
+# Python / pytest caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Empty placeholder directory
+checkpoints/
+
+# LaTeX build by-products
+*.aux
+*.log
+*.bbl
+*.blg
+*.out
+*.synctex.gz
+!logs/**/*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

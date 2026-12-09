@@ -1,0 +1,9 @@
+{
+ "code_version": "20de26cfb0cc1f72",
+ "run_id": "main_dqn_mixed_s0",
+ "ckpt": "best",
+ "normalizer": "normalizer_mixed.json",
+ "ns": 2,
+ "n_rows": 202,
+ "finished": "2026-12-07T18:47:49"
+}

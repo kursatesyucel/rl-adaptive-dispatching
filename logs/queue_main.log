@@ -1,0 +1,42 @@
+20 jobs
+12:43:55 start main_dqn_normal_s0
+12:43:55 start main_dqn_normal_s1
+12:43:56 start main_dqn_normal_s2
+12:43:56 start main_dqn_normal_s3
+12:43:56 start main_dqn_normal_s4
+12:43:56 start main_dqn_mixed_s0
+12:43:56 start main_dqn_mixed_s1
+12:43:56 start main_dqn_mixed_s2
+12:43:56 start main_dqn_mixed_s3
+12:43:56 start main_dqn_mixed_s4
+12:43:56 start main_ppo_normal_s0
+12:43:56 start main_ppo_normal_s1
+12:43:56 start main_ppo_normal_s2
+12:43:56 start main_ppo_normal_s3
+12:51:16 ok main_dqn_normal_s2 (6 pending, 13 running)
+12:51:16 start main_ppo_normal_s4
+12:51:18 ok main_dqn_normal_s0 (5 pending, 13 running)
+12:51:18 ok main_dqn_normal_s4 (5 pending, 12 running)
+12:51:18 start main_ppo_mixed_s0
+12:51:18 start main_ppo_mixed_s1
+12:51:22 ok main_dqn_normal_s1 (3 pending, 13 running)
+12:51:22 ok main_dqn_normal_s3 (3 pending, 12 running)
+12:51:22 start main_ppo_mixed_s2
+12:51:22 start main_ppo_mixed_s3
+12:51:34 ok main_dqn_mixed_s0 (1 pending, 13 running)
+12:51:34 ok main_dqn_mixed_s4 (1 pending, 12 running)
+12:51:34 start main_ppo_mixed_s4
+12:51:40 ok main_dqn_mixed_s1 (0 pending, 12 running)
+12:51:40 ok main_dqn_mixed_s3 (0 pending, 11 running)
+12:51:42 ok main_dqn_mixed_s2 (0 pending, 10 running)
+12:54:12 ok main_ppo_normal_s1 (0 pending, 9 running)
+12:54:12 ok main_ppo_normal_s3 (0 pending, 8 running)
+12:54:14 ok main_ppo_normal_s2 (0 pending, 7 running)
+12:54:18 ok main_ppo_normal_s0 (0 pending, 6 running)
+12:59:26 ok main_ppo_normal_s4 (0 pending, 5 running)
+12:59:42 ok main_ppo_mixed_s0 (0 pending, 4 running)
+12:59:42 ok main_ppo_mixed_s1 (0 pending, 3 running)
+12:59:50 ok main_ppo_mixed_s3 (0 pending, 2 running)
+12:59:52 ok main_ppo_mixed_s2 (0 pending, 1 running)
+12:59:54 ok main_ppo_mixed_s4 (0 pending, 0 running)
+QUEUE DONE; failed: []

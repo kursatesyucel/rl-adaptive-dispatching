@@ -1,0 +1,98 @@
+48 jobs
+12:26:02 start hp0_dqn_normal_s100
+12:26:02 start hp0_dqn_normal_s101
+12:26:02 start hp0_dqn_mixed_s100
+12:26:02 start hp0_dqn_mixed_s101
+12:26:02 start hp1_dqn_normal_s100
+12:26:02 start hp1_dqn_normal_s101
+12:26:02 start hp1_dqn_mixed_s100
+12:26:02 start hp1_dqn_mixed_s101
+12:26:02 start hp2_dqn_normal_s100
+12:26:02 start hp2_dqn_normal_s101
+12:26:02 start hp2_dqn_mixed_s100
+12:26:02 start hp2_dqn_mixed_s101
+12:26:02 start hp3_dqn_normal_s100
+12:26:02 start hp3_dqn_normal_s101
+12:29:44 ok hp0_dqn_normal_s100 (34 pending, 13 running)
+12:29:44 ok hp1_dqn_normal_s101 (34 pending, 12 running)
+12:29:44 ok hp2_dqn_normal_s101 (34 pending, 11 running)
+12:29:44 start hp3_dqn_mixed_s100
+12:29:44 start hp3_dqn_mixed_s101
+12:29:44 start hp4_dqn_normal_s100
+12:29:46 ok hp0_dqn_normal_s101 (31 pending, 13 running)
+12:29:46 ok hp1_dqn_normal_s100 (31 pending, 12 running)
+12:29:46 ok hp2_dqn_normal_s100 (31 pending, 11 running)
+12:29:46 ok hp3_dqn_normal_s100 (31 pending, 10 running)
+12:29:46 ok hp3_dqn_normal_s101 (31 pending, 9 running)
+12:29:46 start hp4_dqn_normal_s101
+12:29:46 start hp4_dqn_mixed_s100
+12:29:46 start hp4_dqn_mixed_s101
+12:29:46 start hp5_dqn_normal_s100
+12:29:46 start hp5_dqn_normal_s101
+12:29:54 ok hp0_dqn_mixed_s100 (26 pending, 13 running)
+12:29:54 ok hp0_dqn_mixed_s101 (26 pending, 12 running)
+12:29:54 ok hp1_dqn_mixed_s100 (26 pending, 11 running)
+12:29:54 ok hp1_dqn_mixed_s101 (26 pending, 10 running)
+12:29:54 ok hp2_dqn_mixed_s100 (26 pending, 9 running)
+12:29:54 ok hp2_dqn_mixed_s101 (26 pending, 8 running)
+12:29:54 start hp5_dqn_mixed_s100
+12:29:54 start hp5_dqn_mixed_s101
+12:29:54 start hp0_ppo_normal_s100
+12:29:54 start hp0_ppo_normal_s101
+12:29:54 start hp0_ppo_mixed_s100
+12:29:54 start hp0_ppo_mixed_s101
+12:33:24 ok hp4_dqn_normal_s100 (20 pending, 13 running)
+12:33:24 start hp1_ppo_normal_s100
+12:33:28 ok hp5_dqn_normal_s100 (19 pending, 13 running)
+12:33:28 ok hp5_dqn_normal_s101 (19 pending, 12 running)
+12:33:28 start hp1_ppo_normal_s101
+12:33:28 start hp1_ppo_mixed_s100
+12:33:30 ok hp4_dqn_normal_s101 (17 pending, 13 running)
+12:33:30 start hp1_ppo_mixed_s101
+12:33:32 ok hp3_dqn_mixed_s101 (16 pending, 13 running)
+12:33:32 start hp2_ppo_normal_s100
+12:33:36 ok hp3_dqn_mixed_s100 (15 pending, 13 running)
+12:33:36 start hp2_ppo_normal_s101
+12:33:38 ok hp4_dqn_mixed_s100 (14 pending, 13 running)
+12:33:38 ok hp4_dqn_mixed_s101 (14 pending, 12 running)
+12:33:38 start hp2_ppo_mixed_s100
+12:33:38 start hp2_ppo_mixed_s101
+12:33:46 ok hp5_dqn_mixed_s100 (12 pending, 13 running)
+12:33:46 ok hp5_dqn_mixed_s101 (12 pending, 12 running)
+12:33:46 start hp3_ppo_normal_s100
+12:33:46 start hp3_ppo_normal_s101
+12:35:18 ok hp0_ppo_normal_s100 (10 pending, 13 running)
+12:35:18 ok hp0_ppo_normal_s101 (10 pending, 12 running)
+12:35:18 start hp3_ppo_mixed_s100
+12:35:18 start hp3_ppo_mixed_s101
+12:35:32 ok hp0_ppo_mixed_s100 (8 pending, 13 running)
+12:35:32 start hp4_ppo_normal_s100
+12:35:34 ok hp0_ppo_mixed_s101 (7 pending, 13 running)
+12:35:34 start hp4_ppo_normal_s101
+12:38:54 ok hp1_ppo_normal_s100 (6 pending, 13 running)
+12:38:54 start hp4_ppo_mixed_s100
+12:38:58 ok hp1_ppo_normal_s101 (5 pending, 13 running)
+12:38:58 start hp4_ppo_mixed_s101
+12:39:04 ok hp2_ppo_normal_s100 (4 pending, 13 running)
+12:39:04 start hp5_ppo_normal_s100
+12:39:08 ok hp2_ppo_normal_s101 (3 pending, 13 running)
+12:39:08 start hp5_ppo_normal_s101
+12:39:12 ok hp1_ppo_mixed_s101 (2 pending, 13 running)
+12:39:12 start hp5_ppo_mixed_s100
+12:39:14 ok hp1_ppo_mixed_s100 (1 pending, 13 running)
+12:39:14 start hp5_ppo_mixed_s101
+12:39:16 ok hp3_ppo_normal_s100 (0 pending, 13 running)
+12:39:16 ok hp3_ppo_normal_s101 (0 pending, 12 running)
+12:39:20 ok hp2_ppo_mixed_s101 (0 pending, 11 running)
+12:39:22 ok hp2_ppo_mixed_s100 (0 pending, 10 running)
+12:40:48 ok hp3_ppo_mixed_s101 (0 pending, 9 running)
+12:40:50 ok hp3_ppo_mixed_s100 (0 pending, 8 running)
+12:40:50 ok hp4_ppo_normal_s100 (0 pending, 7 running)
+12:40:52 ok hp4_ppo_normal_s101 (0 pending, 6 running)
+12:43:20 ok hp5_ppo_normal_s100 (0 pending, 5 running)
+12:43:22 ok hp4_ppo_mixed_s100 (0 pending, 4 running)
+12:43:24 ok hp5_ppo_normal_s101 (0 pending, 3 running)
+12:43:30 ok hp4_ppo_mixed_s101 (0 pending, 2 running)
+12:43:36 ok hp5_ppo_mixed_s100 (0 pending, 1 running)
+12:43:36 ok hp5_ppo_mixed_s101 (0 pending, 0 running)
+QUEUE DONE; failed: []

@@ -1,0 +1,17 @@
+# Pre-registered hyperparameter search (protocol 8). Equal candidate count (6) and equal budget per algorithm.
+# Selection score = mean over {normal, mixed} x {seed 100, 101} of best_val_mean_wait / SPT_val_mean_wait(regime),
+# measured on the FULL validation sets (ns=2). Test streams are never used.
+budget_steps: 150000
+eval_freq: 10000
+seeds: [100, 101]          # disjoint from main training seeds 0-4
+regimes: [normal, mixed]
+dqn:
+  learning_rate: [1.0e-4, 5.0e-4]
+  gamma: [0.9, 0.99, 0.999]
+ppo:                       # learning_rate fixed 3e-4 (pilot); ent_coef identified by pilot as critical
+  ent_coef: [0.0, 0.01]
+  gamma: [0.9, 0.99, 0.999]
+main:
+  budget_steps: 300000
+  eval_freq: 10000
+  seeds: [0, 1, 2, 3, 4]

@@ -33,13 +33,21 @@ ALGO_COL = {"DQN": "#2a78d6", "PPO": "#eb6834"}
 RULE_COL = {"FIFO": "#1baf7a", "SPT": "#eda100", "EDD": "#6250d6"}
 FIXED_STYLE = {"SPT": (INK, "s"), "EDD": (INK2, "D"), "FIFO": (MUTED, "^"), "RandomRule": (MUTED, "x"),
                "Oracle-BestFixed": (INK, "*")}
-plt.rcParams.update({"font.size": 8, "axes.edgecolor": MUTED, "axes.labelcolor": INK2,
+plt.rcParams.update({"font.size": 9.5, "axes.edgecolor": MUTED, "axes.labelcolor": INK2,
                      "xtick.color": INK2, "ytick.color": INK2, "axes.grid": True, "grid.color": GRID,
                      "grid.linewidth": 0.5, "axes.spines.top": False, "axes.spines.right": False,
                      "legend.frameon": False, "savefig.bbox": "tight", "figure.dpi": 150})
 LEARNED = ["DQN-Normal", "DQN-Mixed", "PPO-Normal", "PPO-Mixed"]
 FIXED = ["FIFO", "SPT", "EDD", "RandomRule"]
 METRICS = ["mean_wait", "p95_wait", "mean_flow", "miss_rate", "mean_tardiness"]
+# One scenario order for every table and figure (same as the paper's tables).
+MAIN_ORDER = ["A", "L-lo", "L-hi", "B-in", "B-out", "C-in", "C-tail", "C-bimodal", "D-in", "D-out"]
+
+
+def main_scenarios(sets):
+    main = [k for k, v in sets.items() if v["family"] == "main"]
+    assert sorted(main) == sorted(MAIN_ORDER), main
+    return list(MAIN_ORDER)
 
 
 def lstyle(m):
@@ -86,7 +94,7 @@ def fmt(pt, lo, hi, nd=3):
 
 
 def main_tables(df, sets, tag=""):
-    main = [k for k, v in sets.items() if v["family"] == "main"]
+    main = main_scenarios(sets)
     rows, drows, mrows = [], [], []
     pvals = {}
     for sc in main:
@@ -132,7 +140,7 @@ def main_tables(df, sets, tag=""):
 
 
 def per_seed_table(df, sets):
-    main = [k for k, v in sets.items() if v["family"] == "main"]
+    main = main_scenarios(sets)
     d = df[df.scenario.isin(main) & df.method.isin(LEARNED)]
     t = d.groupby(["method", "seed", "scenario"])["mean_wait"].mean().unstack("scenario")[main]
     t.to_csv(AN / "table_per_seed_mean_wait.csv")
@@ -140,7 +148,7 @@ def per_seed_table(df, sets):
 
 
 def latex_main(T, D, sets):
-    main = [k for k, v in sets.items() if v["family"] == "main"]
+    main = main_scenarios(sets)
     meth = FIXED + LEARNED + ["Oracle-BestFixed"]
     t = T[T.metric == "mean_wait"].pivot(index="scenario", columns="method", values="mean").loc[main, meth]
     lines = ["\\begin{tabular}{l" + "r" * len(meth) + "}", "\\toprule",
@@ -153,7 +161,7 @@ def latex_main(T, D, sets):
 
 # ------------------------------------------------------------------- figures
 def fig_by_scenario(T, sets, metric, fname, xlabel):
-    main = [k for k, v in sets.items() if v["family"] == "main"]
+    main = main_scenarios(sets)
     meth = ["Oracle-BestFixed", "SPT", "EDD", "FIFO", "RandomRule"] + LEARNED
     fig, axes = plt.subplots(2, 5, figsize=(10, 4.2), sharey=True)
     for ax, sc in zip(axes.flat, main):
@@ -171,13 +179,13 @@ def fig_by_scenario(T, sets, metric, fname, xlabel):
                 c, mk = FIXED_STYLE[m]
                 ax.errorbar(r["mean"], i, xerr=[[r["mean"] - r.lo], [r.hi - r["mean"]]], fmt="none", ecolor=c, lw=1)
                 ax.plot(r["mean"], i, ls="none", marker=mk, color=c, ms=5, mfc=c if mk != "x" else None)
-        ax.set_title(f"{sc}", fontsize=8, color=INK)
+        ax.set_title(f"{sc}", fontsize=10, color=INK)
         ax.set_yticks(range(len(meth)))
         ax.set_yticklabels(meth)
         ax.invert_yaxis()
         ax.set_xlabel(xlabel)
     fig.suptitle(f"{xlabel} by test scenario (95% CI; learned: seeds x streams; hollow = Normal-trained, "
-                 "filled = Mixed-trained)", fontsize=8, color=INK2)
+                 "filled = Mixed-trained)", fontsize=9, color=INK2)
     fig.tight_layout()
     for ext in ("pdf", "png"):
         fig.savefig(FIG / f"{fname}.{ext}")
@@ -186,7 +194,7 @@ def fig_by_scenario(T, sets, metric, fname, xlabel):
 
 def fig_rel_vs_spt(D, sets):
     """Learned configs: mean wait relative to SPT (%) per scenario, 95% CI (RQ1/RQ2)."""
-    main = [k for k, v in sets.items() if v["family"] == "main"]
+    main = main_scenarios(sets)
     d = D[D.metric == "mean_wait"]
     fig, ax = plt.subplots(figsize=(7.5, 2.8))
     for k, m in enumerate(LEARNED + ["Oracle-BestFixed"]):
@@ -201,9 +209,9 @@ def fig_rel_vs_spt(D, sets):
             ax.plot(x, y, ls="none", marker="*", color=INK, ms=6, label="Oracle-BestFixed (hindsight)")
     ax.axhline(0, color=INK2, lw=0.8)
     ax.set_xticks(range(len(main)))
-    ax.set_xticklabels(main, fontsize=7)
+    ax.set_xticklabels(main, fontsize=8.5)
     ax.set_ylabel("mean wait vs SPT (%)\n(> 0: worse than SPT)")
-    ax.legend(fontsize=6.5, ncol=5, loc="upper center", bbox_to_anchor=(0.5, 1.2))
+    ax.legend(fontsize=8.5, ncol=5, loc="upper center", bbox_to_anchor=(0.5, 1.2))
     fig.tight_layout()
     for ext in ("pdf", "png"):
         fig.savefig(FIG / f"fig_rel_vs_spt.{ext}")
@@ -211,7 +219,7 @@ def fig_rel_vs_spt(D, sets):
 
 
 def fig_mixed_minus_normal(M, sets):
-    main = [k for k, v in sets.items() if v["family"] == "main"]
+    main = main_scenarios(sets)
     d = M[M.metric == "mean_wait"]
     fig, ax = plt.subplots(figsize=(7, 2.8))
     for k, algo in enumerate(("DQN", "PPO")):
@@ -222,10 +230,10 @@ def fig_mixed_minus_normal(M, sets):
     ax.axhline(0, color=INK2, lw=0.8)
     labs = [f"{sc}\n{sets[sc]['label'][1]}" for sc in main]
     ax.set_xticks(range(len(main)))
-    ax.set_xticklabels(labs, fontsize=6.5)
+    ax.set_xticklabels(labs, fontsize=8.5)
     ax.set_ylabel("Mixed vs Normal mean wait (%)\n(< 0: mixed training better)")
     ax.set_xlabel("test scenario (2nd line: label for Mixed-trained models; all OOD for Normal-trained except A)",
-                  fontsize=6.5)
+                  fontsize=8.5)
     ax.legend(loc="upper left")
     fig.tight_layout()
     for ext in ("pdf", "png"):
@@ -260,7 +268,7 @@ def fig_sweeps(df, sets):
         ax.axhline(0, color=INK2, lw=0.8)
         ax.set_xlabel(xl)
         ax.set_ylabel("mean wait vs SPT (%)")
-    axes[0].legend(fontsize=6.5)
+    axes[0].legend(fontsize=8.5)
     fig.tight_layout()
     for ext in ("pdf", "png"):
         fig.savefig(FIG / f"fig_severity_sweeps.{ext}")
@@ -292,10 +300,10 @@ def fig_training_curves():
             for s, v in zip(steps, A.T):
                 rows.append(dict(regime=reg, algo=algo, step=s, mean=v.mean(), min=v.min(), max=v.max()))
         ax.axhline(0, color=INK2, lw=0.8)
-        ax.set_title(f"trained on {reg}; validated on {reg} (ns=2)", fontsize=8, color=INK)
+        ax.set_title(f"trained and validated on {reg} workload", fontsize=10, color=INK)
         ax.set_xlabel("decision steps")
     axes[0].set_ylabel("validation mean wait vs SPT (%)")
-    axes[0].legend(fontsize=6.5)
+    axes[0].legend(fontsize=8.5)
     fig.tight_layout()
     for ext in ("pdf", "png"):
         fig.savefig(FIG / f"fig_training_curves.{ext}")
@@ -332,7 +340,9 @@ def fig_rule_shares(sets):
     if R.empty:
         return
     G = R.groupby(["config", "burst_active", "q_bin", "rule"])["share_distinguishing"].mean().reset_index()
-    fig, axes = plt.subplots(1, 4, figsize=(10, 2.6), sharey=True)
+    # number of distinguishing decisions behind each bar (pooled over seeds), shown above the bar
+    N = (R[R.rule == "SPT"].groupby(["config", "burst_active", "q_bin"])["n_distinguishing"].sum())
+    fig, axes = plt.subplots(1, 4, figsize=(11, 3.3), sharey=True)
     for ax, cfg in zip(axes, LEARNED):
         g = G[G.config == cfg]
         x = 0
@@ -346,16 +356,21 @@ def fig_rule_shares(sets):
                     ax.bar(x, v, bottom=bottom, color=RULE_COL[rn], width=0.8, edgecolor="#fcfcfb", lw=1,
                            label=rn if (x == 0) else None)
                     bottom += v
+                n = int(N.get((cfg, burst, bl), 0))
+                ax.text(x, 1.02, f"{n / 1000:.0f}k" if n >= 1000 else str(n), ha="center", va="bottom",
+                        fontsize=6.5, color=INK2, rotation=90)
                 ticks.append(x); tl.append(bl)
                 x += 1
             x += 0.6
         ax.set_xticks(ticks)
-        ax.set_xticklabels(tl, fontsize=6)
-        ax.set_title(cfg, fontsize=8, color=INK)
-        ax.set_xlabel("queue length (left: no burst | right: burst active)", fontsize=6.5)
+        ax.set_xticklabels(tl, fontsize=8, rotation=45)
+        ax.text(1.5, -0.36, "no burst", ha="center", fontsize=8.5, color=INK2, transform=ax.get_xaxis_transform())
+        ax.text(6.1, -0.36, "burst active", ha="center", fontsize=8.5, color=INK2, transform=ax.get_xaxis_transform())
+        ax.set_title(cfg, fontsize=10, color=INK, pad=22)
     axes[0].set_ylabel("share of distinguishing decisions")
+    axes[0].set_ylim(0, 1.18)
     h, l = axes[0].get_legend_handles_labels()
-    fig.legend(h, l, loc="upper center", ncol=3, fontsize=7, bbox_to_anchor=(0.5, 1.06))
+    fig.legend(h, l, loc="upper center", ncol=3, fontsize=8.5, bbox_to_anchor=(0.5, 1.06))
     fig.tight_layout()
     for ext in ("pdf", "png"):
         fig.savefig(FIG / f"fig_rule_shares.{ext}")

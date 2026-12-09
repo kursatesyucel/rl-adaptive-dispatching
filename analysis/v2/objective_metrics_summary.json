@@ -1,0 +1,7 @@
+{
+ "max_abs_gap_pp":0.0066301564,
+ "sign_changes":0.0,
+ "n_cells":40.0,
+ "cv_n_jobs_min":0.0517227635,
+ "cv_n_jobs_max":0.0783491362
+}

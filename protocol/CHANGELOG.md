@@ -13,3 +13,12 @@ Kayıtlar, protokol v1.0 olarak dondurulduktan sonraki değişiklikleri içerir.
 - **Eklenenler (sonradan tasarlanmış; `protocol/POSTHOC_v1.1.md`, koşmadan önce yazıldı):** `scripts/audit_reproduce.py` (Tablo 2–3 bağımsız yeniden hesap), `scripts/posthoc_common_val.py` (ortak doğrulama), `scripts/posthoc_diagnostics.py` (W_pre payı, EDD uyumu), `scripts/posthoc_analysis.py`, `run_queue.py ctrlg1` (γ=1 kontrolü, 10 koşu). 8 yeni getiri-özdeşliği testi (`tests/test_sim.py`). v1.0 ham sonuçları ve tabloları değişmedi.
 - **Kaynakça:** `li2020online` cilt 21 ve yayıncı (PTI) düzeltildi; `literature/citation_audit_v2.md`.
 - 2026-12-07 19:00 civarı: P1 (40 model × 202 doğrulama akışı) ve P2 (10 eğitim koşusu, hepsi `completed`; 20 test değerlendirmesi) tamamlandı. Başarısız koşu yok. Sonuçlar `analysis/posthoc/`.
+
+## 2026-12-09 — revision v2, Phase 0–1 (P0 corrections; no re-training, no test re-evaluation)
+- Audit: `revision_v2/AUDIT_REPORT.md`; corrections: `revision_v2/CORRECTIONS_REPORT.md`.
+- `src/dispatch/env.py`: added v2 counters (started/completed episodes and jobs, agent decisions,
+  automatic dispatches, resets). v1 counters unchanged. No effect on rewards, observations or RNG.
+- `scripts/train.py`: writes `counters_v2` and `gradient_updates` to run.json (future runs only).
+- `scripts/analyze.py`: single scenario order, larger fonts, no `ns=2` label, decision counts in the
+  rule-share figure. Regenerated analysis tables are numerically identical to v1.
+- New: `scripts/v2/{recount_training,objective_metrics,latency_benchmark}.py`, `tests/test_counters.py`.

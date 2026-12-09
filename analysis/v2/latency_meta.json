@@ -1,0 +1,29 @@
+{
+ "date": "2026-12-09T14:59:07",
+ "platform": "Windows-11-10.0.26300-SP0",
+ "processor": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+ "python": "3.12.4",
+ "torch": "2.15.0+cpu",
+ "torch_threads": 1,
+ "cpu_count": 20,
+ "states_per_bin": {
+  "2\u20135": 200,
+  "6\u201310": 200,
+  "11\u201325": 200,
+  "26\u201350": 200,
+  "51\u2013100": 200,
+  "100+": 200
+ },
+ "repeats_per_state": 30,
+ "warmup_calls": 300,
+ "timer": "time.perf_counter_ns",
+ "mean_queue_length_per_bin": {
+  "2\u20135": 2.8,
+  "6\u201310": 7.2,
+  "11\u201325": 18.3,
+  "26\u201350": 38.7,
+  "51\u2013100": 56.9,
+  "100+": 110.2
+ },
+ "note": "Single process, no other experiments running. Simulator advancement excluded."
+}

@@ -143,6 +143,7 @@ def main():
                     eval_seconds=cb.t_eval, train_seconds_excl_eval=wall - cb.t_eval,
                     decision_steps=int(model.num_timesteps), episodes=base_env.total_episodes,
                     jobs_processed=base_env.total_jobs, skipped_streams=base_env.skipped_streams,
+                    counters_v2=base_env.counters, gradient_updates=int(getattr(model, "_n_updates", -1)),
                     decisions_by_component=base_env.component_decisions,
                     best_step=best["step"] if best else None,
                     best_val_mean_wait=best["val_mean_wait"] if best else None,

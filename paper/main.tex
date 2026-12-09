@@ -160,9 +160,21 @@ negative, scaled waiting after the first decision, not total waiting itself. Uni
 identity to relative precision $10^{-9}$ with the training scale $C=5$, both training distributions, the
 three fixed rules and random actions, and confirm that $W_{\mathrm{pre}}>0$ occurs. On 200 normal-traffic
 streams from the pilot namespace under SPT, $W_{\mathrm{pre}}$ was on average 1.1\% of $W$ (median 0.7\%,
-maximum 17\%; \texttt{analysis/posthoc/diagnostics.json}). Within one job stream the number of jobs is
-fixed, so total and mean waiting rank methods identically. Due dates do not enter the reward; tardiness
+maximum 17\%; \texttt{analysis/posthoc/diagnostics.json}). Due dates do not enter the reward; tardiness
 metrics are secondary.
+
+\paragraph{Training objective versus evaluation metric.} The undiscounted return targets
+$\mathbb{E}[W]$, the expected \emph{total} waiting per stream, whereas our primary metric is the
+\emph{stream-averaged} mean waiting $\frac1n\sum_j W_j/N_j$. Within one stream $N_j$ is fixed and
+identical for all methods, so the two quantities rank methods identically on every single stream. Across
+streams, however, $N_j$ is random (Poisson arrivals), and $\mathbb{E}[W]$ gives more weight to streams with
+many jobs than $\mathbb{E}[W/N]$; the two aggregate objectives are therefore not equivalent in general. A
+reward normalised by $N_j$ would not remove this difference without privileged information, because $N_j$ is
+unknown while arrivals are still occurring. We therefore report the gap empirically: across the 40
+learned-configuration--scenario cells, the excess over SPT measured by episode-averaged mean waiting,
+job-weighted mean waiting $\sum_j W_j/\sum_j N_j$ and mean total waiting differed by at most 0.007
+percentage points, with no change of sign (coefficient of variation of $N_j$: 0.05--0.08;
+Table~\ref{tab:obj} in the appendix).
 
 \paragraph{Discounting.} Decision intervals have variable length (a semi-Markov decision process,
 \citealp{bradtke1994continuous,sutton1999between}). Our evaluation target is the undiscounted total
@@ -299,8 +311,14 @@ All experiments ran on one laptop CPU (Intel i7-13700H, 20 logical cores, 32\,GB
 Gymnasium 1.0.0, Stable-Baselines3 2.4.1 and PyTorch 2.15 (CPU), with one thread per run and at most 14
 concurrent runs (versions as recorded in every \texttt{run.json}). One main run took 437--586\,s
 wall-clock on average per configuration, including periodic validation (Table~\ref{tab:cost} in the
-appendix). Normal-regime runs processed about 2\,200 episodes and 0.53M jobs, and mixed-regime runs about
-2\,000 episodes and 0.49M jobs, for approximately the same decision-step budget.
+appendix). Normal-regime runs completed about 2\,200 episodes and 0.53M jobs, and mixed-regime runs about
+2\,000 episodes and 0.49M jobs, for approximately the same decision-step budget. These are counts of
+\emph{completed} episodes and of jobs in completed episodes, recomputed from the training monitor logs
+and the deterministic training streams; the counters originally stored in \texttt{run.json} were
+incremented at episode start and therefore also included one unplayed initial reset and the unfinished
+last episode (a difference of two episodes and about 0.1\% of jobs per run; file
+\texttt{table\_training\_counters.csv} in \texttt{analysis/v2/}). No training stream without a decision epoch occurred
+(such streams would be skipped during training).
 
 \section{Results}
 \subsection{RQ1: learned selectors versus fixed rules}
@@ -370,11 +388,13 @@ fairness or as evidence of starvation, which we did not define or test. The obje
 remains mean waiting; objectives that also weigh tail waiting are left for future work.
 
 \subsection{RQ3: mixed versus normal training}
-Table~\ref{tab:mix} and Figure~\ref{fig:mix} report Mixed relative to Normal for each algorithm. Two
-things change between the regimes: the training distribution and, because each run selects its
+Table~\ref{tab:mix} and Figure~\ref{fig:mix} report Mixed relative to Normal for each algorithm. Three
+things change between the regimes: the training distribution; the observation normalisation, whose
+statistics are computed per regime (Section~\ref{sec:method}); and, because each run selects its
 checkpoint on its own regime's validation set, the distribution used for model selection. The comparison
-therefore estimates the effect of the whole regime (training plus selection), not of the training
-distribution alone; Section~\ref{sec:posthoc} reports a partial check. With the pre-specified
+therefore estimates the effect of the whole regime (training, normalisation and selection), not of the
+training distribution alone; Section~\ref{sec:posthoc} reports a partial check of the selection component
+only. With the pre-specified
 best-validation checkpoints, every DQN interval includes zero (point estimates $-0.04$ to $+0.02$\%). For
 PPO, mixed training was slightly better on A ($-0.13$\%, $[-0.21,-0.03]$) and L-hi ($-0.07$\%,
 $[-0.13,-0.03]$), and the remaining intervals include zero, including B-out ($+0.87$\%, $[-0.04,2.37]$; the
@@ -416,15 +436,28 @@ does not prove, the small observed excess over SPT.
 \includegraphics[width=\linewidth]{fig_rule_shares.pdf}
 \caption{Share of rules among distinguishing decisions on the ten test scenarios (pooled over seeds), by
 queue length and whether a burst was active (burst status is computed for analysis only; it is not
-observed by the agent).}\label{fig:rules}
+observed by the agent). Numbers above the bars: distinguishing decisions behind each bar, pooled over
+the five seeds and ten scenarios.}\label{fig:rules}
 \end{figure}
 
 \paragraph{Training dynamics and cost.} The seed-mean validation curves (Figure~\ref{fig:curves}) fell
 below 1\% above SPT within 20--30k decision steps; individual DQN seeds exceeded 1\% intermittently
 afterwards. This makes the checkpoint rule matter: final checkpoints were 0.07--1.03\% worse than SPT,
-against 0.03--0.91\% for best-validation checkpoints. Inference through the Stable-Baselines3
-\texttt{predict} call took 300--470\,$\mu$s per decision, against below 1\,$\mu$s for a fixed rule. These
-timings include library overhead and were not optimised.
+against 0.03--0.91\% for best-validation checkpoints.
+
+\paragraph{Scheduling latency.} The per-decision timings recorded during test evaluation measured
+different work for the two kinds of method: for a fixed rule only the return of the rule identifier, for a
+learned selector feature extraction, normalisation and the network call; the selection of the job itself
+was timed for neither. We therefore measured each component separately on identical simulator states
+(200 decision states per queue-length class from SPT trajectories on separate benchmark streams, 30
+timed calls per state and component, warm-up before each class, one thread, no other process running;
+simulator event advancement excluded; Figure~\ref{fig:lat} and \texttt{analysis/v2/latency\_summary.csv}).
+End-to-end, i.e.\ choosing the rule and then the job, the median latency was 0.8--8.4\,$\mu$s for the fixed
+rules, 143--195\,$\mu$s for DQN and 240--285\,$\mu$s for PPO, from queue length 2--5 to above 100. For the
+learned selectors, the Stable-Baselines3 \texttt{predict} wrapper accounted for about 78\,$\mu$s (DQN) and
+146\,$\mu$s (PPO) of this, whereas the bare network forward pass took about 29 and 63\,$\mu$s; feature
+extraction grew with queue length from 26 to 62\,$\mu$s. These timings are implementation-specific and
+were not optimised; they show the order of magnitude of the overhead, not a lower bound.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{fig_training_curves.pdf}
@@ -564,23 +597,35 @@ values: mean best-validation waiting relative to SPT, in \% above SPT. DQN: lear
 \texttt{run.json}). Parameters not listed are Stable-Baselines3 2.4.1 defaults.}\label{tab:algo}
 \begin{tabular}{ll}\toprule
 Algorithm & Settings\\\midrule
-DQN & MLP $64\times64$; learning rate $5\cdot10^{-4}$; $\gamma=0.9$; replay buffer 100\,000; batch 64;\\
+DQN & Q-network MLP $64\times64$, ReLU (SB3 default); learning rate $5\cdot10^{-4}$; $\gamma=0.9$;\\
+ & replay buffer 100\,000; batch 64;\\
  & learning starts 5\,000; train frequency 4; gradient steps 1; target update interval 2\,000;\\
  & $\varepsilon$ annealed linearly from 1.0 to 0.05 over the first 20\% of training\\
-PPO & MLP $64\times64$; learning rate $3\cdot10^{-4}$; $\gamma=0.9$; rollout length 2\,048; batch 64;\\
+PPO & separate policy and value MLPs, each $64\times64$, Tanh; learning rate $3\cdot10^{-4}$; $\gamma=0.9$;\\
+ & rollout length 2\,048; batch 64;\\
  & 10 epochs per rollout; GAE $\lambda=0.95$; clip range 0.2; entropy coefficient 0.01\\\bottomrule
 \end{tabular}
 \end{table}
 \begin{table}[h]\centering\small
-\caption{Training cost per main run (mean over 5 seeds; \texttt{analysis/table\_training\_cost.csv}).}\label{tab:cost}
-\begin{tabular}{llrrrrr}\toprule
-Algorithm & Regime & decision steps & episodes & jobs & wall [s] & train excl.\ eval [s]\\\midrule
-DQN & Normal & 300\,000 & 2\,192 & 525\,627 & 437 & 297\\
-DQN & Mixed & 300\,000 & 1\,985 & 487\,984 & 455 & 297\\
-PPO & Normal & 301\,056 & 2\,215 & 531\,109 & 586 & 391\\
-PPO & Mixed & 301\,056 & 2\,002 & 492\,023 & 499 & 316\\\bottomrule
-\end{tabular}
+\caption{Training cost per main run (mean over 5 seeds). Episodes and jobs are counts of
+\emph{completed} episodes and of jobs in them; gradient updates as recorded by Stable-Baselines3
+(\texttt{analysis/v2/table\_training\_cost\_v2.csv}).}\label{tab:cost}
+\resizebox{\linewidth}{!}{\input{\TabDir/v2/table_training_cost_v2.tex}}
 \end{table}
+\begin{table}[h]\centering\small
+\caption{Excess mean waiting over SPT (\%) under the episode-averaged metric used in the paper
+(ep.\ mean) and the job-weighted metric $\sum_j W_j/\sum_j N_j$ (job-wt.), which on the same streams equals
+the relative difference in mean total waiting, i.e.\ the training objective
+(\texttt{analysis/v2/table\_objective\_metrics.csv}).}\label{tab:obj}
+\resizebox{\linewidth}{!}{\input{\TabDir/v2/table_objective_metrics.tex}}
+\end{table}
+\begin{figure}[h]\centering
+\includegraphics[width=\linewidth]{v2/fig_latency_vs_queue.pdf}
+\caption{Scheduling latency by queue length at the decision. Left: end-to-end latency (rule choice plus
+job selection), median with a band up to the 95th percentile, log scale. Right: median latency of the
+components of the learned selectors (medians are not exactly additive). 200 states per class, 30 calls
+per state and component (\texttt{analysis/v2/latency\_summary.csv}).}\label{fig:lat}
+\end{figure}
 \begin{table}[h]\centering\small
 \caption{Post-hoc control: $\gamma=1$, Normal regime, best-validation checkpoints (5 seeds $\times$ 100
 test streams). Mean waiting relative to SPT and to the $\gamma=0.9$ Normal runs (\%, positive = worse),
@@ -601,7 +646,9 @@ Table~\ref{tab:scen} & \texttt{analysis/table\_workload\_stats.csv} (from \textt
 Tables~\ref{tab:rel}, \ref{tab:fixed}, \ref{tab:mix} & \texttt{results/raw/test\_*.csv} $\rightarrow$ \texttt{analysis/table\_diff\_vs\_spt*.csv}, \texttt{table\_all\_metrics*.csv}, \texttt{table\_mixed\_minus\_normal*.csv} & \texttt{scripts/analyze.py}, then \texttt{scripts/tex\_tables.py}; check: \texttt{scripts/audit\_reproduce.py}\\
 Table~\ref{tab:tail} & \texttt{results/raw/test\_*.csv} $\rightarrow$ \texttt{analysis/audit/tail\_metrics\_all\_methods.csv} & \texttt{scripts/audit\_reproduce.py}, \texttt{scripts/posthoc\_analysis.py}\\
 Table~\ref{tab:hp} & \texttt{results/hpsearch\_runs.csv}, \texttt{hpsearch\_summary.csv} (from \texttt{results/runs/hp*/run.json}) & \texttt{scripts/select\_hp.py}, \texttt{scripts/posthoc\_analysis.py}\\
-Table~\ref{tab:cost} & \texttt{results/runs/main\_*/run.json} $\rightarrow$ \texttt{analysis/table\_training\_cost.csv} & \texttt{scripts/analyze.py}; values typed into \texttt{main.tex}\\
+Table~\ref{tab:cost} & \texttt{results/runs/main\_*/run.json}, \texttt{monitor.monitor.csv}, \texttt{final.zip}, training streams $\rightarrow$ \texttt{analysis/v2/table\_training\_cost\_v2.\{csv,tex\}} & \texttt{scripts/v2/recount\_training.py}\\
+Table~\ref{tab:obj} & \texttt{results/raw/test\_*.csv} $\rightarrow$ \texttt{analysis/v2/table\_objective\_metrics.\{csv,tex\}} & \texttt{scripts/v2/objective\_metrics.py}\\
+Fig.~\ref{fig:lat} & benchmark streams (namespace 8), \texttt{results/runs/main\_\{dqn,ppo\}\_normal\_s0/best.zip} $\rightarrow$ \texttt{analysis/v2/latency\_summary.csv} & \texttt{scripts/v2/latency\_benchmark.py}\\
 Table~\ref{tab:ctrl} & \texttt{results/runs/ctrlg1\_*}, \texttt{results/raw/test\_ctrlg1\_*.csv} & \texttt{scripts/run\_queue.py ctrlg1}, \texttt{scripts/eval\_ctrlg1.sh}, \texttt{scripts/posthoc\_analysis.py}\\
 Fig.~\ref{fig:rel}, \ref{fig:abs}, \ref{fig:p95}, \ref{fig:mix}, \ref{fig:sweeps} & \texttt{results/raw/test\_*.csv} & \texttt{scripts/analyze.py}\\
 Fig.~\ref{fig:rules} & \texttt{results/raw/decisions\_*.npz} $\rightarrow$ \texttt{analysis/table\_rule\_shares.csv} & \texttt{scripts/analyze.py}\\

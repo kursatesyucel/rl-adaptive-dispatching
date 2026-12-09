@@ -47,11 +47,18 @@ class DispatchEnv(gym.Env):
         self.action_space = gym.spaces.Discrete(3)
         self.observation_space = gym.spaces.Box(-CLIP, CLIP, shape=(N_FEATURES,), dtype=np.float32)
         self.sim: Optional[DispatchSim] = None
-        # counters for budget reporting
+        # counters for budget reporting.
+        # total_episodes / total_jobs are the ORIGINAL (v1) counters: incremented at reset, i.e. they
+        # count episodes *started* and jobs *generated*. Kept unchanged for comparability with v1 runs.
         self.total_jobs = 0
         self.total_episodes = 0
         self.skipped_streams = 0
         self.component_decisions: dict = {}
+        # v2 counters (audit item A2): separate started / completed quantities
+        self.counters = dict(environment_resets=0, episodes_started=0, episodes_completed=0,
+                             jobs_generated=0, jobs_started=0, jobs_completed=0,
+                             agent_decisions=0, automatic_dispatches=0)
+        self._ep_jobs_started_counted = 0
 
     def _obs(self):
         return self.norm(raw_features(self.sim))
@@ -70,13 +77,35 @@ class DispatchEnv(gym.Env):
         self._last_integral = sim.wait_integral
         self.total_episodes += 1
         self.total_jobs += js.n
+        c = self.counters
+        c["environment_resets"] += 1
+        c["episodes_started"] += 1
+        c["jobs_generated"] += js.n
+        c["automatic_dispatches"] += sim.n_auto
+        self._ep_jobs_started_counted = 0
+        self._sync_started()
         self._comp = js.meta.get("component", js.meta.get("scenario"))
         info = {"pre_decision_wait": sim.wait_integral, "n_jobs": js.n, "component": self._comp}
         return self._obs(), info
 
+    def _sync_started(self):
+        """jobs_started counts every job whose service has begun in the current episode."""
+        n_started = sum(1 for s in self.sim.start if s == s)  # not NaN
+        self.counters["jobs_started"] += n_started - self._ep_jobs_started_counted
+        self._ep_jobs_started_counted = n_started
+
     def step(self, action):
         sim = self.sim
+        auto_before = sim.n_auto
         pending = sim.step(int(action))
+        c = self.counters
+        c["agent_decisions"] += 1
+        c["automatic_dispatches"] += sim.n_auto - auto_before
+        self._sync_started()
+        if sim.done:
+            c["episodes_completed"] += 1
+            c["jobs_completed"] += sim.n_completed
+            self._ep_jobs_started_counted = 0
         delta = sim.wait_integral - self._last_integral
         self._last_integral = sim.wait_integral
         reward = -delta / self.C

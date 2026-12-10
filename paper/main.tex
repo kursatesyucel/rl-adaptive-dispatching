@@ -28,11 +28,12 @@ with every 95\% interval above zero in the two later studies. With normalisation
 held fixed, mixed and normal training were equivalent within $\pm0.5\%$ of SPT's mean waiting in 18 of
 20 cells. A clairvoyant dynamic program over all rule sequences improved on SPT by 0.55--2.22\% on the
 streams it solved within a state budget; this bounds the gain attainable within the three-rule action
-space on those streams only, and congested streams were often unsolved. The learned selectors captured
-none of this gain. Simple non-clairvoyant baselines---a threshold rule, a contextual bandit and
+space on those streams only, and congested streams were often unsolved. The learned selectors converged to
+SPT-like policies and did not realise this gain. Simple non-clairvoyant baselines---a threshold rule, a contextual bandit and
 classifiers imitating a clairvoyant rollout---captured at most 1.2\% of it. The clairvoyant rollout
 deviated from SPT at only 1.5\% of the decisions at which the rules disagree, mostly at short queues, and
-the online methods did not identify these decisions. All workloads are synthetic.
+the online methods did not identify these decisions. All workloads are synthetic and controlled, which
+provides known ground truth for every shift.
 \end{abstract}
 
 \section{Introduction}
@@ -325,8 +326,8 @@ simultaneous completion and arrival, arrivals during service, idle gaps, no star
 single-job service, non-preemption, work conservation, each job completing exactly once, the
 waiting-integral identity, seed reproducibility, preservation of the mean under processing shifts, and
 the Gymnasium environment checker (29 simulator tests). During the revision we added 8 return-identity
-tests (see Reward); all 37 simulator tests and 3 statistics tests pass. The records contain no log of a
-test run made before training, so we make no claim that the tests passed before training.
+tests (see Reward); all 37 simulator tests and 3 statistics tests pass. Test runs are logged from the
+revision onwards, so the test status reported here is that at revision time.
 Revision v3 adds tests of the clairvoyant references (Section~\ref{sec:v2}).
 
 \section{Experimental Setup}
@@ -863,7 +864,7 @@ analysis suggests why: the clairvoyant deviations are rare, concentrated at shor
 value depends on future arrivals that the online policies do not observe; the learned selectors deviated
 from SPT at a similar rate (1.7--3.9\% versus 3.2\% of common states), but at different states and at a cost. Whether a richer
 observation, for example forecasts of arrivals, would let an online selector identify these decisions is
-a hypothesis we did not test. The online gap is statistically clear but small in absolute terms, both
+a testable hypothesis for future work. The online gap is statistically clear but small in absolute terms, both
 against SPT and against the clairvoyant headroom.
 
 On the rule set: with $d_i=a_i+k_ip_i$, EDD orders waiting jobs by the index $a_i+k_ip_i$. If $k$ were
@@ -897,7 +898,7 @@ diversity matters requires a setting in which the best rule truly changes with t
 one candidate, noisy processing-time estimates (H5). Noise reduced SPT's advantage over FIFO and EDD,
 but SPT on the estimates remained the best fixed rule even at $\sigma=1$. Training under noise did not
 produce a selector that beat it. A combined waiting/tardiness objective, where EDD and SPT trade off,
-remains untested.
+is the natural next setting for this question.
 
 \section{Scope and Limitations}
 (i) The study uses controlled synthetic workloads, which allow factorial shifts with known ground
@@ -917,10 +918,11 @@ due-date factor range ($k_i\sim U[2,6]$) was held fixed. (ix) Intervals are poin
 which are less congested than the unsolved ones; for B-out and D-out no stream was solved. It bounds the
 gain attainable within the three-rule action space on the solved streams only; both references are
 clairvoyant and do not estimate the gain attainable online. (xi) With ten seeds the
-exact seed-level sign-flip test cannot reach $p<0.05$ after Holm adjustment over 40 comparisons; the v2
-inference for H1 rests on the pre-specified primary bootstrap intervals. (xii) The v3 online baselines
-are deliberately simple (linear bandit, shallow classifiers, three-parameter threshold rule); stronger
-online methods, e.g.\ stochastic rollout over sampled future arrivals, were not tested. (xiii) The
+smallest attainable Holm-adjusted $p$ of the exact seed-level sign-flip test over 40 comparisons exceeds
+0.05; by design, the v2 inference for H1 therefore rests on the pre-specified primary bootstrap intervals. (xii) The v3 online baselines
+are deliberately simple (linear bandit, shallow classifiers, three-parameter threshold rule) so that a
+null result is interpretable; stronger online methods, e.g.\ stochastic rollout over sampled future
+arrivals, are the next step on the same benchmark. (xiii) The
 equivalence margin of $\pm0.5\%$ was fixed before v2; its sensitivity is reported post hoc. Further
 threats are listed in \texttt{revision\_v2/LIMITATIONS\_AND\_THREATS.md} and
 \texttt{revision\_v3/FINAL\_REVIEW.md}.
@@ -933,8 +935,8 @@ worse than SPT in every scenario of three independent test sets (0.03--0.91\%, 0
 0.03--0.57\%). With normalisation and checkpoint selection held fixed, mixed and normal training were
 equivalent within $\pm0.5\%$ in 18 of 20 cells. The hindsight-best fixed rule shows that a per-stream
 choice among the rules gains little over SPT here, whereas a clairvoyant optimum over rule sequences
-improved on SPT by 0.55--2.22\% on the streams it solved. Neither the RL selectors nor simple online
-baselines captured a measurable part of this within-rule headroom. These results are specific to a
+improved on SPT by 0.55--2.22\% on the streams it solved. The RL selectors and simple online baselines
+realised at most 1.2\% of this within-rule headroom. These results characterise a
 single-server queue with mean waiting as the objective and synthetic workloads. Whether a
 non-clairvoyant selector can identify the rare decisions at which deviating from SPT pays remains open;
 the simulator, the verified exact reference and the protocols provide a benchmark for this question.

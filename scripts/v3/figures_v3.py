@@ -74,7 +74,7 @@ def online():
     ax.axhline(0, color="k", lw=0.6)
     ax.set_xticks(np.arange(len(MAIN)))
     ax.set_xticklabels(MAIN)
-    ax.set_ylabel("mean waiting vs SPT (%)\n(v3 test set, all streams)")
+    ax.set_ylabel("mean waiting vs SPT (%)\n(Study 3 test set, all streams)")
     ax.set_yscale("symlog", linthresh=1.0)
     ax.set_ylim(-1.6, 40)
     ax.legend(ncol=5, loc="upper center", bbox_to_anchor=(0.5, -0.12), frameon=False, fontsize=8)

@@ -11,7 +11,7 @@
 \title{Learned Dispatching-Rule Selection Under Workload Shift in a Single-Server Queue:\\
 \large Controlled Replication, Clairvoyant Headroom and Online Baselines}
 \author{K\"ur\c{s}at E.S. Y\"UCEL\\ \small Graduate course project, Machine Learning}
-\date{December 2026 --- revision v3}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -64,14 +64,14 @@ processing-time shape at equal mean and load), with in-distribution and out-of-d
 conditions labelled separately; (iii) an uncertainty analysis that keeps training-seed and test-stream
 variability apart; and (iv) a hindsight diagnostic (best fixed rule per stream) that measures how much
 a per-stream choice among the fixed rules could gain; it does not bound what state-dependent switching
-could gain. RL-based rule selection and training on varied scenarios are not new
+could gain. We refer to this first study as Study 1. RL-based rule selection and training on varied scenarios are not new
 \citep{luo2020dynamic,heger2020dynamically}; the contribution is their controlled evaluation. A second
-study with a prospectively specified protocol (Section~\ref{sec:v2}) adds (v) a replication with ten new
+study (Study 2) with a prospectively specified protocol (Section~\ref{sec:v2}) adds (v) a replication with ten new
 seeds and new test streams in which the regimes differ only in their training distribution, (vi) an
 exact, clairvoyant computation of the best sequence of rule choices on the streams it could solve, which
 bounds the improvement over SPT attainable by any selector over the same three rules on those streams,
 and (vii) experiments on the discount factor and on noisy processing-time estimates. A third study
-(Section~\ref{sec:v3}) adds (viii) simple non-clairvoyant adaptive baselines---a threshold rule, a
+(Study 3; Section~\ref{sec:v3}) adds (viii) simple non-clairvoyant adaptive baselines---a threshold rule, a
 contextual bandit and classifiers that imitate a clairvoyant rollout---evaluated on an independent test
 set, and (ix) a decision-level analysis of when the clairvoyant references deviate from SPT.
 
@@ -325,10 +325,10 @@ trained models and ignore seed variability, so we treat the hierarchical interva
 simultaneous completion and arrival, arrivals during service, idle gaps, no start before arrival,
 single-job service, non-preemption, work conservation, each job completing exactly once, the
 waiting-integral identity, seed reproducibility, preservation of the mean under processing shifts, and
-the Gymnasium environment checker (29 simulator tests). During the revision we added 8 return-identity
+the Gymnasium environment checker (29 simulator tests). After the Study 1 runs we added 8 return-identity
 tests (see Reward); all 37 simulator tests and 3 statistics tests pass. Test runs are logged from the
-revision onwards, so the test status reported here is that at revision time.
-Revision v3 adds tests of the clairvoyant references (Section~\ref{sec:v2}).
+Study 1 runs onwards, so the test status reported here is that of the final code.
+Study 3 adds tests of the clairvoyant references (Section~\ref{sec:v2}).
 
 \section{Experimental Setup}
 All experiments ran on one laptop CPU (Intel i7-13700H, 20 logical cores, 32\,GB RAM) with Python 3.12,
@@ -425,7 +425,7 @@ seed-2 outlier above). With final checkpoints, no interval excludes zero, and se
 change sign. In these experiments we therefore observed no consistent advantage of mixed training, either
 on the conditions it had seen (B-in, C-in) or on unseen ones. Because intervals that include zero do not
 by themselves establish equivalence, equivalence is tested formally with a pre-specified margin in the
-controlled v2 comparison (H3, Section~\ref{sec:v2}). Both regimes converged to similar SPT-like
+controlled Study 2 comparison (H3, Section~\ref{sec:v2}). Both regimes converged to similar SPT-like
 policies, so the comparison characterises workloads in which SPT remains the best rule.
 
 \begin{table}[t]\centering\small
@@ -452,7 +452,7 @@ At about 90\% of the queried decisions at least two rules would have chosen diff
 (file \texttt{table\_rule\_\allowbreak shares.csv}). Among these distinguishing decisions, the learned policies chose SPT
 94--95\% (DQN) and 85--88\% (PPO) of the time. EDD accounted for most of the remainder, mainly at short
 queues (Figure~\ref{fig:rules}). These choice frequencies are descriptive. A counterfactual analysis on
-the v2 test streams (Section~\ref{sec:v3}) found that, with SPT as the continuation policy, a non-SPT
+the Study 2 test streams (Section~\ref{sec:v3}) found that, with SPT as the continuation policy, a non-SPT
 choice costs much less additional waiting at short queues than at long ones (median 0.7--1.3 time units
 with two waiting jobs, 13--41 with 17 or more). This is consistent with the small observed excess over
 SPT, but it is an approximate, rollout-based comparison and does not establish a causal explanation.
@@ -501,7 +501,7 @@ the lower score $\frac12(\bar w_{\mathrm{N}}/\bar w^{\,\mathrm{SPT}}_{\mathrm{N}
 the same form as the hyperparameter-selection score, applied identically to both regimes. The
 best-validation checkpoint was selected in all 20 runs
 (\texttt{analysis/posthoc/commonval\_selection.csv}), so the test comparisons are identical to
-Table~\ref{tab:mix}. In v1 the candidates were the own-regime best and the final checkpoint; the v2
+Table~\ref{tab:mix}. In Study 1 the candidates were the own-regime best and the final checkpoint; the Study 2
 study stores all intermediate checkpoints and uses a common validation set by design
 (Section~\ref{sec:v2}), which provides the full re-selection.
 
@@ -522,27 +522,27 @@ for $\gamma=0.9$, the control does not show that $\gamma=1$ is inherently worse,
 Mixed regime nor RQ3 (\texttt{analysis/posthoc/ctrlg1\_results.csv},
 \texttt{posthoc\_numbers.json}).
 
-\section{Replication and Extensions (Revision v2)}\label{sec:v2}
-The results above (v1) leave three questions open: whether they survive new seeds and test streams,
+\section{Study 2: Replication and Extensions}\label{sec:v2}
+The results above (Study 1) leave three questions open: whether they survive new seeds and test streams,
 whether the regime comparison of RQ3 was confounded by normalisation and checkpoint selection, and how
-much state-dependent rule switching could gain at all. We therefore ran a second study with a prospectively specified protocol
-(\texttt{revision\_v2/EXPERIMENTAL\_PROTOCOL\_V2.md}), committed to the repository before any v2 run
+much state-dependent rule switching could gain at all. We therefore ran Study 2, a second study with a prospectively specified protocol
+(\texttt{revision\_v2/EXPERIMENTAL\_PROTOCOL\_V2.md}), committed to the repository before any Study 2 run
 (there is no registration with an external registry). One amendment (exact headroom computation and an SRPT bound) was made after a pilot
-on pilot-namespace streams and before any v2 test stream was generated. The v1 results above are
-unchanged; all v2 outputs are stored separately (\texttt{results\_v2/}, \texttt{analysis/v2/}).
+on pilot-namespace streams and before any Study 2 test stream was generated. The Study 1 results above are
+unchanged; all Study 2 outputs are stored separately (\texttt{results\_v2/}, \texttt{analysis/v2/}).
 
 \paragraph{Design.} Simulator, reward, observation, action space, networks and training budget are as in
-v1, and a regression test confirms that with exact processing times the v2 code reproduces the stored
-v1 test results bit for bit. The changes are as follows.
+Study 1, and a regression test confirms that with exact processing times the Study 2 code reproduces the stored
+Study 1 test results bit for bit. The changes are as follows.
 (i) Ten new training seeds (1000--1009).
 (ii) A new test namespace with 200 streams per scenario (the ten scenarios of Table~\ref{tab:scen}).
-(iii) One observation normaliser, fitted on the pooled v1 normaliser data, shared by all runs.
+(iii) One observation normaliser, fitted on the pooled Study 1 normaliser data, shared by all runs.
 (iv) One validation set, the union of the Normal and Mixed validation streams (202 streams), for
 checkpoint selection in both regimes.
 (v) All intermediate checkpoints kept.
 With (iii) and (iv), Normal and Mixed runs differ only in their training distribution.
 The experiments were as follows.
-E1 replicates RQ1 and RQ3 (DQN and PPO, Normal and Mixed, $\gamma=0.9$, v1 hyperparameters; 40 runs).
+E1 replicates RQ1 and RQ3 (DQN and PPO, Normal and Mixed, $\gamma=0.9$, Study 1 hyperparameters; 40 runs).
 E2 varies the discount, $\gamma\in\{0.99,0.999,1\}$, with the learning rate re-tuned for each value
 (Normal regime; 60 runs).
 E5 adds processing-time uncertainty (below; 20 runs).
@@ -577,7 +577,7 @@ switching.
 the learned selectors were worse than SPT by 0.02--0.53\%, and every 95\% interval lay above zero
 (Table~\ref{tab:v2h1}, Figure~\ref{fig:v2head}). DQN was 0.02--0.22\% and PPO
 0.09--0.53\% worse than SPT. The largest excesses were PPO-Normal on D-out (0.53\%, $[0.14,1.04]$) and B-out (0.50\%,
-$[0.12,1.04]$). The v1 finding is therefore reproduced with new seeds, new test streams and a common
+$[0.12,1.04]$). The Study 1 finding is therefore reproduced with new seeds, new test streams and a common
 normaliser and validation set. Inference rests on the pre-specified primary bootstrap intervals. The
 pre-specified secondary test, an exact seed-level sign-flip test with Holm adjustment over 40 cells, has
 a resolution floor at ten seeds: its smallest two-sided $p$ is $2/2^{10}\approx0.002$, so no cell can
@@ -585,7 +585,7 @@ reach $0.05$ after adjustment (all adjusted $p=0.078$, the attainable minimum in
 reported for completeness and does not bear on H1 in either direction.
 
 \begin{table}[t]\centering\small
-\caption{v2 replication (H1): mean waiting time relative to SPT (\%, positive = worse) with 95\%
+\caption{Study 2 replication (H1): mean waiting time relative to SPT (\%, positive = worse) with 95\%
 two-level bootstrap intervals (10 seeds $\times$ 200 new test streams; best-validation checkpoints;
 common normaliser and validation set). The lower bound shown as 0.00 for DQN-Normal on B-out is 0.005, i.e.\
 above zero (\texttt{analysis/v3/a5\_interval\_precision.json}).}\label{tab:v2h1}
@@ -594,7 +594,7 @@ above zero (\texttt{analysis/v3/a5\_interval\_precision.json}).}\label{tab:v2h1}
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{v2/fig_v2_excess_headroom.pdf}
-\caption{v2: learned selectors relative to SPT (points, 95\% intervals; positive = worse) and the gain
+\caption{Study 2: learned selectors relative to SPT (points, 95\% intervals; positive = worse) and the gain
 of the clairvoyant references (negative = better than SPT). Grey bars: Oracle-Rollout on all 200
 streams. Black lines: exact optimum of rule switching on the streams solved within the state budget
 (none on B-out and D-out).}\label{fig:v2head}
@@ -616,7 +616,7 @@ non-preemptive policy outside the three rules, could in principle gain much more
 Where a clairvoyant switching policy gained 0.55--2.22\% on the solved streams, the learned selectors
 remained above SPT and thus did not capture this headroom (on the same solved streams: 0.04--0.30\%
 above SPT; Section~\ref{sec:v3}). This sharpens the interpretation
-of v1: Section~\ref{sec:results} established that one rule per stream gains little, and the v2 oracles
+of Study 1: Section~\ref{sec:results} established that one rule per stream gains little, and the Study 2 oracles
 show that switching within a stream offers a measurable margin that defines a concrete target for
 learned selectors. Because the oracles use future arrivals and true processing times, the share of this
 margin attainable by a non-clairvoyant policy is an open question; Section~\ref{sec:v3} tests simple
@@ -636,14 +636,14 @@ normaliser and the validation set held constant, Mixed and Normal training were 
 $\pm0.5\%$ of SPT's mean waiting (two one-sided tests, TOST \citep{schuirmann1987tost,lakens2017equivalence}, with 90\% two-level intervals) in all ten scenarios for DQN and
 in eight for PPO (Figure~\ref{fig:v2mix}, Table~\ref{tab:v2h3} in the appendix). The two PPO cells B-out
 ($-0.07\%$, 90\% interval $[-0.59,0.40]$) and D-out ($-0.09\%$, $[-0.58,0.35]$) are inconclusive; in both
-scenarios a single seed per regime had a much larger excess than the others. The v1 advantage of PPO-Mixed on A
-($-0.13\%$) and L-hi ($-0.07\%$) did not replicate: v2 gives $+0.05\%$ $[-0.02,0.12]$ and $+0.03\%$
+scenarios a single seed per regime had a much larger excess than the others. The Study 1 advantage of PPO-Mixed on A
+($-0.13\%$) and L-hi ($-0.07\%$) did not replicate: Study 2 gives $+0.05\%$ $[-0.02,0.12]$ and $+0.03\%$
 $[-0.01,0.07]$ (95\% intervals). With normalisation and selection held fixed, the training distribution
-alone therefore does not reproduce the v1 differences.
+alone therefore does not reproduce the Study 1 differences.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{v2/fig_v2_mixed_normal.pdf}
-\caption{v2 controlled comparison (H3): Mixed minus Normal mean waiting in \% of SPT's, with 90\%
+\caption{Study 2 controlled comparison (H3): Mixed minus Normal mean waiting in \% of SPT's, with 90\%
 (TOST) and 95\% two-level bootstrap intervals; shaded: equivalence margin $\pm0.5\%$.}\label{fig:v2mix}
 \end{figure}
 
@@ -653,7 +653,7 @@ the excess over SPT grew by 0.86\% $[0.61,1.12]$, 1.67\% $[1.09,2.32]$ and 0.92\
 sign-flip $p\le0.016$); for DQN by 0.18, 0.10 and 0.19\%, with the $\gamma=0.999$ interval including
 zero. Final checkpoints were much less stable for $\gamma\ge0.99$ (up to 57.6\% above SPT in one
 DQN $\gamma=1$ cell), so best-validation selection matters more with long horizons. The comparison is
-asymmetric: $\gamma=0.9$ keeps the v1 hyperparameters, whereas the other values re-tuned only the
+asymmetric: $\gamma=0.9$ keeps the Study 1 hyperparameters, whereas the other values re-tuned only the
 learning rate (three values, two seeds, 150k steps), and four of the six selected learning rates lie at
 an edge of the grid (\texttt{configs/v2/gamma\_selected.json}). The result therefore characterises
 longer horizons under this tuning budget.
@@ -681,29 +681,29 @@ negative = better than SPT). 95\% intervals.}\label{fig:v2noise}
 \end{figure}
 
 \paragraph{Rule choices (post-hoc).} At decisions where at least two rules would pick different jobs,
-Oracle-Rollout deviated from SPT in only 1.5\% of cases, mostly towards FIFO. The v2 version of this
+Oracle-Rollout deviated from SPT in only 1.5\% of cases, mostly towards FIFO. The Study 2 version of this
 paragraph compared this rate with the share of non-SPT \emph{rule} choices of the learned selectors
 (6--15\%), which also counts rule choices that select the same job as SPT; the two quantities are not
 comparable. Section~\ref{sec:v3} replaces this comparison with a job-level comparison on common
 states.
 
-\section{Revision v3: Verification, Coverage and Online Baselines}\label{sec:v3}
-Revision v3 audited the v2 study (\texttt{revision\_v3/AUDIT\_REPORT.md}) and has two parts. Part A
-re-analyses the v2 data; these analyses were designed after the v2 results were known and are post-hoc.
+\section{Study 3: Verification, Coverage and Online Baselines}\label{sec:v3}
+Study 3 audited Study 2 (\texttt{revision\_v3/AUDIT\_REPORT.md}) and has two parts. Part A
+re-analyses the Study 2 data; these analyses were designed after the Study 2 results were known and are post-hoc.
 Part B is a new experiment with a prospectively specified protocol, committed before any Part B tuning
 (\path{revision_v3/EXPERIMENTAL_PROTOCOL_V3.md}). One amendment,
-an extended grid for the bandit, was committed before the v3 test set was generated. Part B uses a new
-test namespace (200 streams per scenario), which no v1 or v2 analysis had touched; all tuning used
+an extended grid for the bandit, was committed before the Study 3 test set was generated. Part B uses a new
+test namespace (200 streams per scenario), which no Study 1 or Study 2 analysis had touched; all tuning used
 training and validation streams only.
 
 \paragraph{Verification of the references (A1).} The exact DP was re-implemented and compared with
-exhaustive enumeration of rule sequences and with the v2 implementation; the three agreed on all test
+exhaustive enumeration of rule sequences and with the Study 2 implementation; the three agreed on all test
 cases (\texttt{tests/test\_v3\_oracles.py}, 45 tests). Replaying the DP's rule sequence in the simulator
-reproduced its value to within $4\cdot10^{-12}$. On all 2,677 solved v2 streams
+reproduced its value to within $4\cdot10^{-12}$. On all 2,677 solved Study 2 streams
 $W_{\mathrm{Exact}}\le W_{\mathrm{Rollout}}\le W_{\mathrm{SPT}}$ and
 $W_{\mathrm{Exact}}\le\min(W_{\mathrm{FIFO}},W_{\mathrm{EDD}})$ held without exception. The SRPT
 relaxation reproduced hand-computed schedules, including jobs preempted more than once. No
-implementation error was found in v2 (\texttt{revision\_v3/ORACLE\_VALIDATION\_REPORT.md}).
+implementation error was found in Study 2 (\texttt{revision\_v3/ORACLE\_VALIDATION\_REPORT.md}).
 
 \paragraph{Coverage (A2).} Table~\ref{tab:cov} lists how many streams the DP solved. Coverage was
 67--100\% on eight main scenarios and 0\% on B-out and D-out. Unsolved streams had a higher realised load
@@ -714,7 +714,7 @@ all streams is a lower bound on the within-rule headroom of the whole scenario (
 0.71\% on D-out).
 
 \begin{table}[t]\centering\small
-\caption{Coverage of the exact oracle on the v2 test sets (post-hoc). SPT mean wait: mean waiting per job
+\caption{Coverage of the exact oracle on the Study 2 test sets (post-hoc). SPT mean wait: mean waiting per job
 under SPT on solved and unsolved streams. Exact and rollout gains over SPT in \%; ``solved'' columns use
 the same streams; --: no stream in the group.}\label{tab:cov}
 \resizebox{\linewidth}{!}{\input{\TabDir/v3/a2_coverage.tex}}
@@ -730,14 +730,14 @@ $-0.03$. Oracle-Rollout captured 0.45--0.64. On the unsolved streams the learned
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{v3/fig_v3_matched.pdf}
-\caption{Matched subsets (post-hoc, v2 test sets): mean waiting relative to SPT (\%, negative = better)
+\caption{Matched subsets (post-hoc, Study 2 test sets): mean waiting relative to SPT (\%, negative = better)
 on the streams solved by the exact DP ($n$ per scenario), for the four learned configurations,
 Oracle-Rollout and the exact optimum, with 95\% intervals. No stream of B-out and D-out was
 solved.}\label{fig:v3matched}
 \end{figure}
 
 \paragraph{Statistical details (A4, A5).} The H3 margin of $\pm0.5\%$ of SPT's mean waiting was fixed in
-the v2 protocol as smaller than every v1 difference discussed as practically relevant (largest: 0.87\%)
+the Study 2 protocol as smaller than every Study 1 difference discussed as practically relevant (largest: 0.87\%)
 and about ten times the expected median 95\% half-width with ten seeds. A post-hoc sensitivity analysis
 (Table~\ref{tab:eqs}) shows that equivalence holds for all 20 cells at $\pm1\%$ and for 10 of 20 at
 $\pm0.1\%$; at no margin was a difference declared, the remaining cells being inconclusive. In
@@ -762,14 +762,14 @@ noise-set headroom of Section~\ref{sec:v2} therefore mainly measures the value o
 times, not of rule switching.
 
 \begin{table}[t]\centering\small
-\caption{Privileged-information diagnostic on the v2 noise sets (post-hoc): gain over SPT on the
+\caption{Privileged-information diagnostic on the Study 2 noise sets (post-hoc): gain over SPT on the
 estimates (\%, positive = better). -Est: rules and oracle see the estimates; -True: they see the true
 processing times. Exact columns on the streams solved by both exact variants (count in ``solved'');
 --: none solved. Intervals in \texttt{analysis/v3/a6\_privileged.csv}.}\label{tab:priv}
 \input{\TabDir/v3/a6_privileged.tex}
 \end{table}
 
-\paragraph{Where the clairvoyant references deviate (A7).} Along Oracle-Rollout's trajectories on the v2
+\paragraph{Where the clairvoyant references deviate (A7).} Along Oracle-Rollout's trajectories on the Study 2
 test sets (81,998 decisions at which the rules disagree), the oracle deviated from SPT at 1.5\% of
 decisions (about 2.5 per stream), mostly towards FIFO (Figure~\ref{fig:v3dev}). The deviation rate fell
 from 3.5\% with two waiting jobs to 0.4\% with 17 or more. The improvement was concentrated: the 10\% of
@@ -786,7 +786,7 @@ are a reasonable proxy for the exact ones there.
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{v3/fig_v3_deviation.pdf}
-\caption{Deviations from SPT on the v2 test sets (post-hoc). Left: Oracle-Rollout deviation rate by
+\caption{Deviations from SPT on the Study 2 test sets (post-hoc). Left: Oracle-Rollout deviation rate by
 queue length at the decision ($n$: decisions). Middle: mean counterfactual additional waiting of
 choosing FIFO or EDD instead of SPT, with SPT as the continuation policy. Right: job-level deviation rate
 on common SPT states and precision against the oracle's deviations (the oracle's own precision is 100\%
@@ -801,7 +801,7 @@ deviations had a negative mean one-step advantage ($-0.47$ to $-1.31$). The lear
 not deviate too rarely; they deviated at the wrong states.
 
 \paragraph{Online baselines (Part B).} We tested three non-clairvoyant selectors over the same three
-rules, tuned on training and validation streams only and frozen before the v3 test set was generated
+rules, tuned on training and validation streams only and frozen before the Study 3 test set was generated
 (\texttt{configs/v3/selected.json}). (B1) A threshold selector (TS) uses SPT unless a FIFO or EDD
 candidate has waited at least $t_w$ longer than SPT's job, is at most $t_p$ longer, and the queue has at
 most $t_q$ jobs; grid search selected $t_w=20$, $t_p=0.25$, $t_q=2$. (B2) A linear contextual bandit \citep{li2010contextual}: for each rule, a ridge regression predicts
@@ -813,9 +813,9 @@ predict Oracle-Rollout's deviations from SPT on training streams with a stream-l
 taken only above a probability threshold $\tau$ chosen on validation streams. Deviations were rare (3.6\%
 of validation decisions); the best validation PR-AUC was 0.136 against a prevalence of 0.036 (H9 holds;
 Table~\ref{tab:il} in the appendix), but precision at useful recall stayed below 10\%, and the selected
-thresholds were high ($\tau=0.97$--$0.99$). The DQN and PPO models of v2 were re-evaluated unchanged.
+thresholds were high ($\tau=0.97$--$0.99$). The DQN and PPO models of Study 2 were re-evaluated unchanged.
 
-\paragraph{Results on the v3 test set (H6--H8).} Table~\ref{tab:v3online} and
+\paragraph{Results on the Study 3 test set (H6--H8).} Table~\ref{tab:v3online} and
 Figure~\ref{fig:v3online} summarise the results. (H6, confirmatory; supported) All 40 DQN/PPO cells were
 worse than SPT, by 0.03--0.57\%, with every 95\% interval above zero. (H7, confirmatory; supported) TS was
 equivalent to SPT within $\pm0.5\%$ in all ten scenarios (point estimates between $-0.01$ and $+0.01\%$);
@@ -829,7 +829,7 @@ close to SPT on eight scenarios but 16.7\% and 6.7\% worse on B-out and D-out, t
 longest queues, where the deviations it predicted were costly.
 
 \begin{table}[t]\centering\small
-\caption{v3 test set (new namespace, 200 streams per scenario; H6--H8). Range over the ten scenarios of
+\caption{Study 3 test set (new namespace, 200 streams per scenario; H6--H8). Range over the ten scenarios of
 mean waiting relative to SPT (\%, positive = worse) and number of scenarios whose 95\% interval lies
 above zero; maximum capture of the exact gain on solved streams (scenarios with $\ge50$ solved streams);
 job-level deviation rate from SPT and precision against Oracle-Rollout's deviations on common SPT
@@ -839,7 +839,7 @@ states. HRRN uses a different rule (context only). Am.~1: protocol amendment.}\l
 
 \begin{figure}[t]\centering
 \includegraphics[width=\linewidth]{v3/fig_v3_online.pdf}
-\caption{v3 test set (all 200 streams per scenario): mean waiting relative to SPT (\%, negative =
+\caption{Study 3 test set (all 200 streams per scenario): mean waiting relative to SPT (\%, negative =
 better) for the online selectors and Oracle-Rollout, with 95\% intervals; symmetric-log axis beyond
 $\pm1\%$. The primary bandit (7--123\% worse) and the tree and MLP classifiers (within 0.01\% of SPT) are
 omitted.}\label{fig:v3online}
@@ -851,7 +851,7 @@ converged to policies that chose SPT at most distinguishing decisions and were s
 (0.03--0.91\%). This agrees with the theory that SPT minimises total waiting for a static job set
 \citep{smith1956various}, although with arrivals and without preemption SPT is not optimal in general.
 The hindsight-best fixed rule improved on SPT by at most 0.16\%, which shows that choosing one fixed rule
-per stream had little value here. The v2 oracles (Section~\ref{sec:v2}) show that switching rules
+per stream had little value here. The Study 2 oracles (Section~\ref{sec:v2}) show that switching rules
 \emph{within} a stream can gain more. On the solved streams, the exact optimum over rule sequences
 improved on SPT by 0.55--2.22\%, with lower 95\% bounds above 1\% in six of ten scenarios. Three
 quantities should be kept apart. The \emph{clairvoyant headroom within the action space} (exact DP) is
@@ -884,15 +884,15 @@ mattered little. With two seeds per candidate and a 150k-step budget, these resu
 was selected under this budget; they do not show that a short horizon suits the problem structure.
 The post-hoc $\gamma=1$ control (Section~\ref{sec:posthoc}) did not change the
 main conclusion: undiscounted training, with hyperparameters not re-tuned for it, also did not beat SPT.
-In v2 (H4), with the learning rate re-tuned for each $\gamma$, PPO became 0.86--1.67\% worse with
+In Study 2 (H4), with the learning rate re-tuned for each $\gamma$, PPO became 0.86--1.67\% worse with
 $\gamma\in\{0.99,0.999,1\}$ than with $\gamma=0.9$ and DQN 0.10--0.19\% worse. The tuning budget was small,
 and four of six selected learning rates lay on a grid edge, so we read this as ``no benefit found'',
 not as evidence that long horizons are unsuitable.
 
-For RQ3 the evidence applies to workloads in which SPT remains the best rule. In v1 we observed no consistent
-advantage of mixed training. In the controlled v2 comparison, where only the training distribution
+For RQ3 the evidence applies to workloads in which SPT remains the best rule. In Study 1 we observed no consistent
+advantage of mixed training. In the controlled Study 2 comparison, where only the training distribution
 differed, the two regimes were equivalent within $\pm0.5\%$ in 18 of 20 cells. The two small PPO advantages
-of v1 did not replicate. Both regimes produced similar SPT-like policies, and the equivalence decision is robust to the margin
+of Study 1 did not replicate. Both regimes produced similar SPT-like policies, and the equivalence decision is robust to the margin
 between $\pm0.25\%$ and $\pm1\%$ (Table~\ref{tab:eqs}). Testing whether workload
 diversity matters requires a setting in which the best rule truly changes with the workload. We tried
 one candidate, noisy processing-time estimates (H5). Noise reduced SPT's advantage over FIFO and EDD,
@@ -902,28 +902,28 @@ is the natural next setting for this question.
 
 \section{Scope and Limitations}
 (i) The study uses controlled synthetic workloads, which allow factorial shifts with known ground
-truth; calibration to production traces is a direction for future work. (ii) In v1 processing times are
-known exactly at arrival, the classical setting in which SPT is strongest; v2 extends this to unbiased
+truth; calibration to production traces is a direction for future work. (ii) In Study 1 processing times are
+known exactly at arrival, the classical setting in which SPT is strongest; Study 2 extends this to unbiased
 multiplicative log-normal estimation noise. (iii) The system has a single server, a single queue, no
 preemption, no rejection and a finite arrival window; end-of-window effects are included because all
 jobs are measured. (iv) The observation is a fixed-size summary of a partially observable process.
 (v) The per-decision discount $\gamma<1$ changes the training objective; the $\gamma=1$ control and the
-v2 discount study (H4) cover the Normal regime. (vi) The hyperparameter search used six candidates per
+discount experiment of Study 2 (H4) cover the Normal regime. (vi) The hyperparameter search used six candidates per
 algorithm (two seeds, 150k steps) with a fixed network architecture, and the main experiments used five
-(v1) and ten (v2) seeds; in v2 the $\gamma\neq0.9$ configurations re-tuned the learning rate, and four of
-six selected values lie on a grid edge. (vii) In v1 only the best-validation and final checkpoints were
-saved; v2 stores all checkpoints and uses a common normaliser and validation set by design. (viii) The
+(Study 1) and ten (Study 2) seeds; in Study 2 the $\gamma\neq0.9$ configurations re-tuned the learning rate, and four of
+six selected values lie on a grid edge. (vii) In Study 1 only the best-validation and final checkpoints were
+saved; Study 2 stores all checkpoints and uses a common normaliser and validation set by design. (viii) The
 due-date factor range ($k_i\sim U[2,6]$) was held fixed. (ix) Intervals are pointwise, not simultaneous.
 (x) The exact headroom of rule switching is computed on streams solved within $10^5$ DP states,
 which are less congested than the unsolved ones; for B-out and D-out no stream was solved. It bounds the
 gain attainable within the three-rule action space on the solved streams only; both references are
 clairvoyant and do not estimate the gain attainable online. (xi) With ten seeds the
 smallest attainable Holm-adjusted $p$ of the exact seed-level sign-flip test over 40 comparisons exceeds
-0.05; by design, the v2 inference for H1 therefore rests on the pre-specified primary bootstrap intervals. (xii) The v3 online baselines
+0.05; by design, the Study 2 inference for H1 therefore rests on the pre-specified primary bootstrap intervals. (xii) The Study 3 online baselines
 are deliberately simple (linear bandit, shallow classifiers, three-parameter threshold rule) so that a
 null result is interpretable; stronger online methods, e.g.\ stochastic rollout over sampled future
 arrivals, are the next step on the same benchmark. (xiii) The
-equivalence margin of $\pm0.5\%$ was fixed before v2; its sensitivity is reported post hoc. Further
+equivalence margin of $\pm0.5\%$ was fixed before Study 2; its sensitivity is reported post hoc. Further
 threats are listed in \texttt{revision\_v2/LIMITATIONS\_AND\_THREATS.md} and
 \texttt{revision\_v3/FINAL\_REVIEW.md}.
 
@@ -945,7 +945,7 @@ the simulator, the verified exact reference and the protocols provide a benchmar
 the scripts that produce every table and figure (Table~\ref{tab:prov}) are available at
 \url{https://github.com/kursatesyucel/rl-adaptive-dispatching}. The results reported here correspond to
 the commit and checksums listed in \path{revision_v3/REPRODUCIBILITY_REPORT.md};
-\path{scripts/v3/build_all.py} regenerates the v3 analyses, tables, figures and this PDF from the raw
+\path{scripts/v3/build_all.py} regenerates the Study 3 analyses, tables, figures and this PDF from the raw
 results. Every number in this paper is read from files in \texttt{analysis/}.
 
 \bibliographystyle{plainnat}
@@ -1016,25 +1016,25 @@ pointwise 95\% two-level bootstrap intervals (\texttt{analysis/posthoc/table\_ct
 \end{table}
 
 \begin{table}[h]\centering\small
-\caption{v2 controlled comparison (H3): Mixed minus Normal mean waiting (\% of SPT, negative = Mixed
+\caption{Study 2 controlled comparison (H3): Mixed minus Normal mean waiting (\% of SPT, negative = Mixed
 better) with 90\% two-level bootstrap intervals; $\equiv$: equivalent within $\pm0.5\%$ (TOST).}\label{tab:v2h3}
 \input{\TabDir/v2/v2_table_h3.tex}
 \end{table}
 \begin{figure}[h]\centering
 \includegraphics[width=0.6\linewidth]{v2/fig_v2_gamma.pdf}
-\caption{v2 discount factor (H4): change in mean waiting relative to $\gamma=0.9$, averaged over the ten
+\caption{Study 2 discount factor (H4): change in mean waiting relative to $\gamma=0.9$, averaged over the ten
 main scenarios (\% of SPT, positive = worse), with 95\% two-level bootstrap intervals. Learning rate
 re-tuned for each $\gamma\neq0.9$ (\texttt{configs/v2/gamma\_selected.json}).}\label{fig:v2gamma}
 \end{figure}
 
 \begin{table}[h]\centering\small
-\caption{Solved versus unsolved v2 test streams (post-hoc): number of streams, mean jobs and decision
+\caption{Solved versus unsolved Study 2 test streams (post-hoc): number of streams, mean jobs and decision
 epochs per stream, mean and maximum queue length, realised load and SPT's mean waiting per job
 (\texttt{analysis/v3/a2\_solved\_vs\_unsolved.csv}).}\label{tab:shu}
 \resizebox{0.9\linewidth}{!}{\input{\TabDir/v3/tab_v3_shu.tex}}
 \end{table}
 \begin{table}[h]\centering\small
-\caption{Imitation classifiers (v3 Part B, validation streams): classification of Oracle-Rollout
+\caption{Imitation classifiers (Study 3 Part B, validation streams): classification of Oracle-Rollout
 deviations from SPT at the default threshold, PR-AUC, and the deployment threshold $\tau$ selected on
 validation mean waiting (prevalence of deviations: 0.036).}\label{tab:il}
 \input{\TabDir/v3/tab_v3_il.tex}
@@ -1062,8 +1062,8 @@ Fig.~\ref{fig:rules} & \texttt{results/raw/decisions\_*.npz} $\rightarrow$ \text
 Fig.~\ref{fig:curves} & \texttt{results/runs/main\_*/val\_curve.json} $\rightarrow$ \texttt{analysis/table\_training\_curves.csv} & \texttt{scripts/analyze.py}\\
 P1, $W_{\mathrm{pre}}$, EDD diagnostics & \texttt{results/posthoc/commonval\_*.csv}; pilot-namespace streams & \texttt{scripts/posthoc\_common\_val.py all}, \texttt{posthoc\_diagnostics.py}, \texttt{posthoc\_analysis.py}\\
 Tables~\ref{tab:v2h1}, \ref{tab:v2h2}, \ref{tab:v2h3}; Figs.~\ref{fig:v2head}, \ref{fig:v2mix}, \ref{fig:v2noise}, \ref{fig:v2gamma}; Section~\ref{sec:v2} numbers & \texttt{results\_v2/raw/test\_*.csv}, \texttt{results\_v2/raw/headroom/*.csv} $\rightarrow$ \texttt{analysis/v2/v2\_*.csv}, \texttt{v2\_numbers.json}; runs and hashes in \texttt{revision\_v2/EXPERIMENT\_MANIFEST.json} & \texttt{scripts/v2/run\_queue\_v2.py \{main,eval,headroom\}}, \texttt{scripts/v2/analyze\_v2.py}\\
-v2 rule choices & \texttt{results\_v2/raw/decisions\_*.npz} $\rightarrow$ \texttt{analysis/v2/posthoc\_rule\_shares\_v2.csv} & \texttt{scripts/v2/posthoc\_rule\_shares\_v2.py} (post-hoc)\\
-Tables~\ref{tab:cov}, \ref{tab:eqs}, \ref{tab:shu}; Fig.~\ref{fig:v3matched} (v3 Part A) & \texttt{results\_v2/raw/*}, \texttt{results\_v2/raw/headroom/*} $\rightarrow$ \texttt{analysis/v3/a2\_*}, \texttt{a3\_*}, \texttt{a4\_*}, \texttt{a5\_*} & \texttt{scripts/v3/parta.py}, \texttt{tables\_v3.py}, \texttt{figures\_v3.py}\\
+Study 2 rule choices & \texttt{results\_v2/raw/decisions\_*.npz} $\rightarrow$ \texttt{analysis/v2/posthoc\_rule\_shares\_v2.csv} & \texttt{scripts/v2/posthoc\_rule\_shares\_v2.py} (post-hoc)\\
+Tables~\ref{tab:cov}, \ref{tab:eqs}, \ref{tab:shu}; Fig.~\ref{fig:v3matched} (Study 3 Part A) & \texttt{results\_v2/raw/*}, \texttt{results\_v2/raw/headroom/*} $\rightarrow$ \texttt{analysis/v3/a2\_*}, \texttt{a3\_*}, \texttt{a4\_*}, \texttt{a5\_*} & \texttt{scripts/v3/parta.py}, \texttt{tables\_v3.py}, \texttt{figures\_v3.py}\\
 Table~\ref{tab:priv} & \texttt{results\_v3/raw/privileged/*.csv} $\rightarrow$ \texttt{analysis/v3/a6\_privileged.*} & \texttt{scripts/v3/privileged\_v3.py}, \texttt{privileged\_analysis.py}\\
 Fig.~\ref{fig:v3dev}; deviation numbers & \texttt{results\_v3/raw/deviation/*} $\rightarrow$ \texttt{analysis/v3/a7\_*} & \texttt{scripts/v3/deviation\_v3.py}, \texttt{deviation\_analysis.py}\\
 Tables~\ref{tab:v3online}, \ref{tab:il}; Fig.~\ref{fig:v3online}; H6--H9 & \texttt{results\_v3/partb/*}, \texttt{configs/v3/selected.json}, \texttt{results\_v3/raw/test\_*}, \texttt{headroom/*}, \texttt{states/*} $\rightarrow$ \texttt{analysis/v3/v3test\_*} & \texttt{scripts/v3/partb.py}, \texttt{eval\_v3.py all}, \texttt{analyze\_v3.py}, \texttt{tables\_v3.py}, \texttt{figures\_v3.py}\\
